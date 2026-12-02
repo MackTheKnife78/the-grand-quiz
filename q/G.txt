@@ -1,0 +1,308 @@
+mc|1|Capitals and countries|What is the capital of Japan?|Tokyo|Kyoto|Osaka|Nagoya|The Imperial Palace in Tokyo stands on the site of the old Edo Castle.
+mc|1|Capitals and countries|What is the capital of Greece?|Athens|Sparta|Corinth|Thessaloniki|Athens is named after Athena, the ancient Greek goddess of wisdom.
+mc|1|Capitals and countries|What is the capital of Mexico?|Mexico City|Cancún|Guadalajara|Acapulco|Mexico City was built on the ruins of the Aztec capital, Tenochtitlan.
+mc|1|Capitals and countries|What is the capital of Portugal?|Lisbon|Porto|Madrid|Faro|Lisbon sits where the Tagus River widens and flows into the Atlantic Ocean.
+mc|1|Capitals and countries|What is the capital of Kenya?|Nairobi|Mombasa|Kampala|Kisumu|Nairobi has a national park with wild lions right beside the city.
+mc|1|Rivers, mountains, oceans|Which is the longest river in Africa?|Nile|Congo|Niger|Zambezi|The Nile flows north through Egypt and empties into the Mediterranean Sea.
+mc|1|Rivers, mountains, oceans|Which mountain range runs down the west coast of South America?|Andes|Alps|Rockies|Himalayas|The Andes are the longest mountain range on land, stretching about 7000 kilometres.
+mc|1|Rivers, mountains, oceans|Which river flows through the city of Paris?|Seine|Rhine|Loire|Thames|Paris first grew on a small island in the middle of the Seine.
+mc|1|Rivers, mountains, oceans|Which ocean lies along the west coast of the United States?|Pacific|Atlantic|Indian|Arctic|The Pacific covers more area than all of Earth's land put together.
+mc|1|Landmarks and wonders|In which city would you find the Colosseum?|Rome|Athens|Naples|Cairo|Gladiators fought in the Colosseum nearly two thousand years ago.
+mc|1|Landmarks and wonders|Big Ben is part of a famous clock tower in which city?|London|Paris|Dublin|Edinburgh|Big Ben is actually the name of the great bell inside the tower.
+mc|1|Landmarks and wonders|In which country is the Taj Mahal?|India|Pakistan|Iran|Turkey|An emperor built the Taj Mahal as a tomb for his beloved wife.
+mc|1|Landmarks and wonders|The giant statue of Christ the Redeemer overlooks which Brazilian city?|Rio de Janeiro|Brasília|São Paulo|Salvador|The statue stands on top of Corcovado mountain and is about 30 metres tall.
+mc|1|Landmarks and wonders|In which Italian city does a famous tower lean to one side?|Pisa|Rome|Florence|Siena|The tower began to lean while it was being built because the ground was soft.
+mc|1|Flags and symbols|What colour is the big circle on Japan's flag?|Red|Blue|Black|Yellow|Japan's flag is nicknamed the Hinomaru, which means sun disc.
+mc|1|Flags and symbols|Which animal appears on the flag of Wales?|Dragon|Lion|Eagle|Bear|The red dragon has been linked with Wales for many centuries.
+mc|1|Flags and symbols|Which country's flag is square rather than rectangular?|Switzerland|Denmark|Austria|Sweden|Switzerland and Vatican City are the only countries with square flags.
+mc|1|Flags and symbols|How many stars are on the flag of the United States?|Fifty|Forty-eight|Fifty-two|Thirteen|Each star stands for one state, while the stripes stand for the first colonies.
+mc|1|Languages|What is the main language spoken in Brazil?|Portuguese|Spanish|Italian|French|Brazil is the largest Portuguese-speaking country in the world.
+mc|1|Languages|Bonjour is a greeting in which language?|French|Italian|Spanish|Portuguese|Bonjour literally means good day.
+mc|1|Languages|Which language uses the word gracias for thank you?|Spanish|French|German|Greek|Gracias comes from the Latin word gratia, meaning favour or thanks.
+mc|1|Food and drink origins|Which country is the home of pizza?|Italy|Greece|France|Spain|Modern pizza was born in the Italian city of Naples.
+mc|1|Food and drink origins|Tea drinking began thousands of years ago in which country?|China|India|England|Japan|Legend says Emperor Shennong discovered tea when leaves blew into his hot water.
+mc|1|Food and drink origins|Tacos are a traditional food of which country?|Mexico|Spain|Brazil|Peru|Tacos are wrapped in tortillas made from maize, a crop grown in Mexico for thousands of years.
+mc|1|Food and drink origins|Which country is the source of real feta cheese?|Greece|Italy|Turkey|Switzerland|Feta is a protected name, so true feta must come from Greece.
+mc|1|Food and drink origins|Maple syrup is most famously made in which country?|Canada|Norway|Australia|Mexico|Canada makes most of the world's maple syrup, mainly in Quebec.
+mc|1|Islands and borders|Which large island country off southeast Africa is home to lemurs?|Madagascar|Sri Lanka|Cuba|Iceland|Lemurs live wild only on Madagascar and a few nearby islands.
+mc|1|Islands and borders|Which country includes the islands of Honshu and Hokkaido?|Japan|Philippines|Indonesia|New Zealand|Japan has thousands of islands, but four main ones hold most of its people.
+mc|1|Islands and borders|The Channel Tunnel links England with which country?|France|Belgium|Spain|Ireland|About 38 kilometres of the tunnel runs under the sea.
+mc|1|Islands and borders|Iceland is nicknamed the land of fire and what?|Ice|Water|Snow|Wind|Iceland has both active volcanoes and huge glaciers.
+mc|1|Islands and borders|Tasmania is an island state of which country?|Australia|New Zealand|Canada|South Africa|The Tasmanian devil lives wild only on Tasmania.
+mc|1|Cities and nicknames|Which city is nicknamed the City of Light?|Paris|London|Rome|Madrid|The nickname nods to Paris being a centre of learning in the Age of Enlightenment.
+mc|1|Cities and nicknames|Which U.S. city is nicknamed the Windy City?|Chicago|Boston|Seattle|Denver|Chicago's nickname may come more from its talkative politicians than its weather.
+mc|1|Cities and nicknames|Which city is called the Eternal City?|Rome|Athens|Cairo|Paris|People have lived in Rome for over 2500 years.
+mc|1|Cities and nicknames|Which California city is nicknamed the City of Angels?|Los Angeles|San Diego|San Francisco|Sacramento|Los Angeles is Spanish for the angels.
+mc|1|Cities and nicknames|Which city, famous for canals and bicycles, is the capital of the Netherlands?|Amsterdam|Rotterdam|Brussels|The Hague|Amsterdam has over one hundred kilometres of canals.
+mc|2|Capitals and countries|What is the capital of Poland?|Warsaw|Kraków|Gdańsk|Prague|Warsaw was almost entirely rebuilt after World War Two.
+mc|2|Capitals and countries|What is the capital of Vietnam?|Hanoi|Ho Chi Minh City|Hue|Da Nang|Hanoi has been an important city for more than a thousand years.
+mc|2|Capitals and countries|What is the capital of Finland?|Helsinki|Stockholm|Oslo|Tallinn|Helsinki sits on the Gulf of Finland, just across the water from Estonia.
+mc|2|Capitals and countries|What is the capital of Cuba?|Havana|Santiago|Kingston|Nassau|Havana is famous for its colourful classic American cars from the 1950s.
+mc|2|Rivers, mountains, oceans|Which is the smallest of the world's five oceans?|Arctic|Indian|Southern|Atlantic|The Arctic Ocean surrounds the North Pole and is partly covered by sea ice.
+mc|2|Rivers, mountains, oceans|Which river carved the Grand Canyon?|Colorado River|Mississippi River|Rio Grande|Missouri River|The canyon is about 446 kilometres long and over a mile deep.
+mc|2|Rivers, mountains, oceans|Which mountain range stretches across Switzerland, Austria and Italy?|Alps|Pyrenees|Urals|Carpathians|Mont Blanc, the highest Alp, sits on the border of France and Italy.
+mc|2|Rivers, mountains, oceans|The Mississippi River flows south into which body of water?|Gulf of Mexico|Atlantic Ocean|Caribbean Sea|Lake Michigan|It ends in a huge muddy delta in Louisiana.
+mc|2|Rivers, mountains, oceans|Which salty lake between Israel and Jordan is the lowest place on dry land?|Dead Sea|Red Sea|Sea of Galilee|Caspian Sea|The water is so salty that people float on it without trying.
+mc|2|Landmarks and wonders|Angkor Wat, a giant temple complex, is found in which country?|Cambodia|Thailand|Vietnam|Laos|Angkor Wat appears on the national flag of Cambodia.
+mc|2|Landmarks and wonders|Which architect designed the Sagrada Família church in Barcelona?|Antoni Gaudí|Frank Gehry|Le Corbusier|Christopher Wren|Work on the church started in 1882, and Gaudí spent his last years on it.
+mc|2|Landmarks and wonders|The Acropolis, topped by the Parthenon, overlooks which city?|Athens|Rome|Istanbul|Sparta|The Parthenon was built as a temple to the goddess Athena.
+mc|2|Landmarks and wonders|The giant stone Moai heads stand on Easter Island, which belongs to which country?|Chile|Peru|Mexico|New Zealand|The Moai were carved by the Rapa Nui people.
+mc|2|Landmarks and wonders|Michelangelo painted the ceiling of which chapel in Vatican City?|Sistine Chapel|Brancacci Chapel|Medici Chapel|Pauline Chapel|It took him about four years, from 1508 to 1512.
+mc|2|Flags and symbols|Which tree appears on the flag of Lebanon?|Cedar|Palm|Olive|Oak|Cedars of Lebanon were famous in ancient times for their strong wood.
+mc|2|Flags and symbols|What do the five Olympic rings stand for?|Five regions of the world|Five founding nations|The first five games|Five original sports|They are linked together to show the joining of nations through sport.
+mc|2|Flags and symbols|The Union Jack combines the crosses of England, Scotland and which other country?|Ireland|Wales|France|Norway|Wales is not shown because it was already joined to England.
+mc|2|Languages|What is the main language of Iran?|Persian|Arabic|Turkish|Urdu|Persian is also called Farsi.
+mc|2|Languages|Swahili is most widely spoken in which part of the world?|East Africa|West Africa|South America|Southeast Asia|The English word safari comes from a Swahili word meaning journey.
+mc|2|Languages|Which language is traditionally written in the Cyrillic alphabet?|Russian|Greek|Polish|Hungarian|Cyrillic is named after Saint Cyril, a missionary to the Slavic peoples.
+mc|2|Languages|Which of these languages is written from right to left?|Hebrew|Greek|Hindi|Thai|Arabic and Persian are also written from right to left.
+mc|2|Food and drink origins|Goulash, a hearty paprika stew, is a national dish of which country?|Hungary|Austria|Poland|Romania|Goulash began as a stew cooked by Hungarian cattle herders.
+mc|2|Food and drink origins|Gouda cheese is named after a town in which country?|Netherlands|Germany|Belgium|Switzerland|The cheese was traded at the market in the Dutch town of Gouda.
+mc|2|Food and drink origins|Champagne takes its name from a region of which country?|France|Italy|Spain|Austria|Only sparkling wine from that region may legally be sold as champagne in Europe.
+mc|2|Food and drink origins|Potatoes were first farmed thousands of years ago on which continent?|South America|Europe|Asia|Africa|Farmers in the Andes grew potatoes long before Europeans arrived.
+mc|2|Food and drink origins|Kimchi, a spicy fermented cabbage dish, comes from which country?|Korea|Japan|China|Vietnam|Koreans have been fermenting vegetables this way for many centuries.
+mc|2|Islands and borders|The Bering Strait separates Alaska from which country?|Russia|Canada|Japan|China|At its narrowest, the strait is only about 85 kilometres wide.
+mc|2|Islands and borders|Haiti shares the island of Hispaniola with which country?|Dominican Republic|Cuba|Jamaica|Puerto Rico|Hispaniola is the second largest island in the Caribbean.
+mc|2|Islands and borders|Greenland is a self-governing part of which kingdom?|Denmark|Norway|Iceland|Canada|Greenland lies next to Canada but is tied politically to Europe.
+mc|2|Islands and borders|Tierra del Fuego, at South America's southern tip, is shared by Chile and which country?|Argentina|Peru|Brazil|Bolivia|Its name is Spanish for Land of Fire.
+mc|2|Islands and borders|Which Mediterranean island is famous for the legend of the Minotaur?|Crete|Malta|Sicily|Cyprus|Legend says the Minotaur lived in a maze beneath the palace at Knossos.
+mc|2|Cities and nicknames|Which Louisiana city is nicknamed the Big Easy?|New Orleans|Baton Rouge|Shreveport|Lafayette|New Orleans is widely known as the birthplace of jazz.
+mc|2|Cities and nicknames|Which Tennessee city is known as Music City?|Nashville|Memphis|Knoxville|Chattanooga|Nashville is home to the Grand Ole Opry, a famous country music show.
+mc|2|Cities and nicknames|Which northwestern city is nicknamed the Emerald City?|Seattle|Portland|Vancouver|San Francisco|The nickname refers to the lush evergreen forests around the city.
+mc|2|Cities and nicknames|Which U.S. city is nicknamed Motor City?|Detroit|Cleveland|Pittsburgh|Chicago|Detroit was the heart of American car making in the early 1900s.
+mc|2|Cities and nicknames|Which Massachusetts city is nicknamed Beantown?|Boston|Salem|Worcester|Cambridge|Boston baked beans were once a famous local dish.
+mc|3|Capitals and countries|What is the capital of Morocco?|Rabat|Casablanca|Marrakesh|Fez|Casablanca is bigger, but the government sits in Rabat.
+mc|3|Capitals and countries|What is the capital of Ghana?|Accra|Kumasi|Lagos|Abidjan|Ghana was the first country in sub-Saharan Africa to win independence from Britain, in 1957.
+mc|3|Capitals and countries|What is the capital of Laos?|Vientiane|Luang Prabang|Phnom Penh|Hanoi|Vientiane stands on the Mekong River, facing Thailand across the water.
+mc|3|Capitals and countries|What is the capital of Slovakia?|Bratislava|Prague|Košice|Budapest|Bratislava lies on the Danube and touches both Austria and Hungary.
+mc|3|Capitals and countries|What is the official capital of Tanzania?|Dodoma|Dar es Salaam|Arusha|Zanzibar City|Dar es Salaam is larger, but the government moved to Dodoma.
+mc|3|Rivers, mountains, oceans|K2, the second highest mountain on Earth, belongs to which mountain range?|Karakoram|Andes|Alps|Hindu Kush|K2 sits on the border of Pakistan and China.
+mc|3|Rivers, mountains, oceans|Which river flows through the city of Prague?|Vltava|Danube|Elbe|Oder|The famous Charles Bridge crosses it in the heart of the city.
+mc|3|Rivers, mountains, oceans|Which is the highest mountain in North America?|Denali|Mount Whitney|Mount Logan|Mount Rainier|Denali, in Alaska, was long known as Mount McKinley.
+mc|3|Rivers, mountains, oceans|The deepest known spot in the ocean lies in which trench?|Mariana Trench|Puerto Rico Trench|Java Trench|Tonga Trench|It is so deep that Mount Everest would sit under the water if placed in it.
+mc|3|Rivers, mountains, oceans|The Rhine River flows into which sea?|North Sea|Baltic Sea|Black Sea|Mediterranean Sea|It starts in the Swiss Alps and ends in the Netherlands.
+mc|3|Landmarks and wonders|The Alhambra, a hilltop palace and fortress, is in which Spanish city?|Granada|Seville|Madrid|Barcelona|Its name comes from an Arabic phrase meaning the red one.
+mc|3|Landmarks and wonders|The Hagia Sophia, once a cathedral and later a mosque, is in which city?|Istanbul|Athens|Cairo|Jerusalem|Istanbul is built across two continents, Europe and Asia.
+mc|3|Landmarks and wonders|The pyramid of Chichen Itza in Mexico was built by which people?|Maya|Inca|Aztec|Olmec|Each of its four staircases has 91 steps.
+mc|3|Landmarks and wonders|Neuschwanstein, a fairytale castle on a cliff, is in which country?|Germany|Austria|Switzerland|France|It is said to have inspired the castle in Disney's Sleeping Beauty.
+mc|3|Flags and symbols|Which animal is on the flag of Sri Lanka?|Lion|Tiger|Elephant|Peacock|The lion on the flag holds a sword in its paw.
+mc|3|Flags and symbols|The Red Cross emblem reverses the colours of which country's flag?|Switzerland|Denmark|England|Austria|It honours Henry Dunant, the Swiss founder of the Red Cross.
+mc|3|Flags and symbols|Which mythical animal is the national animal of Scotland?|Unicorn|Dragon|Griffin|Phoenix|Two unicorns hold up the royal coat of arms of Scotland.
+mc|3|Flags and symbols|Which country's flag has a red and blue yin-yang symbol in the centre?|South Korea|Japan|Vietnam|Mongolia|The symbol is called the taegeuk.
+mc|3|Languages|Hungarian is most closely related to which of these languages?|Finnish|German|Romanian|Turkish|Both belong to the Uralic language family.
+mc|3|Languages|The word robot comes from which language?|Czech|German|Russian|Greek|Writer Karel Čapek introduced the word in a 1920 play.
+mc|3|Languages|Which language does the word safari come into English from?|Swahili|Zulu|Hindi|Afrikaans|In Swahili, safari simply means a journey.
+mc|3|Languages|Korean is written using which alphabet?|Hangul|Kanji|Cyrillic|Devanagari|King Sejong the Great had Hangul created in the 1400s.
+mc|3|Food and drink origins|Worcestershire sauce is named after a city in which country?|England|Ireland|Scotland|Wales|It was first bottled in the 1830s in the city of Worcester.
+mc|3|Food and drink origins|Key lime pie is most closely linked to which U.S. state?|Florida|Louisiana|Texas|California|It is the official state pie of Florida.
+mc|3|Food and drink origins|Rooibos, a red herbal tea, comes from which country?|South Africa|India|Kenya|Brazil|Rooibos means red bush in Afrikaans.
+mc|3|Food and drink origins|Margherita pizza is said to have been created in which Italian city?|Naples|Rome|Milan|Florence|Its tomato, mozzarella and basil are said to match the colours of the Italian flag.
+mc|3|Food and drink origins|Tequila is named after a town in which Mexican state?|Jalisco|Yucatán|Oaxaca|Sonora|Tequila is made from the blue agave plant.
+mc|3|Islands and borders|Lesotho is completely surrounded by which country?|South Africa|Namibia|Botswana|Mozambique|Lesotho is nicknamed the Kingdom in the Sky for its high mountains.
+mc|3|Islands and borders|Which country has more islands than any other?|Sweden|Indonesia|Canada|Philippines|Sweden has hundreds of thousands of islands, though most are tiny.
+mc|3|Islands and borders|Andorra lies in the Pyrenees between France and which country?|Spain|Italy|Portugal|Switzerland|Andorra's official language is Catalan.
+mc|3|Islands and borders|Which of these countries has a shoreline on the Caspian Sea?|Turkmenistan|Armenia|Georgia|Uzbekistan|Five countries touch it: Russia, Kazakhstan, Turkmenistan, Iran and Azerbaijan.
+mc|3|Islands and borders|The Falkland Islands lie in which ocean?|Atlantic|Pacific|Indian|Arctic|They lie in the South Atlantic, east of Argentina.
+mc|3|Cities and nicknames|Which Indian city is nicknamed the Pink City?|Jaipur|Mumbai|Delhi|Agra|Its old city was painted pink in 1876 to welcome a royal visitor.
+mc|3|Cities and nicknames|Which U.S. city is known as the Mile High City?|Denver|Salt Lake City|Phoenix|Albuquerque|Denver sits almost exactly one mile above sea level.
+mc|3|Cities and nicknames|Which U.S. city is nicknamed the Steel City?|Pittsburgh|Cleveland|Buffalo|Birmingham|Pittsburgh is also called the City of Bridges for its hundreds of bridges.
+mc|3|Cities and nicknames|Which Scottish city is nicknamed the Granite City?|Aberdeen|Glasgow|Dundee|Inverness|Many of its buildings are made of local grey granite.
+tf|1|Capitals and countries|Australia is both a country and a continent.|True||||Australia is the only country that fills an entire continent by itself.
+tf|1|Cities and nicknames|New York City is the capital of the United States.|False||||The capital is Washington, D.C., named after the first president.
+tf|1|Rivers, mountains, oceans|The Nile River flows northward.|True||||It empties into the Mediterranean Sea after flowing through Egypt.
+tf|1|Rivers, mountains, oceans|Mount Everest is in South America.|False||||Everest rises in the Himalayas in Asia.
+tf|1|Landmarks and wonders|The Great Wall of China was built in many sections over hundreds of years.|True||||Different dynasties added to the wall over more than two thousand years.
+tf|1|Landmarks and wonders|The Leaning Tower of Pisa is in Spain.|False||||It stands in Tuscany, Italy, and has leaned almost since building began.
+tf|1|Flags and symbols|The flag of Italy is green, white and red.|True||||Italy's flag was inspired by the French tricolour.
+tf|1|Flags and symbols|The flag of Japan is blue and white.|False||||It is white with a single red circle in the middle.
+tf|1|Languages|Spanish is the main language of Mexico.|True||||Mexico has more Spanish speakers than any other country.
+tf|1|Languages|People in Austria mainly speak Dutch.|False||||Austrians mainly speak German, while Dutch is spoken in the Netherlands.
+tf|1|Food and drink origins|The sandwich is named after an English earl.|True||||The Earl of Sandwich made the snack popular in the 1700s.
+tf|1|Food and drink origins|Sushi was first invented in Mexico.|False||||Sushi comes from Asia and was perfected in Japan.
+tf|1|Islands and borders|Hawaii is a group of islands in the Pacific Ocean.|True||||The islands were formed by volcanoes rising from the ocean floor.
+tf|1|Islands and borders|Madagascar is an island off the coast of Asia.|False||||It lies off the southeast coast of Africa.
+tf|1|Cities and nicknames|London is nicknamed the Big Smoke.|True||||The nickname comes from the thick coal smog of Victorian times.
+tf|1|Cities and nicknames|Los Angeles is the capital of California.|False||||The capital of California is Sacramento.
+tf|2|Capitals and countries|Vatican City is an independent country inside the city of Rome.|True||||It has its own post office, stamps and even a tiny railway station.
+tf|2|Cities and nicknames|Zurich is the capital of Switzerland.|False||||The Swiss capital is Bern, though Zurich is the biggest city.
+tf|2|Rivers, mountains, oceans|The Amazon River flows into the Atlantic Ocean.|True||||It carries about a fifth of all the river water entering the world's oceans.
+tf|2|Rivers, mountains, oceans|The Danube River flows into the Atlantic Ocean.|False||||It flows east across Europe and ends in the Black Sea.
+tf|2|Landmarks and wonders|The Statue of Liberty was a gift from France.|True||||It arrived in New York in 1885 packed in over 200 crates.
+tf|2|Landmarks and wonders|The Taj Mahal is in Pakistan.|False||||It stands in Agra, India, beside the Yamuna River.
+tf|2|Flags and symbols|The Olympic flag has five interlocking rings.|True||||The rings and the white background were designed in 1913.
+tf|2|Flags and symbols|The flag of Brazil is red, white and blue.|False||||It is green and yellow with a blue globe in the middle.
+tf|2|Languages|Swahili is widely spoken in East Africa.|True||||Swahili began as a trading language along the coast.
+tf|2|Languages|Portuguese is the main language of Argentina.|False||||Argentines mainly speak Spanish.
+tf|2|Food and drink origins|Haggis is a traditional dish of Scotland.|True||||It is traditionally served with mashed turnips and potatoes on Burns Night.
+tf|2|Food and drink origins|Paella first came from Italy.|False||||It comes from the region of Valencia in Spain.
+tf|2|Islands and borders|Sicily is the largest island in the Mediterranean Sea.|True||||Mount Etna, one of Europe's most active volcanoes, stands on Sicily.
+tf|2|Islands and borders|Corsica is an island that belongs to Italy.|False||||Corsica belongs to France, and Napoleon was born there.
+tf|2|Cities and nicknames|Philadelphia is nicknamed the City of Brotherly Love.|True||||The name Philadelphia is Greek for brotherly love.
+tf|2|Cities and nicknames|Boston is nicknamed the Big Apple.|False||||The Big Apple is New York City.
+tf|3|Capitals and countries|Canberra was purpose-built as Australia's capital city.|True||||Its design was chosen in a contest won by the American architect Walter Burley Griffin.
+tf|3|Capitals and countries|Sydney was Australia's capital before Canberra.|False||||Melbourne served as the temporary capital from 1901 to 1927.
+tf|3|Rivers, mountains, oceans|The Dead Sea is the lowest point on dry land.|True||||Its shore lies more than 400 metres below sea level.
+tf|3|Rivers, mountains, oceans|K2 is taller than Mount Everest.|False||||K2 is the second tallest, about 240 metres shorter than Everest.
+tf|3|Landmarks and wonders|The Hagia Sophia has served as both a church and a mosque.|True||||It was built as a cathedral in the 500s and later became a mosque.
+tf|3|Landmarks and wonders|The Kremlin is in Saint Petersburg.|False||||The famous Kremlin fortress stands in the heart of Moscow.
+tf|3|Flags and symbols|Denmark's flag is among the oldest national flags still in use.|True||||Legend says it fell from the sky during a battle in 1219.
+tf|3|Flags and symbols|The flag of Finland is red with a white cross.|False||||Finland's flag is white with a blue cross.
+tf|3|Languages|Papua New Guinea has hundreds of different languages.|True||||It has about 800 languages, more than any other country.
+tf|3|Languages|Greek is written in the Cyrillic alphabet.|False||||Greek has its own alphabet, which Cyrillic was partly based on.
+tf|3|Food and drink origins|Tomatoes originally came from the Americas.|True||||Italy had no tomatoes until explorers brought them over in the 1500s.
+tf|3|Food and drink origins|Potatoes first came from Ireland.|False||||Potatoes came from South America and reached Ireland in the late 1500s.
+tf|3|Islands and borders|San Marino is entirely surrounded by Italy.|True||||It is one of the oldest countries in the world, said to date from the year 301.
+tf|3|Islands and borders|Portugal shares a land border with France.|False||||Portugal's only land neighbour is Spain.
+tf|3|Cities and nicknames|Edinburgh is nicknamed Auld Reekie.|True||||Auld Reekie is Scots for Old Smoky, after its chimney smoke.
+tf|3|Cities and nicknames|Las Vegas is nicknamed the Emerald City.|False||||The Emerald City nickname belongs to Seattle.
+ladder|1|Capitals and countries|My capital city was built from scratch in the 1950s ~ I speak Portuguese ~ My Carnival is held in Rio de Janeiro ~ I am the largest country in South America|Brazil|Argentina|Peru|Colombia|The name Brazil comes from the brazilwood tree.
+ladder|1|Capitals and countries|I am not part of any U.S. state ~ I am named after the first president ~ Congress meets in me ~ The White House is in me|Washington, D.C.|New York|Philadelphia|Boston|It was designed by Pierre L'Enfant, a French-born engineer.
+ladder|1|Rivers, mountains, oceans|I last erupted in 1707 ~ I am a volcano with a snowy cone ~ You can see me from Tokyo on a clear day ~ I am the tallest mountain in Japan|Mount Fuji|Mount Everest|Mount Etna|Mount Kilimanjaro|Mount Fuji is sacred in Japan, and most people climb it in July and August.
+ladder|1|Rivers, mountains, oceans|I start in the Andes of Peru ~ I carry more water than any other river ~ My basin holds the biggest rainforest on Earth ~ I flow across Brazil to the Atlantic|Amazon River|Nile|Mississippi|Yangtze|The Amazon carries about a fifth of all river water entering the oceans.
+ladder|1|Landmarks and wonders|My real name is Liberty Enlightening the World ~ I was a gift from the people of France ~ I stand on an island in New York Harbor ~ I hold a torch high|Statue of Liberty|Christ the Redeemer|Mount Rushmore|Great Sphinx|Her green colour comes from copper that has slowly turned green.
+ladder|1|Landmarks and wonders|I stretch for thousands of kilometres ~ I was built over many centuries ~ I was made to guard against invaders ~ I wind across northern China|Great Wall of China|Hadrian's Wall|Berlin Wall|Western Wall|Parts of the wall were made from stamped earth, brick and stone.
+ladder|1|Flags and symbols|I appear on the Great Seal of the United States ~ I have a white-feathered head ~ My name says I am bald, but I am not ~ I am the national bird of the United States|Bald eagle|Golden eagle|Wild turkey|Peregrine falcon|The word bald here comes from an old word meaning white.
+ladder|1|Flags and symbols|I am a small green plant ~ I have three leaves ~ I am a symbol of Ireland ~ People wear me on Saint Patrick's Day|Shamrock|Four-leaf clover|Maple leaf|Thistle|Legend says Saint Patrick used it to explain the Holy Trinity.
+ladder|1|Languages|I am spoken in more than twenty countries ~ I have a letter with a squiggle over the n ~ I am the main language in Mexico and Spain ~ Hola means hello in me|Spanish|Portuguese|Italian|French|Spanish also uses upside-down question marks at the start of questions.
+ladder|1|Languages|My poet Dante helped shape me in the 1300s ~ I am also spoken in part of Switzerland ~ Words like piano and soprano come from me ~ I am the language of Rome and Venice|Italian|Spanish|Latin|Portuguese|Italian is closely related to Latin, the language of ancient Rome.
+ladder|1|Food and drink origins|I come from Japan ~ I am made with vinegared rice ~ I am often topped with raw fish ~ I am often rolled in seaweed|Sushi|Ramen|Tempura|Sashimi|Sashimi is just sliced raw fish, but sushi is defined by its rice.
+ladder|1|Food and drink origins|I first grew wild in Ethiopia ~ My plant makes red cherries with seeds inside ~ I am made from roasted beans ~ I am served hot in cafes|Coffee|Tea|Cocoa|Matcha|Legend says a goat herder noticed his goats dancing after eating the cherries.
+ladder|1|Islands and borders|I am made of more than six thousand islands ~ I have bullet trains ~ My capital is Tokyo ~ My flag shows a red sun|Japan|China|South Korea|Philippines|The Japanese name for Japan, Nihon, means origin of the sun.
+ladder|1|Cities and nicknames|My harbour bridge opened in 1932 ~ Locals call that bridge the Coathanger ~ My opera house has sail-shaped roofs ~ I am the biggest city in Australia|Sydney|Melbourne|Canberra|Perth|Many visitors wrongly assume Sydney is the capital of Australia.
+ladder|2|Capitals and countries|Mozart, Beethoven and Strauss all lived in me ~ I am famous for waltzes and coffee houses ~ I stand on the Danube ~ I am the capital of Austria|Vienna|Budapest|Prague|Salzburg|Vienna's Ringstrasse is a grand circular boulevard lined with palaces.
+ladder|2|Capitals and countries|Hemingway lived just outside me ~ Old American cars still drive my streets ~ I am a port in the Caribbean ~ I am the capital of Cuba|Havana|Kingston|San Juan|Nassau|Havana was founded by Spanish settlers in the early 1500s.
+ladder|2|Rivers, mountains, oceans|I am called the Savage Mountain ~ I am in the Karakoram range ~ I am the second highest mountain on Earth ~ I sit on the border of Pakistan and China|K2|Kangchenjunga|Annapurna|Mont Blanc|K2 has a reputation for being harder to climb than Everest.
+ladder|2|Rivers, mountains, oceans|The rock at my bottom is almost two billion years old ~ A river carved me over millions of years ~ I am over a mile deep ~ I am a famous national park in Arizona|Grand Canyon|Bryce Canyon|Death Valley|Monument Valley|The canyon is about 446 kilometres long.
+ladder|2|Landmarks and wonders|My designer left before I was finished and never saw me completed ~ A Danish architect planned me ~ My roof looks like white sails ~ I stand on a harbour in Sydney|Sydney Opera House|Guggenheim Museum|Burj Khalifa|Royal Albert Hall|It took fourteen years to build and opened in 1973.
+ladder|2|Landmarks and wonders|I am carved from a single mass of limestone ~ I have the body of a lion ~ I have the head of a pharaoh ~ I guard the pyramids at Giza|Great Sphinx|Abu Simbel|Colossus of Rhodes|Terracotta Army|Stories blaming Napoleon for its missing nose are a myth.
+ladder|2|Flags and symbols|I first joined two crosses in 1606 and added a third in 1801 ~ I show the crosses of Saint George, Saint Andrew and Saint Patrick ~ I am red, white and blue ~ I fly over the United Kingdom|Union Jack|Stars and Stripes|Red Ensign|Flag of Australia|Flown upside down, its design becomes a signal of distress.
+ladder|2|Flags and symbols|I cannot fly ~ I lay a huge egg for my size ~ I come out at night ~ I am a national symbol of New Zealand|Kiwi|Emu|Penguin|Ostrich|A kiwi egg can weigh about a fifth of the mother's body weight.
+ladder|2|Languages|I am no longer spoken as anyone's first language ~ Many scientific names of plants and animals come from me ~ Italian, Spanish and French grew out of me ~ I was the language of ancient Rome|Latin|Greek|Etruscan|Sanskrit|English words like audio, video and agenda come straight from Latin.
+ladder|2|Languages|I use thousands of written characters ~ I have four main tones ~ More people speak me as a first language than any other ~ I am the main language of Beijing|Mandarin|English|Hindi|Spanish|The sound ma can mean mother, horse, hemp or scold depending on the tone.
+ladder|2|Food and drink origins|The Maya and Aztecs drank me as a bitter drink ~ I come from the beans of a tropical tree ~ Switzerland and Belgium are famous for me ~ I come in bars that melt in your mouth|Chocolate|Coffee|Vanilla|Caramel|The Aztecs even used cacao beans as a kind of money.
+ladder|2|Islands and borders|My name looks cold but my ground is hot ~ I sit just below the Arctic Circle ~ I am full of geysers and volcanoes ~ I am an island nation in the North Atlantic|Iceland|Greenland|Ireland|Norway|The word geyser comes from Geysir, a famous hot spring in Iceland.
+ladder|2|Cities and nicknames|I was called the Athens of the North ~ My castle sits on an old volcano ~ I host a huge arts festival every August ~ I am the capital of Scotland|Edinburgh|Glasgow|Aberdeen|Dundee|J. K. Rowling wrote early Harry Potter books in Edinburgh cafes.
+ladder|3|Capitals and countries|I lie in a valley about 1400 metres above sea level ~ My country holds eight of the fourteen highest peaks on Earth ~ My country's flag is not a rectangle ~ I am the capital of Nepal|Kathmandu|Thimphu|Dhaka|Islamabad|The Kathmandu Valley has seven separate World Heritage monument zones.
+ladder|3|Capitals and countries|I lie on the Vltava river ~ I have an astronomical clock that has worked since 1410 ~ I have a famous stone bridge named after Charles ~ I am the capital of the Czech Republic|Prague|Vienna|Budapest|Warsaw|Prague's old town square holds that clock, called the Orloj.
+ladder|3|Rivers, mountains, oceans|Johann Strauss wrote a famous waltz about me ~ I flow through more countries than any other river ~ I pass Vienna, Budapest and Belgrade ~ I end at the Black Sea|Danube|Rhine|Volga|Elbe|That waltz, The Blue Danube, was first performed in 1867.
+ladder|3|Rivers, mountains, oceans|Two men reached my bottom in a vessel called Trieste in 1960 ~ My deepest point is called Challenger Deep ~ I lie in the western Pacific near Guam ~ I am the deepest place in the ocean|Mariana Trench|Java Trench|Puerto Rico Trench|Tonga Trench|The pressure at the bottom is over one thousand times that at sea level.
+ladder|3|Landmarks and wonders|I was hidden by volcanic ash and jungle for centuries ~ I was built in the 800s ~ I am the largest Buddhist temple in the world ~ I stand on the island of Java|Borobudur|Angkor Wat|Bagan|Shwedagon Pagoda|Borobudur is covered in thousands of carved stone reliefs.
+ladder|3|Landmarks and wonders|William the Conqueror began me ~ I once held Anne Boleyn as a prisoner ~ Beefeaters guard me ~ I keep the Crown Jewels in London|Tower of London|Windsor Castle|Edinburgh Castle|Buckingham Palace|Legend says that if the ravens leave the Tower, the kingdom will fall.
+ladder|3|Flags and symbols|My name means Danish cloth ~ Legend says I fell from the sky in 1219 ~ I am one of the oldest flags still in use ~ I am a white cross on a red background|Dannebrog|Union Jack|Flag of Norway|Flag of Switzerland|Many Nordic flags copy its off-centre cross.
+ladder|3|Flags and symbols|French kings used me as a royal emblem ~ I am on the flag of Quebec ~ I look like a stylised lily ~ My name is French for lily flower|Fleur-de-lis|Trefoil|Maple leaf|Cross of Lorraine|The symbol also marks north on many compasses.
+ladder|3|Languages|I was published in 1887 by a Polish eye doctor ~ I was designed to be easy to learn ~ No country speaks me as its first language ~ I am the most widely spoken invented language|Esperanto|Ido|Volapük|Klingon|Its creator signed his book Doctor Esperanto, meaning one who hopes.
+ladder|3|Languages|I am not related to any other living language ~ I was spoken before Latin reached my homeland ~ I am spoken in the Pyrenees on both sides of the French-Spanish border ~ My speakers call me Euskara|Basque|Catalan|Galician|Occitan|Basque survived while neighbouring languages were replaced by Latin.
+ladder|3|Food and drink origins|Australia and New Zealand both claim to have invented me ~ I am a crisp meringue with a soft centre ~ I am topped with cream and fruit ~ I am named after a Russian ballerina|Pavlova|Tiramisu|Baklava|Eclair|Anna Pavlova toured Australia and New Zealand in the 1920s.
+ladder|3|Islands and borders|I became independent in 1965 ~ I was founded as a British trading post in 1819 ~ My symbol is the Merlion ~ I am an island city-state in Southeast Asia|Singapore|Hong Kong|Malta|Brunei|My name comes from Sanskrit words meaning Lion City.
+ladder|3|Cities and nicknames|The Medici family ruled me ~ I am called the Cradle of the Renaissance ~ My cathedral has a giant red dome ~ The Arno river flows through me|Florence|Venice|Milan|Rome|Michelangelo's statue of David stands in Florence.
+closest|1|Capitals and countries|How many states are in the United States?|50|states|||Hawaii became the fiftieth state in 1959.
+closest|1|Capitals and countries|How many countries make up the United Kingdom?|4|countries|||Wales is the only one of the four not shown on the Union Jack.
+closest|1|Languages|How many letters are in the name of the U.S. state Mississippi?|11|letters|||The name comes from an Ojibwe phrase meaning great river.
+closest|1|Rivers, mountains, oceans|By the usual modern count, how many oceans are there?|5|oceans|||Many mapmakers only began listing the Southern Ocean as a fifth ocean around the year 2000.
+closest|1|Landmarks and wonders|How many wonders are on the famous list of Wonders of the Ancient World?|7|wonders|||Only one of them, the Great Pyramid of Giza, still stands today.
+closest|1|Landmarks and wonders|How many sides does the Pentagon, the U.S. military headquarters, have?|5|sides|||The building's shape gave it its name.
+closest|1|Flags and symbols|How many stripes are on the flag of the United States?|13|stripes|||They stand for the thirteen original colonies.
+closest|1|Flags and symbols|How many colours are on the flag of France?|3|colours|||The flag is nicknamed the Tricolour.
+closest|1|Languages|How many letters are in the English alphabet?|26|letters|||The letter e is the most common letter in written English.
+closest|1|Languages|How many official languages does Canada have at the national level?|2|languages|||Canada made English and French official languages in 1969.
+closest|1|Islands and borders|How many main islands make up the country of New Zealand?|2|islands|||Cook Strait separates the North Island from the South Island.
+closest|2|Capitals and countries|How many provinces does Canada have?|10|provinces|||Canada also has three territories in the far north.
+closest|2|Capitals and countries|How many countries are in Central America?|7|countries|||Belize is the only one where English is the official language.
+closest|2|Rivers, mountains, oceans|How many Great Lakes are there in North America?|5|lakes|||You can remember them with HOMES: Huron, Ontario, Michigan, Erie, Superior.
+closest|2|Landmarks and wonders|How many spikes, or rays, are on the crown of the Statue of Liberty?|7|spikes|||They are said to stand for the seven seas and seven continents.
+closest|2|Landmarks and wonders|How many minarets surround the Taj Mahal?|4|minarets|||The minarets tilt slightly outward, away from the tomb.
+closest|2|Flags and symbols|How many gold stars are on the flag of the European Union?|12|stars|||The number twelve stands for perfection and does not change when countries join.
+closest|2|Languages|How many letters are in the Greek alphabet?|24|letters|||The word alphabet comes from the first two Greek letters, alpha and beta.
+closest|2|Islands and borders|How many main islands does Japan have?|4|islands|||Tokyo is on Honshu, the largest of the four.
+closest|2|Islands and borders|How many main islands make up the state of Hawaii?|8|islands|||The Big Island of Hawaii is still growing because of volcanic lava.
+closest|2|Cities and nicknames|How many boroughs make up New York City?|5|boroughs|||The Bronx is the only borough on the American mainland.
+closest|2|Cities and nicknames|According to legend, ancient Rome was built on how many hills?|7|hills|||Romulus is said to have founded the city on the Palatine Hill.
+closest|3|Languages|How many national languages does Switzerland have?|4|languages|||The fourth, Romansh, is spoken by only a small share of Swiss people.
+closest|3|Languages|How many letters are in the modern Russian alphabet?|33|letters|||Two of them, the hard and soft signs, make no sound of their own.
+closest|3|Languages|How many official languages does the United Nations have?|6|languages|||English and French are the main working languages of the UN Secretariat.
+closest|3|Flags and symbols|How many stripes are on the flag of Greece?|9|stripes|||Legend says the nine stripes match nine syllables of a Greek freedom motto.
+closest|3|Islands and borders|How many countries share a land border with Germany?|9|countries|||Its central position in Europe gives Germany many neighbours.
+closest|3|Capitals and countries|How many countries are in South America?|12|countries|||French Guiana is a territory of France, so it is not counted.
+closest|3|Islands and borders|How many countries share a border with Brazil?|10|countries|||Only Chile and Ecuador do not touch Brazil.
+closest|3|Landmarks and wonders|In what year was the Eiffel Tower completed?|1889|year|||It was meant to stand for only twenty years, but became too useful as a radio tower.
+closest|3|Islands and borders|In what year did the Berlin Wall come down?|1989|year|||Crowds celebrated by chipping off pieces of the wall as souvenirs.
+closest|3|Islands and borders|In what year did the Panama Canal open?|1914|year|||It saved ships from sailing all the way around the southern tip of South America.
+first|1|Landmarks and wonders|Which came first: Stonehenge or Machu Picchu?|Stonehenge|Machu Picchu|||Stonehenge was raised thousands of years before the Inca built Machu Picchu in the 1400s.
+first|1|Landmarks and wonders|Which is older: the Great Pyramid or the Colosseum?|the Great Pyramid|the Colosseum|||The pyramid was already more than 2500 years old when the Colosseum was built.
+first|1|Rivers, mountains, oceans|Which is longer: the Nile or the Thames?|the Nile|the Thames|||The Nile is about 6650 kilometres long, while the Thames is only about 350.
+first|1|Rivers, mountains, oceans|Which is taller: Mount Everest or Mont Blanc?|Mount Everest|Mont Blanc|||Mont Blanc is the highest Alp, yet it is barely over half Everest's height.
+first|1|Capitals and countries|Which is bigger: Russia or Canada?|Russia|Canada|||Russia stretches across two continents, Europe and Asia.
+first|1|Islands and borders|Which is bigger: Greenland or Iceland?|Greenland|Iceland|||Greenland is about twenty times larger than Iceland.
+first|1|Cities and nicknames|Which is older: Rome or Los Angeles?|Rome|Los Angeles|||Rome was founded, by legend, in 753 BC, while Los Angeles dates from 1781.
+first|1|Flags and symbols|Which is older: the Union Jack or the flag of Canada?|the Union Jack|the flag of Canada|||Canada's maple leaf flag was first raised in 1965.
+first|1|Languages|Which is older: Latin or English?|Latin|English|||Latin was spoken in Rome centuries before English even began to form.
+first|1|Food and drink origins|Which is older: sushi or the sandwich?|sushi|the sandwich|||The sandwich was named in the 1700s, long after sushi's early forms appeared in Asia.
+first|1|Landmarks and wonders|Which is taller: the Eiffel Tower or the Statue of Liberty?|the Eiffel Tower|the Statue of Liberty|||Gustave Eiffel's company built the iron frame inside the Statue of Liberty.
+first|2|Landmarks and wonders|Which came first: the Taj Mahal or the Statue of Liberty?|the Taj Mahal|the Statue of Liberty|||The Taj Mahal was finished around 1653, over 200 years before Lady Liberty.
+first|2|Landmarks and wonders|Which came first: Notre-Dame cathedral or Machu Picchu?|Notre-Dame cathedral|Machu Picchu|||Notre-Dame was begun in 1163, nearly three centuries before Machu Picchu.
+first|2|Rivers, mountains, oceans|Which is longer: the Danube or the Rhine?|the Danube|the Rhine|||The Danube is about 2850 kilometres long, more than double the Rhine.
+first|2|Rivers, mountains, oceans|Which is higher: Mount Kilimanjaro or Mount Fuji?|Mount Kilimanjaro|Mount Fuji|||Kilimanjaro rises to about 5900 metres, while Fuji reaches about 3800.
+first|2|Rivers, mountains, oceans|Which is bigger: the Atlantic Ocean or the Indian Ocean?|the Atlantic Ocean|the Indian Ocean|||The Atlantic is about half as big again as the Indian Ocean.
+first|2|Capitals and countries|Which is bigger: Australia or India?|Australia|India|||Australia covers more than twice the area of India.
+first|2|Flags and symbols|Which is older: the Stars and Stripes or Canada's maple leaf flag?|the Stars and Stripes|Canada's maple leaf flag|||Congress adopted the first Stars and Stripes in 1777.
+first|2|Languages|Which is older: the Greek alphabet or the Cyrillic alphabet?|the Greek alphabet|the Cyrillic alphabet|||Cyrillic was built partly from Greek letters around the 800s or 900s.
+first|2|Food and drink origins|Which is older: bread or pasta?|bread|pasta|||People were baking flatbread more than 10000 years ago.
+first|2|Islands and borders|Which is bigger: Madagascar or Great Britain?|Madagascar|Great Britain|||Madagascar is nearly three times the size of Great Britain.
+first|2|Cities and nicknames|Which is older: Athens or London?|Athens|London|||People have lived in Athens for over 3000 years, but the Romans founded London in AD 43.
+first|3|Landmarks and wonders|Which is older: the Colosseum or the Hagia Sophia?|the Colosseum|the Hagia Sophia|||The Colosseum opened in AD 80, and the Hagia Sophia was finished in 537.
+first|3|Landmarks and wonders|Which came first: the Alhambra or the Taj Mahal?|the Alhambra|the Taj Mahal|||Most of the Alhambra was built in the 1200s and 1300s.
+first|3|Rivers, mountains, oceans|Which is longer: the Yangtze or the Mississippi River?|the Yangtze|the Mississippi River|||The Yangtze runs about 6300 kilometres and is the longest river entirely inside one country.
+first|3|Rivers, mountains, oceans|Which is higher: Mount Kosciuszko or Ben Nevis?|Mount Kosciuszko|Ben Nevis|||Australia's highest peak stands about 2228 metres, while Ben Nevis reaches 1345.
+first|3|Capitals and countries|Which is bigger: Mongolia or France?|Mongolia|France|||Mongolia is more than twice the size of France.
+first|3|Cities and nicknames|Which is older: Rome or Venice?|Rome|Venice|||Venice was traditionally founded in AD 421, over a thousand years after Rome.
+first|3|Flags and symbols|Which is older: the Dannebrog or the flag of France?|the Dannebrog|the flag of France|||Denmark's flag is said to date from 1219, while the French tricolour dates from 1790.
+first|3|Languages|Which is older: Sanskrit or Latin?|Sanskrit|Latin|||The oldest Sanskrit hymns, the Vedas, were composed around 1500 BC.
+first|3|Food and drink origins|Which came first: the sandwich or the hamburger?|the sandwich|the hamburger|||The Earl of Sandwich lent his name to the snack around 1762.
+first|3|Islands and borders|Which is bigger: Borneo or Madagascar?|Borneo|Madagascar|||Borneo is shared by three countries: Indonesia, Malaysia and Brunei.
+odd|1|Capitals and countries|Odd one out: which doesn't belong?|Sydney|Paris|Rome|Madrid|Paris, Rome and Madrid are national capitals, but Australia's capital is Canberra.
+odd|1|Rivers, mountains, oceans|Odd one out: which doesn't belong?|Amazon|Atlantic|Pacific|Arctic|The Atlantic, Pacific and Arctic are oceans, but the Amazon is a river.
+odd|1|Landmarks and wonders|Odd one out: which doesn't belong?|Statue of Liberty|Eiffel Tower|Big Ben|Colosseum|The others are landmarks in Europe, while the Statue of Liberty is in New York.
+odd|1|Flags and symbols|Odd one out: which doesn't belong?|Brazil|Canada|Japan|Switzerland|Canada, Japan and Switzerland all have red and white flags, but Brazil's is green and yellow.
+odd|1|Languages|Odd one out: which doesn't belong?|Gracias|Hola|Ciao|Bonjour|Hola, ciao and bonjour all mean hello, but gracias means thank you.
+odd|1|Food and drink origins|Odd one out: which doesn't belong?|Sushi|Pizza|Pasta|Lasagne|Pizza, pasta and lasagne are Italian foods, but sushi comes from Japan.
+odd|1|Islands and borders|Odd one out: which doesn't belong?|Switzerland|Madagascar|Cuba|Jamaica|The others are island countries, but Switzerland is landlocked with no coast.
+odd|1|Cities and nicknames|Odd one out: which doesn't belong?|Paris|Rome|Venice|Florence|Rome, Venice and Florence are Italian cities, but Paris is in France.
+odd|1|Capitals and countries|Odd one out: which doesn't belong?|Egypt|Japan|China|India|Japan, China and India are in Asia, but Egypt is in Africa.
+odd|1|Rivers, mountains, oceans|Odd one out: which doesn't belong?|Sahara|Everest|Kilimanjaro|Fuji|Everest, Kilimanjaro and Fuji are mountains, but the Sahara is a desert.
+odd|2|Capitals and countries|Odd one out: which doesn't belong?|Rio de Janeiro|Lima|Quito|Bogotá|Lima, Quito and Bogotá are national capitals, but Brazil's capital is Brasília.
+odd|2|Rivers, mountains, oceans|Odd one out: which doesn't belong?|Mekong|Rhine|Danube|Seine|The Rhine, Danube and Seine flow through Europe, but the Mekong is in Asia.
+odd|2|Landmarks and wonders|Odd one out: which doesn't belong?|Petra|Great Sphinx|Pyramids of Giza|Valley of the Kings|The others are in Egypt, but Petra is in Jordan.
+odd|2|Flags and symbols|Odd one out: which doesn't belong?|Japan|China|Vietnam|Turkey|China, Vietnam and Turkey all show a star on their flags, but Japan's has only a circle.
+odd|2|Languages|Odd one out: which doesn't belong?|German|Portuguese|Romanian|Italian|Portuguese, Romanian and Italian grew out of Latin, but German is a Germanic language.
+odd|2|Food and drink origins|Odd one out: which doesn't belong?|Gouda|Brie|Camembert|Roquefort|Brie, Camembert and Roquefort are French cheeses, but Gouda is Dutch.
+odd|2|Islands and borders|Odd one out: which doesn't belong?|Portugal|Nepal|Bolivia|Austria|Nepal, Bolivia and Austria are landlocked, but Portugal has an Atlantic coast.
+odd|2|Cities and nicknames|Odd one out: which doesn't belong?|Cardiff|Glasgow|Aberdeen|Dundee|Glasgow, Aberdeen and Dundee are in Scotland, but Cardiff is the capital of Wales.
+odd|2|Rivers, mountains, oceans|Odd one out: which doesn't belong?|Denali|Matterhorn|Mont Blanc|Eiger|The Matterhorn, Mont Blanc and the Eiger are in the Alps, but Denali is in Alaska.
+odd|3|Capitals and countries|Odd one out: which doesn't belong?|Lima|Canberra|Ottawa|Brasília|Canberra, Ottawa and Brasília are capitals but not their country's largest city, whereas Lima is.
+odd|3|Rivers, mountains, oceans|Odd one out: which doesn't belong?|Amazon|Nile|Yenisei|Mackenzie|The Nile, Yenisei and Mackenzie all flow north, but the Amazon flows east.
+odd|3|Landmarks and wonders|Odd one out: which doesn't belong?|Chichen Itza|Machu Picchu|Cusco|Nazca Lines|The others are in Peru, but Chichen Itza is a Maya site in Mexico.
+odd|3|Flags and symbols|Odd one out: which doesn't belong?|Switzerland|Denmark|Sweden|Finland|Denmark, Sweden and Finland have off-centre Nordic crosses, but Switzerland's cross is centred.
+odd|3|Languages|Odd one out: which doesn't belong?|Polish|Russian|Bulgarian|Ukrainian|Russian, Bulgarian and Ukrainian are written in Cyrillic, but Polish uses the Latin alphabet.
+odd|3|Food and drink origins|Odd one out: which doesn't belong?|Kimchi|Ramen|Tempura|Miso|Ramen, tempura and miso are Japanese foods, but kimchi is Korean.
+odd|3|Islands and borders|Odd one out: which doesn't belong?|Portugal|Spain|Egypt|Turkey|Spain, Egypt and Turkey all have Mediterranean coastlines, but Portugal's coast is only on the Atlantic.
+odd|3|Cities and nicknames|Odd one out: which doesn't belong?|Prague|Vienna|Budapest|Belgrade|Vienna, Budapest and Belgrade stand on the Danube, but Prague is on the Vltava.
+odd|3|Rivers, mountains, oceans|Odd one out: which doesn't belong?|Lake Titicaca|Lake Superior|Lake Huron|Lake Erie|Superior, Huron and Erie are Great Lakes in North America, but Titicaca is in South America.
+list|1|Capitals and countries|Name as many of the seven continents as you can in 20 seconds.|Africa, Antarctica, Asia, Australia, Europe, North America, South America||||Asia covers almost a third of all the land on Earth.
+list|1|Rivers, mountains, oceans|Name as many of the five oceans as you can in 20 seconds.|Pacific, Atlantic, Indian, Southern, Arctic||||The Pacific alone covers more area than all the land on Earth.
+list|1|Islands and borders|Name as many of the four countries of the United Kingdom as you can in 20 seconds.|England, Scotland, Wales, Northern Ireland||||Their capitals are London, Edinburgh, Cardiff and Belfast.
+list|1|Rivers, mountains, oceans|Name as many of the five Great Lakes as you can in 20 seconds.|Superior, Michigan, Huron, Erie, Ontario||||Together they hold about a fifth of the world's fresh surface water.
+list|1|Flags and symbols|Name as many colours of the Olympic rings as you can in 20 seconds.|Blue, Yellow, Black, Green, Red||||Together with the white background, they include a colour from every national flag of 1913.
+list|1|Cities and nicknames|Name as many of New York City's five boroughs as you can in 20 seconds.|Manhattan, Brooklyn, Queens, the Bronx, Staten Island||||The five boroughs were joined into one city in 1898.
+list|1|Capitals and countries|Name as many U.S. states that start with the word New as you can in 20 seconds.|New York, New Jersey, New Mexico, New Hampshire||||New Mexico got its name from Spanish explorers long before Mexico became a country.
+list|2|Capitals and countries|Name as many countries of Central America as you can in 20 seconds.|Belize, Costa Rica, El Salvador, Guatemala, Honduras, Nicaragua, Panama||||Panama is the southernmost link joining Central and South America.
+list|2|Islands and borders|Name the three Baltic countries in 20 seconds.|Estonia, Latvia, Lithuania||||All three regained independence from the Soviet Union in 1991.
+list|2|Capitals and countries|Name as many Canadian provinces as you can in 20 seconds.|Alberta, British Columbia, Manitoba, New Brunswick, Newfoundland and Labrador, Nova Scotia, Ontario, Prince Edward Island, Quebec, Saskatchewan||||Nunavut, one of Canada's three territories, was created in 1999.
+list|2|Capitals and countries|Name as many Australian states as you can in 20 seconds.|New South Wales, Victoria, Queensland, South Australia, Western Australia, Tasmania||||Western Australia covers about a third of the whole country.
+list|2|Islands and borders|Name the four main islands of Japan in 20 seconds.|Honshu, Hokkaido, Kyushu, Shikoku||||Honshu is home to Tokyo, Kyoto and Mount Fuji.
+list|2|Landmarks and wonders|Name as many of the Seven Wonders of the Ancient World as you can in 20 seconds.|Great Pyramid of Giza, Hanging Gardens of Babylon, Statue of Zeus at Olympia, Temple of Artemis at Ephesus, Mausoleum at Halicarnassus, Colossus of Rhodes, Lighthouse of Alexandria||||Only the Great Pyramid of Giza still stands today.
+list|2|Capitals and countries|Name as many New England states as you can in 20 seconds.|Maine, New Hampshire, Vermont, Massachusetts, Rhode Island, Connecticut||||Rhode Island is the smallest U.S. state.
+list|3|Capitals and countries|Name the five Nordic countries in 20 seconds.|Denmark, Finland, Iceland, Norway, Sweden||||Most of their flags share the off-centre cross design.
+list|3|Islands and borders|Name the five Central Asian countries ending in stan in 20 seconds.|Kazakhstan, Kyrgyzstan, Tajikistan, Turkmenistan, Uzbekistan||||The ending stan means land of in Persian.
+list|3|Islands and borders|Name the four U.S. states that border Mexico in 20 seconds.|California, Arizona, New Mexico, Texas||||Texas has the longest stretch of that border.
+list|3|Capitals and countries|Name the three Benelux countries in 20 seconds.|Belgium, Netherlands, Luxembourg||||The name Benelux joins the first letters of the three countries.
+list|3|Flags and symbols|Name the three colours of the flag of Ireland in 20 seconds.|Green, White, Orange||||The white stripe stands for peace between the green and orange traditions.
+list|3|Capitals and countries|Name as many of the seven emirates of the United Arab Emirates as you can in 20 seconds.|Abu Dhabi, Dubai, Sharjah, Ajman, Umm al-Quwain, Ras al-Khaimah, Fujairah||||Abu Dhabi is the largest emirate and holds the national capital.

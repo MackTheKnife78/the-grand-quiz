@@ -1,0 +1,92 @@
+mc|1|Capitals and countries|What is the capital of France?|Paris|Lyon|Marseille|Nice|Paris has been the capital of France for most of the last thousand years.
+mc|1|Rivers, mountains, oceans|Which is the largest ocean on Earth?|Pacific|Atlantic|Indian|Arctic|The Pacific is wider than the Moon at its broadest point.
+mc|1|Capitals and countries|On which continent is Egypt?|Africa|Asia|Europe|South America|Egypt's Sinai Peninsula reaches into Asia, so the country spans two continents.
+mc|1|Rivers, mountains, oceans|What is the longest river in South America?|Amazon|Paraná|Orinoco|Magdalena|The Amazon carries more water than any other river on Earth.
+mc|1|Capitals and countries|Which country is home to the city of Tokyo?|Japan|China|South Korea|Thailand|Tokyo was called Edo until it became Japan's imperial capital in 1868.
+mc|1|Capitals and countries|What is the capital of Italy?|Rome|Milan|Venice|Naples|Rome contains an entire independent country, Vatican City, within its borders.
+mc|1|Capitals and countries|Which European country is shaped like a boot?|Italy|Greece|Portugal|Croatia|The boot's toe is Calabria, and its heel is Apulia.
+mc|1|Rivers, mountains, oceans|Mount Everest sits on the border between Nepal and which country?|China|India|Bhutan|Pakistan|Everest grows a few millimetres taller each year as the Indian plate pushes north.
+mc|1|Capitals and countries|What is the largest country in the world by area?|Russia|Canada|China|United States|Russia stretches across eleven time zones.
+mc|1|Capitals and countries|What is the capital of Spain?|Madrid|Barcelona|Seville|Valencia|Madrid sits almost exactly in the centre of Spain.
+mc|1|Rivers, mountains, oceans|Which desert covers much of northern Africa?|Sahara|Gobi|Kalahari|Atacama|The Sahara is roughly the size of the United States.
+mc|1|Capitals and countries|What is the capital of the United Kingdom?|London|Manchester|Edinburgh|Birmingham|London was founded by the Romans, who called it Londinium.
+mc|1|Islands and borders|Which U.S. state is made up entirely of islands?|Hawaii|Alaska|Florida|Rhode Island|Hawaii's islands were built by volcanoes rising from a hot spot beneath the Pacific.
+mc|1|Capitals and countries|What is the capital of Canada?|Ottawa|Toronto|Vancouver|Montreal|Queen Victoria chose Ottawa as Canada's capital in 1857.
+mc|1|Rivers, mountains, oceans|Which continent is the coldest?|Antarctica|Asia|Europe|North America|Antarctica holds about 70 percent of the world's fresh water as ice.
+mc|1|Landmarks and wonders|In which country would you find the Great Pyramid of Giza?|Egypt|Mexico|Sudan|Peru|The Great Pyramid was the tallest human-made structure for nearly 4000 years.
+mc|1|Rivers, mountains, oceans|Which river flows through London?|Thames|Seine|Severn|Avon|The Thames was once so polluted that 1858 became known as the Great Stink.
+mc|1|Capitals and countries|What is the capital of Germany?|Berlin|Munich|Frankfurt|Hamburg|Berlin was divided by a wall from 1961 to 1989.
+mc|1|Capitals and countries|Which country has the largest population in South America?|Brazil|Argentina|Colombia|Peru|Brazil is the only country in South America where Portuguese is the main language.
+mc|1|Landmarks and wonders|The Statue of Liberty stands in which U.S. city's harbor?|New York|Boston|Philadelphia|San Francisco|The statue's full name is Liberty Enlightening the World.
+mc|1|Rivers, mountains, oceans|Which ocean lies between Africa and Australia?|Indian|Atlantic|Pacific|Arctic|The Indian Ocean is the warmest of the world's oceans.
+mc|1|Islands and borders|Which country borders the United States to the north?|Canada|Mexico|Greenland|Russia|Canada and the United States share the longest international border in the world.
+mc|1|Capitals and countries|What is the capital of Russia?|Moscow|Saint Petersburg|Kazan|Novosibirsk|Moscow's Red Square was named long before communism; krasnaya once also meant beautiful.
+mc|1|Cities and nicknames|Which city is nicknamed the "Big Apple"?|New York City|Chicago|Los Angeles|Boston|The Big Apple nickname was spread by a 1920s sports writer writing about horse racing.
+mc|1|Cities and nicknames|Which Italian city is famous for its canals and gondolas?|Venice|Florence|Rome|Turin|Venice is built on more than one hundred small islands in a lagoon.
+mc|1|Capitals and countries|What is the capital of China?|Beijing|Shanghai|Hong Kong|Guangzhou|Beijing's name means northern capital.
+mc|1|Capitals and countries|By the most common count, how many continents are there?|Seven|Five|Six|Eight|Some countries teach that there are six continents, joining the Americas together.
+mc|1|Flags and symbols|Which country has a red maple leaf on its flag?|Canada|Norway|Switzerland|Austria|Canada's maple leaf flag was first raised in 1965.
+mc|1|Capitals and countries|What is the capital of Egypt?|Cairo|Alexandria|Luxor|Giza|Cairo stands on the Nile, just south of where the river fans out into its delta.
+mc|1|Landmarks and wonders|The Eiffel Tower is in which city?|Paris|Brussels|Lyon|Geneva|The Eiffel Tower was built for the 1889 World's Fair.
+mc|2|Capitals and countries|What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth|Canberra was chosen as a compromise between rivals Sydney and Melbourne.
+mc|2|Capitals and countries|What is the largest country in Africa by area?|Algeria|Nigeria|Egypt|DR Congo|Algeria became Africa's largest country when Sudan split in two in 2011.
+mc|2|Capitals and countries|What is the smallest country in the world by area?|Vatican City|Monaco|San Marino|Liechtenstein|Vatican City covers less than half a square kilometre.
+mc|2|Rivers, mountains, oceans|Which is the longest river in Europe?|Volga|Danube|Rhine|Dnieper|The Volga flows into the Caspian Sea, which has no outlet to the ocean.
+mc|2|Islands and borders|Which strait separates Spain from Morocco?|Strait of Gibraltar|Strait of Hormuz|Bosporus|Strait of Messina|At its narrowest, the Strait of Gibraltar is only about 14 kilometres wide.
+mc|2|Capitals and countries|What is the capital of Turkey?|Ankara|Istanbul|Izmir|Antalya|Ankara became Turkey's capital in 1923, replacing Istanbul.
+mc|2|Rivers, mountains, oceans|Which country has more natural lakes than any other?|Canada|Finland|Russia|United States|Canada has more lakes than the rest of the world combined, by many counts.
+mc|2|Islands and borders|Lake Titicaca lies on the border of Peru and which country?|Bolivia|Chile|Ecuador|Brazil|Lake Titicaca is often called the highest navigable lake in the world.
+mc|2|Capitals and countries|What is the capital of New Zealand?|Wellington|Auckland|Christchurch|Queenstown|Wellington is the southernmost national capital in the world.
+mc|2|Capitals and countries|Which African country was formerly known as Abyssinia?|Ethiopia|Eritrea|Somalia|Kenya|Ethiopia was never colonised, apart from a brief Italian occupation in the 1930s.
+mc|2|Rivers, mountains, oceans|The Atacama, one of the driest deserts on Earth, is mainly in which country?|Chile|Peru|Argentina|Bolivia|Some weather stations in the Atacama have never recorded any rain.
+mc|2|Capitals and countries|What is the capital of Brazil?|Brasília|Rio de Janeiro|São Paulo|Salvador|Brasília was built in about four years and opened as capital in 1960.
+mc|2|Rivers, mountains, oceans|Which mountain range is traditionally used as part of the boundary between Europe and Asia?|Ural Mountains|Alps|Carpathians|Himalayas|The Urals stretch about 2500 kilometres from north to south.
+mc|2|Capitals and countries|Which Swiss city is the seat of the federal government?|Bern|Zurich|Geneva|Basel|Switzerland officially has no capital city, so Bern is called the federal city.
+mc|2|Islands and borders|Which is the largest island in the world (not counting continents)?|Greenland|New Guinea|Borneo|Madagascar|Greenland is mostly covered by an ice sheet up to three kilometres thick.
+mc|2|Landmarks and wonders|The historic city of Timbuktu is in which country?|Mali|Niger|Chad|Mauritania|Timbuktu was a great centre of Islamic learning in the 1400s and 1500s.
+mc|2|Islands and borders|Which U.S. state has the longest coastline?|Alaska|Florida|California|Hawaii|Alaska's coastline is longer than all the other U.S. states' coastlines combined.
+mc|2|Capitals and countries|What is the capital of South Korea?|Seoul|Busan|Incheon|Daegu|Seoul has been Korea's capital for more than 600 years.
+mc|2|Rivers, mountains, oceans|Which body of water separates the Arabian Peninsula from northeast Africa?|Red Sea|Persian Gulf|Black Sea|Mediterranean Sea|The Red Sea is one of the saltiest seas connected to the open ocean.
+mc|2|Cities and nicknames|The city of Marrakesh is in which country?|Morocco|Tunisia|Algeria|Egypt|Marrakesh is nicknamed the Red City for its red sandstone walls.
+mc|2|Rivers, mountains, oceans|Which of these capital cities stands on the Danube?|Vienna|Prague|Warsaw|Kyiv|The Danube flows through or past four capital cities: Vienna, Bratislava, Budapest and Belgrade.
+mc|2|Capitals and countries|What is the capital of Argentina?|Buenos Aires|Córdoba|Rosario|Montevideo|Buenos Aires means fair winds or good airs in Spanish.
+mc|2|Rivers, mountains, oceans|Victoria Falls lies on the border of Zambia and which country?|Zimbabwe|Botswana|Mozambique|Malawi|Victoria Falls is known locally as the smoke that thunders.
+mc|2|Capitals and countries|What is the capital of Norway?|Oslo|Bergen|Stockholm|Trondheim|Oslo was called Christiania for about three hundred years.
+mc|2|Rivers, mountains, oceans|What is the deepest lake in the world?|Lake Baikal|Lake Tanganyika|Lake Superior|Caspian Sea|Lake Baikal holds about a fifth of the world's unfrozen fresh surface water.
+mc|2|Islands and borders|The island of Bali belongs to which country?|Indonesia|Malaysia|Philippines|Thailand|Bali is famous for its Hindu temples in mostly Muslim Indonesia.
+mc|2|Capitals and countries|What is the capital of India?|New Delhi|Mumbai|Kolkata|Bangalore|New Delhi was designed by British architects and became the capital in 1931.
+mc|2|Rivers, mountains, oceans|Which river flows through Baghdad?|Tigris|Euphrates|Jordan|Nile|The Tigris and Euphrates join in southern Iraq before reaching the Persian Gulf.
+mc|2|Landmarks and wonders|The Great Barrier Reef lies off the coast of which Australian state?|Queensland|New South Wales|Western Australia|Victoria|The Great Barrier Reef is the largest structure built by living things.
+mc|2|Capitals and countries|What is the capital of Ireland?|Dublin|Cork|Galway|Belfast|Dublin began as a Viking settlement in the 800s.
+mc|2|Islands and borders|Which landlocked country lies between India and China?|Nepal|Bangladesh|Myanmar|Sri Lanka|Nepal is home to eight of the world's fourteen highest mountains.
+mc|2|Rivers, mountains, oceans|What is the highest mountain in Africa?|Kilimanjaro|Mount Kenya|Mount Stanley|Ras Dashen|Kilimanjaro is the highest mountain in the world that stands alone, not part of a range.
+mc|3|Islands and borders|Counting overseas territories, which country spans the most time zones?|France|Russia|United States|United Kingdom|French overseas territories stretch from the Caribbean to the South Pacific.
+mc|3|Capitals and countries|What is the capital of Kazakhstan?|Astana|Almaty|Tashkent|Bishkek|Astana means capital in the Kazakh language.
+mc|3|Islands and borders|Which country's coastline meets both the Atlantic and Indian Oceans?|South Africa|Namibia|Mozambique|Angola|Cape Agulhas in South Africa is the official dividing point between the two oceans.
+mc|3|Capitals and countries|What is the capital of Bhutan?|Thimphu|Paro|Kathmandu|Punakha|Bhutan's capital Thimphu famously has no traffic lights.
+mc|3|Capitals and countries|La Paz, the world's highest seat of national government, is in which country?|Bolivia|Ecuador|Peru|Colombia|Bolivia's constitutional capital is Sucre, while the government sits in La Paz.
+mc|3|Islands and borders|Lake Victoria is shared by Uganda, Kenya and which other country?|Tanzania|Rwanda|Burundi|Ethiopia|Lake Victoria is the largest lake in Africa.
+mc|3|Capitals and countries|What is the capital of Mongolia?|Ulaanbaatar|Erdenet|Darkhan|Hohhot|Ulaanbaatar is often called the coldest national capital in the world.
+mc|3|Islands and borders|Which two countries share the longest international land border?|Canada and the United States|Russia and Kazakhstan|Chile and Argentina|China and Mongolia|The Canada and United States border is nearly 9000 kilometres long.
+mc|3|Islands and borders|The Strait of Malacca separates the Malay Peninsula from which island?|Sumatra|Java|Borneo|Sulawesi|The Strait of Malacca is one of the busiest shipping lanes in the world.
+mc|3|Capitals and countries|What is the capital of Burkina Faso?|Ouagadougou|Bamako|Niamey|Bobo-Dioulasso|Ouagadougou is often shortened by locals to Ouaga.
+mc|3|Islands and borders|Which river forms much of the border between Texas and Mexico?|Rio Grande|Colorado|Pecos|Red River|In Mexico the Rio Grande is called the Río Bravo.
+mc|3|Islands and borders|What is the world's largest landlocked country?|Kazakhstan|Mongolia|Chad|Bolivia|Kazakhstan is the ninth largest country in the world by area.
+mc|3|Rivers, mountains, oceans|Which sea is the only one with no coastline?|Sargasso Sea|Coral Sea|Tasman Sea|Ross Sea|The Sargasso Sea is named after sargassum, a floating brown seaweed.
+mc|3|Capitals and countries|What is the capital of Myanmar?|Naypyidaw|Yangon|Mandalay|Bago|Naypyidaw officially became Myanmar's capital in 2006.
+mc|3|Landmarks and wonders|The ancient rock-cut city of Petra is in which country?|Jordan|Israel|Syria|Lebanon|Petra's buildings were carved straight into rose-coloured sandstone cliffs.
+mc|3|Islands and borders|The Faroe Islands are a self-governing territory of which country?|Denmark|Norway|Iceland|United Kingdom|The name Faroe is thought to mean sheep islands.
+mc|3|Capitals and countries|Which African country has three capital cities?|South Africa|Nigeria|Kenya|Egypt|South Africa's three capitals are Pretoria, Cape Town and Bloemfontein.
+mc|3|Rivers, mountains, oceans|What is the longest river in Asia?|Yangtze|Yellow River|Mekong|Ganges|The Yangtze flows from the Tibetan Plateau to the sea near Shanghai.
+mc|3|Capitals and countries|What is the capital of Slovenia?|Ljubljana|Zagreb|Bratislava|Maribor|Ljubljana's symbol is a dragon, which appears on its famous Dragon Bridge.
+mc|3|Rivers, mountains, oceans|Point Nemo, the spot farthest from any land, is in which ocean?|Pacific|Atlantic|Indian|Arctic|Astronauts on the space station are often closer to Point Nemo than anyone on land.
+mc|3|Flags and symbols|Which country has the only national flag that is neither a rectangle nor a square?|Nepal|Bhutan|Switzerland|Vatican City|Nepal's flag is two stacked triangles, often said to represent the Himalayas.
+mc|3|Cities and nicknames|Which city was formerly known as Edo?|Tokyo|Kyoto|Osaka|Nagasaki|Tokyo got its new name, meaning eastern capital, in 1868.
+mc|3|Capitals and countries|What is the capital of Nigeria?|Abuja|Lagos|Kano|Ibadan|Abuja replaced Lagos as Nigeria's capital in 1991.
+mc|3|Capitals and countries|After Brazil, which is the largest country in South America by area?|Argentina|Peru|Colombia|Bolivia|Argentina stretches about 3700 kilometres from north to south.
+mc|3|Landmarks and wonders|Which Canadian province is the only officially bilingual one?|New Brunswick|Quebec|Ontario|Manitoba|New Brunswick has been officially bilingual in English and French since 1969.
+mc|3|Rivers, mountains, oceans|Mount Kilimanjaro is in which country?|Tanzania|Kenya|Uganda|Ethiopia|Kilimanjaro is a dormant volcano with three volcanic cones.
+mc|3|Capitals and countries|What is the capital of Uruguay?|Montevideo|Asunción|Punta del Este|Salto|Montevideo was founded by the Spanish in the 1720s.
+mc|3|Landmarks and wonders|Which African country has more ancient pyramids than Egypt?|Sudan|Libya|Ethiopia|Chad|Many of Sudan's pyramids were built by the kings of ancient Kush.
+mc|3|Rivers, mountains, oceans|The Gobi Desert spans northern China and which country?|Mongolia|Kazakhstan|Russia|Afghanistan|Much of the Gobi is bare rock rather than sand.
+mc|3|Capitals and countries|What is the capital of Canada's province of British Columbia?|Victoria|Vancouver|Kelowna|Surrey|Victoria sits on Vancouver Island, not on the mainland.

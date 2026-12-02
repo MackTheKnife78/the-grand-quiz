@@ -1,0 +1,6 @@
+tf|1|Animals|An octopus has three hearts.|True||||Two hearts pump blood to the gills and one to the rest of the body.
+ladder|2|Capitals and countries|I sit on 14 islands ~ I host the Nobel Prize banquet ~ My old town is called Gamla Stan ~ I am the capital of Sweden|Stockholm|Oslo|Copenhagen|Helsinki|Stockholm's metro is often called the world's longest art gallery.
+closest|1|Instruments and genres|How many keys are on a standard piano?|88|keys|||52 keys are white and 36 are black.
+first|2|Ancient world|Which is older: Stonehenge's first stage or the Great Pyramid of Giza?|Stonehenge's first stage|the Great Pyramid of Giza|||Stonehenge's earliest earthworks date to about 3000 BC.
+odd|2|Space|Odd one out: which doesn't belong?|Ganymede|Mercury|Venus|Mars|Ganymede is a moon of Jupiter; the others are planets.
+list|1|Rivers, mountains, oceans|Name as many of the Great Lakes as you can in 20 seconds.|Superior, Michigan, Huron, Erie, Ontario||||Lake Superior alone holds about 10% of the world's surface fresh water.

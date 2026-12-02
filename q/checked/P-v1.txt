@@ -1,0 +1,92 @@
+mc|1|Football codes|How many players does each soccer team have on the field?|11|10|9|12|With ten outfield players and a goalkeeper, a team needs at least seven players to continue a match.
+mc|1|Rules and terms|In which sport would you perform a slam dunk?|Basketball|Volleyball|Tennis|Handball|The slam dunk was banned in American college basketball from 1967 to 1976.
+mc|1|Rules and terms|How many holes are played in a standard round of golf?|18|9|12|21|The standard of eighteen holes comes from the Old Course at St Andrews, set in 1764.
+mc|1|Rules and terms|What is a perfect score in ten-pin bowling?|300|200|250|500|A perfect game needs twelve strikes in a row.
+mc|1|Bat, ball and racket sports|Which sport is played with a shuttlecock?|Badminton|Squash|Table tennis|Tennis|A shuttlecock can leave a racket at well over 300 kilometers per hour.
+mc|1|Olympics|How often are the Summer Olympic Games normally held?|Every four years|Every two years|Every year|Every five years|Since 1994, the Summer and Winter Games have alternated, two years apart.
+mc|1|Board games|In chess, which piece can move only diagonally?|Bishop|Rook|Knight|King|Because it never changes square color, each player has one light-squared and one dark-squared bishop.
+mc|1|Equipment and venues|What color is the center ring of a standard archery target?|Gold|Red|Blue|Black|A standard target has ten scoring rings in five colors: gold, red, blue, black and white.
+mc|1|Football codes|How many points is a touchdown worth in American football?|6|7|3|5|After a touchdown, a team can try for one extra point with a kick or two with a play.
+mc|1|Bat, ball and racket sports|Which sport is played at the Wimbledon Championships?|Tennis|Cricket|Golf|Rugby|Wimbledon, first held in 1877, is played at the All England Club in southwest London.
+mc|1|Football codes|In which sport do players score "tries"?|Rugby|Cricket|Hockey|Lacrosse|A try is scored by touching the ball down over the opponents' goal line.
+mc|1|Olympics|How many rings are on the Olympic flag?|Five|Four|Six|Seven|The rings are blue, yellow, black, green and red on a white background.
+mc|1|Board games|In which game do you win by declaring "checkmate"?|Chess|Checkers|Backgammon|Go|The word checkmate comes from the Persian phrase meaning the king is helpless.
+mc|1|Famous moments (pre-2015)|Michael Jordan is most famous for which sport?|Basketball|Baseball|American football|Golf|Jordan won six NBA championships with the Chicago Bulls in the 1990s.
+mc|1|Rules and terms|How many players does each basketball team have on the court?|Five|Six|Seven|Four|Basketball was invented in 1891 by James Naismith, using peach baskets as goals.
+mc|1|Rules and terms|In tennis, what word means a score of zero?|Love|Nil|Duck|Blank|In tennis, a game goes love, fifteen, thirty, forty, then game.
+mc|1|Rules and terms|In baseball, how many strikes make an out?|Three|Two|Four|Five|A foul ball counts as a strike, except it cannot be the third strike.
+mc|1|Famous moments (pre-2015)|Which sport did Serena Williams play professionally?|Tennis|Golf|Track and field|Volleyball|Serena Williams won her first Grand Slam singles title at the 1999 US Open.
+mc|1|Board games|In which classic board game do you buy properties and collect rent?|Monopoly|Scrabble|Clue|Risk|The four railroads on the American board are Reading, Pennsylvania, B and O, and Short Line.
+mc|1|Board games|How many squares are on a chessboard?|64|32|81|100|Each player controls sixteen pieces, starting on the two rows nearest them.
+mc|1|Equipment and venues|In which sport is the Stanley Cup awarded?|Ice hockey|Basketball|Baseball|American football|The Stanley Cup is named after Lord Stanley, a Governor General of Canada, who donated it in 1892.
+mc|1|Card games and puzzles|How many dots are there in total on a standard six-sided die?|21|18|24|36|Opposite faces of a standard die always add up to seven.
+mc|1|Rules and terms|In bowling, what is it called when you knock down all ten pins with your first ball?|Strike|Spare|Split|Turkey|Knocking down all ten pins with two balls in a frame is called a spare.
+mc|1|Famous moments (pre-2015)|Usain Bolt is famous for which sport?|Sprinting|Swimming|Cycling|Long jump|Bolt won the 100 meters at three straight Olympics, in 2008, 2012 and 2016.
+mc|1|Olympics|In which country was judo created?|Japan|China|Korea|Brazil|Judo was founded by Kano Jigoro in 1882 and became an Olympic sport in 1964.
+mc|1|Rules and terms|In golf, what is a score of one under par on a hole called?|Birdie|Eagle|Bogey|Albatross|A score of one over par on a hole is called a bogey.
+mc|1|Football codes|In soccer, which player may handle the ball inside their own penalty area?|Goalkeeper|Sweeper|Striker|Captain|Goalkeepers may not handle a ball deliberately kicked back to them by a teammate.
+mc|1|Card games and puzzles|How many cards are in a standard deck, not counting jokers?|52|54|48|50|The four suits each hold thirteen cards, from ace to king.
+mc|1|Board games|Which chess piece can jump over other pieces?|Knight|Bishop|Rook|King|The knight moves in an L shape: two squares one way, then one square sideways.
+mc|1|Olympics|About how long is a marathon?|42.2 km (26.2 miles)|26.2 km (16.3 miles)|50 km (31 miles)|32 km (20 miles)|The marathon distance of 42.195 kilometers was first used at the 1908 London Olympics.
+mc|2|Famous moments (pre-2015)|Which country hosted the first FIFA World Cup in 1930?|Uruguay|Brazil|Italy|France|Uruguay beat neighboring Argentina 4-2 in the final in Montevideo.
+mc|2|Olympics|In which city were the first modern Olympic Games held in 1896?|Athens|Paris|London|Rome|About 240 athletes from fourteen nations took part, all of them men.
+mc|2|Rules and terms|How many players are on the field for the defensive team in baseball?|Nine|Eight|Ten|Eleven|The nine fielding positions include the pitcher, catcher, four infielders and three outfielders.
+mc|2|Equipment and venues|What is the diameter of a basketball hoop's rim, in inches?|18|16|20|24|The rim is about twice as wide as the ball, which is roughly nine and a half inches across.
+mc|2|Bat, ball and racket sports|Which Grand Slam tennis tournament is played on clay courts?|French Open|Wimbledon|US Open|Australian Open|The French Open is played at the Stade Roland Garros in Paris.
+mc|2|Rules and terms|In bowling, what are three strikes in a row called?|A turkey|A hat trick|A triple|An eagle|One story says the name comes from early bowling alleys giving a turkey as a prize.
+mc|2|Football codes|How many players does each team have on the field in rugby union?|15|13|11|12|The fifteen players are split into eight forwards and seven backs.
+mc|2|Bat, ball and racket sports|In which sport might a bowler deliver a "googly"?|Cricket|Baseball|Golf|Polo|A googly spins the opposite way from a normal leg spinner's delivery.
+mc|2|Famous moments (pre-2015)|Which boxer called himself "The Greatest"?|Muhammad Ali|Joe Frazier|Mike Tyson|Sugar Ray Leonard|Ali was born Cassius Clay and won Olympic gold in 1960 as a light heavyweight.
+mc|2|Rules and terms|In golf, what is a score of two under par on a hole called?|Eagle|Birdie|Albatross|Condor|Three under par is an albatross, and four under is called a condor.
+mc|2|Equipment and venues|How long is an Olympic-size swimming pool?|50 meters|25 meters|100 meters|75 meters|An Olympic pool has ten lanes, though only the middle eight are used in finals.
+mc|2|Bat, ball and racket sports|In which sport is the Ryder Cup contested?|Golf|Tennis|Sailing|Cricket|The Ryder Cup pits a team from Europe against a team from the United States.
+mc|2|Board games|In which country did the earliest form of chess, chaturanga, develop?|India|China|Persia|Egypt|In chaturanga, the pieces represented the four divisions of an army: infantry, cavalry, elephants and chariots.
+mc|2|Rules and terms|How many points is a basket from beyond the three-point line worth?|3|2|4|1|A shot with a foot on the three-point line counts as two points.
+mc|2|Rules and terms|Which wrestling sport is traditionally Japan's national sport?|Sumo|Judo|Karate|Kendo|Sumo wrestlers lose if they step out of the ring or touch the ground with anything but their feet.
+mc|2|Equipment and venues|The America's Cup is a trophy in which sport?|Sailing|Rowing|Polo|Golf|The America's Cup began in 1851 and is one of the oldest international sporting trophies.
+mc|2|Rules and terms|How many minutes does a regulation professional soccer match last, not counting stoppage time?|90|80|100|120|The match is split into two halves of forty-five minutes with a fifteen-minute break.
+mc|2|Equipment and venues|At which racetrack is the Kentucky Derby run?|Churchill Downs|Belmont Park|Pimlico|Saratoga|The Kentucky Derby has been run every year since 1875 in Louisville.
+mc|2|Rules and terms|What does a red card mean in soccer?|The player is sent off|A first warning|A penalty kick|A substitution|Red and yellow cards were first used at the 1970 World Cup.
+mc|2|Famous moments (pre-2015)|Which famous multi-week cycling race traditionally finishes in Paris?|Tour de France|Giro d'Italia|Vuelta a España|Paris–Roubaix|The race traditionally finishes with laps of the Champs-Élysées.
+mc|2|Board games|How many tiles are in a standard English-language Scrabble set?|100|98|104|120|The English set has two blank tiles, which can stand for any letter.
+mc|2|Card games and puzzles|In poker, which hand ranks highest?|Royal flush|Four of a kind|Full house|Straight|A royal flush is the ace, king, queen, jack and ten of one suit.
+mc|2|Rules and terms|Which sport uses a "stone," a "house" and "sweeping"?|Curling|Lawn bowls|Ice hockey|Bobsleigh|Sweeping the ice in front of a stone helps it travel farther and straighter.
+mc|2|Rules and terms|What is the maximum break in snooker, without a free ball?|147|155|100|180|A maximum break means potting all fifteen reds with blacks, then all the colors.
+mc|2|Rules and terms|In darts, what is the highest possible score with three darts?|180|150|160|200|The treble twenty is a tiny area, about eight millimeters deep.
+mc|2|Rules and terms|Which martial art's name means "empty hand"?|Karate|Taekwondo|Aikido|Kung fu|Karate developed on the island of Okinawa, which is now part of Japan.
+mc|2|Rules and terms|How many players does each volleyball team have on the court?|Six|Five|Seven|Four|Players rotate positions clockwise each time their team wins back the serve.
+mc|2|Football codes|In which country did the sport of hurling originate?|Ireland|Scotland|Wales|Canada|Hurling is played with a wooden stick called a hurley and a small ball called a sliotar.
+mc|2|Famous moments (pre-2015)|Pelé spent most of his club career with which Brazilian team?|Santos|Flamengo|Corinthians|São Paulo|Pelé scored over a thousand goals in his career, by his own count.
+mc|2|Board games|How many pieces does each player start with in standard checkers (draughts)?|12|10|15|16|Pieces that reach the far row are crowned kings and can move backward.
+mc|2|Board games|What color are the stones in the board game Go?|Black and white|Red and black|Black and gold|White and blue|In Go, the black player always makes the first move.
+mc|2|Equipment and venues|How high is a regulation basketball hoop above the floor?|10 feet|9 feet|11 feet|12 feet|James Naismith hung his first peach baskets on a balcony railing ten feet up.
+mc|3|Famous moments (pre-2015)|Which country won the first Rugby World Cup in 1987?|New Zealand|Australia|South Africa|England|The tournament was co-hosted by New Zealand and Australia, and New Zealand beat France in the final.
+mc|3|Famous moments (pre-2015)|Who was the first gymnast to score a perfect 10 at the Olympics?|Nadia Comăneci|Olga Korbut|Simone Biles|Mary Lou Retton|Nadia Comăneci was fourteen when she scored her perfect ten in Montreal in 1976.
+mc|3|Olympics|In which year were the first Winter Olympic Games held?|1924|1908|1932|1920|The first Winter Games were held in Chamonix, France.
+mc|3|Famous moments (pre-2015)|Which male golfer has won the most major championships?|Jack Nicklaus|Tiger Woods|Walter Hagen|Ben Hogan|Jack Nicklaus won eighteen majors, the last at the 1986 Masters at age forty-six.
+mc|3|Bat, ball and racket sports|What is the oldest of tennis's four Grand Slam tournaments?|Wimbledon|US Open|French Open|Australian Open|Wimbledon was first held in 1877 at the All England Club.
+mc|3|Famous moments (pre-2015)|In which sport was the 1980 "Miracle on Ice"?|Ice hockey|Figure skating|Speed skating|Curling|A team of American college players beat the mighty Soviet Union at Lake Placid.
+mc|3|Famous moments (pre-2015)|At which Olympics did Jesse Owens win four gold medals?|Berlin 1936|London 1948|Los Angeles 1932|Amsterdam 1928|Owens won the 100 meters, 200 meters, long jump and sprint relay.
+mc|3|Equipment and venues|How long is a cricket pitch, between the two sets of stumps?|22 yards|20 yards|25 yards|18 yards|Twenty-two yards is one chain, an old unit used by surveyors.
+mc|3|Olympics|Which city hosted the 1992 Summer Olympics?|Barcelona|Atlanta|Seoul|Sydney|Barcelona's Games were the first in decades with no major boycott.
+mc|3|Board games|In chess, which is the only move in which two of your pieces move at once?|Castling|En passant|Promotion|Fork|In castling, the king moves two squares toward a rook, which then jumps to the king's other side.
+mc|3|Olympics|What are the three weapons used in Olympic fencing?|Foil, épée and sabre|Foil, rapier and sabre|Épée, cutlass and foil|Sabre, dagger and épée|Fencing is one of the few sports held at every modern Summer Olympics since 1896.
+mc|3|Famous moments (pre-2015)|Which athlete has won the most Olympic gold medals?|Michael Phelps|Larisa Latynina|Usain Bolt|Carl Lewis|Phelps won eight gold medals at a single Games, in Beijing in 2008.
+mc|3|Bat, ball and racket sports|In cricket, what is a batter's dismissal without scoring called?|A duck|A golden over|A nought|A blob|Getting out first ball without scoring is called a golden duck.
+mc|3|Olympics|Which country has won the most gold medals in the history of the Summer Olympics?|United States|Soviet Union|China|Great Britain|The United States has topped the Summer Olympic gold medal table more often than any other nation.
+mc|3|Rules and terms|What is the maximum number of clubs a golfer may carry during a round under the rules?|14|12|16|10|Carrying extra clubs costs two strokes per hole, up to four strokes, in stroke play.
+mc|3|Bat, ball and racket sports|In which sport is play divided into periods called "chukkas"?|Polo|Lacrosse|Water polo|Hurling|Polo players change horses between chukkas, which last about seven minutes.
+mc|3|Famous moments (pre-2015)|Who was the first person to run a mile in under four minutes, in 1954?|Roger Bannister|John Landy|Jim Ryun|Sebastian Coe|Bannister ran the mile in 3 minutes 59.4 seconds at Oxford, while training to be a doctor.
+mc|3|Rules and terms|In tennis, what is a score of 40–40 called?|Deuce|Advantage|Love-all|Tiebreak|From deuce, a player must win two points in a row to win the game.
+mc|3|Famous moments (pre-2015)|What kind of race is Alaska's Iditarod?|Sled dog race|Marathon|Sailing race|Horse race|The Iditarod runs roughly a thousand miles from Anchorage to Nome.
+mc|3|Bat, ball and racket sports|Badminton takes its name from a country estate in which country?|England|India|Scotland|Ireland|Badminton House in Gloucestershire belongs to the Dukes of Beaufort.
+mc|3|Rules and terms|How many players per team are in the water in water polo, including the goalkeeper?|Seven|Six|Eight|Nine|Water polo players may not touch the bottom of the pool or hold the side.
+mc|3|Famous moments (pre-2015)|Who won the Wimbledon women's singles title a record nine times?|Martina Navratilova|Serena Williams|Steffi Graf|Billie Jean King|Navratilova won her ninth Wimbledon singles title in 1990, at age thirty-three.
+mc|3|Equipment and venues|The Vince Lombardi Trophy is awarded in which sport?|American football|Basketball|Baseball|Ice hockey|The trophy is named after the legendary Green Bay Packers coach Vince Lombardi.
+mc|3|Board games|How many checkers does each player start with in backgammon?|15|12|16|10|Backgammon is played on a board of twenty-four narrow triangles called points.
+mc|3|Famous moments (pre-2015)|In which event did athletes adopt the "Fosbury Flop"?|High jump|Pole vault|Diving|Long jump|Dick Fosbury won Olympic gold in 1968 by going over the bar backward.
+mc|3|Famous moments (pre-2015)|Which country hosted the 2010 FIFA World Cup?|South Africa|Brazil|Germany|Japan|It was the first World Cup held in Africa, and Spain won the final.
+mc|3|Equipment and venues|The U.S. Triple Crown of horse racing is the Kentucky Derby, the Preakness Stakes and which race?|Belmont Stakes|Breeders' Cup Classic|Travers Stakes|Arlington Million|The Belmont Stakes is the longest of the three races, at one and a half miles.
+mc|3|Board games|How many players sit down to a standard game of mahjong?|Four|Two|Three|Six|Mahjong developed in China during the nineteenth century and spread worldwide in the 1920s.
+mc|3|Olympics|Which city hosted the first Summer Olympics held in Asia, in 1964?|Tokyo|Seoul|Beijing|Sapporo|Tokyo also hosted the Summer Games again in 2021, after a one-year delay.
+mc|3|Bat, ball and racket sports|What is the name of the trophy for the men's team competition in international tennis?|Davis Cup|Ryder Cup|Walker Cup|Hopman Cup|The Davis Cup was first contested in 1900 between the United States and Britain.

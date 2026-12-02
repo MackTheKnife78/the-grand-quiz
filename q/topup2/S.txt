@@ -1,0 +1,17 @@
+mc|1|Animals|What do we call a group of fish swimming together?|A school|A herd|A flock|A pack|Swimming in a school helps protect fish from predators.
+mc|3|Physics|What is the name for light bending as it passes from air into water?|Refraction|Reflection|Absorption|Evaporation|Refraction is why a straw looks bent in a glass of water.
+mc|2|Earth and weather|What do we call the imaginary line around Earth halfway between the poles?|The equator|The Prime Meridian|The Arctic Circle|The date line|Day and night are almost equal in length all year at the equator.
+mc|3|Space|What shape is Earth's path around the Sun?|An ellipse|A square|A figure eight|A straight line|The ellipse is only slightly squashed, so it looks almost like a circle.
+mc|3|Chemistry|What do we call a substance that speeds up a chemical reaction without being used up?|A catalyst|A solvent|A crystal|An acid|Enzymes in your body are catalysts that help you digest food.
+mc|1|Plants|What do we call a baby plant that has just sprouted from a seed?|A seedling|A root|A petal|A branch|A seedling first lives on food stored inside its seed.
+mc|2|Human body|Which blood vessels carry blood away from the heart?|Arteries|Veins|Nerves|Tendons|The biggest artery, the aorta, is about as wide as a garden hose.
+mc|2|Physics|What do we call a material that does not let electricity flow through it easily?|An insulator|A conductor|A magnet|A battery|Plastic covers electric wires because it is an insulator.
+tf|1|Animals|Whales are fish.|False||||Whales are mammals that breathe air and feed their calves milk.
+tf|2|Plants|Bamboo is a type of grass.|True||||Some bamboo can grow almost a meter in a single day.
+tf|3|Earth and weather|Measured from base to peak, Mauna Kea in Hawaii is taller than Mount Everest.|True||||Most of Mauna Kea is hidden beneath the Pacific Ocean.
+ladder|1|Animals|My cousins are horses and donkeys ~ I live in herds on the grasslands of Africa ~ Every one of me has a different pattern ~ I wear black and white stripes|Zebra|Giraffe|Antelope|Panda|No two zebras have exactly the same stripe pattern.
+ladder|3|Space|I was found in 1846 after mathematicians predicted where to look ~ My winds are the fastest of any planet ~ I am the eighth planet from the Sun ~ I am a blue planet named after the Roman god of the sea|Neptune|Uranus|Saturn|Jupiter|Neptune takes about 165 Earth years to circle the Sun once.
+closest|1|Inventions and units|How many milliliters are in one liter?|1000|milliliters|||Milli means one thousandth.
+first|2|Space|Which is bigger: Mercury or the Moon?|Mercury|the Moon|||Mercury is about 4880 kilometers wide, while the Moon is about 3470.
+odd|2|Chemistry|Odd one out: which doesn't belong?|Water|Oxygen|Hydrogen|Helium|Oxygen, hydrogen and helium are elements, while water is a compound made of hydrogen and oxygen.
+list|2|Animals|Name as many of Africa's Big Five animals as you can in 20 seconds.|Lion, Leopard, Elephant, Rhinoceros, Buffalo||||The name came from hunters long ago, but today most visitors come only to watch them.

@@ -1,0 +1,92 @@
+mc|1|Music history|Which band was John Lennon a member of?|The Beatles|The Rolling Stones|The Who|The Kinks|The Beatles were formed in Liverpool and took their name partly as a pun on beat music.
+mc|1|Classic film|In the 1939 film The Wizard of Oz, what color are Dorothy's slippers?|Ruby red|Silver|Gold|Emerald green|In L. Frank Baum's original book, Dorothy's magic shoes were silver, not red.
+mc|1|Animation|What is the name of the cowboy toy in Toy Story?|Woody|Buzz|Jessie|Rex|Tom Hanks voiced Woody, and his brother Jim often voices him for toys and games.
+mc|1|Classic film|Who played Jack Dawson in Titanic (1997)?|Leonardo DiCaprio|Brad Pitt|Matt Damon|Johnny Depp|Titanic won 11 Academy Awards, including Best Picture.
+mc|1|Animation|In The Lion King, what is the name of Simba's father?|Mufasa|Scar|Rafiki|Zazu|James Earl Jones voiced Mufasa in both the 1994 film and the 2019 remake.
+mc|1|Classic film|Which superhero is also known as the Dark Knight?|Batman|Superman|Spider-Man|Iron Man|Batman first appeared in Detective Comics in 1939.
+mc|1|Music history|Elvis Presley is known as the King of what?|Rock and roll|Pop|Soul|Country|Elvis had 18 number-one singles in the United States.
+mc|1|Classic film|What is the name of the wizarding school in the Harry Potter films?|Hogwarts|Durmstrang|Beauxbatons|Ilvermorny|The Hogwarts motto means never tickle a sleeping dragon.
+mc|1|Television|Which cartoon family lives at 742 Evergreen Terrace?|The Simpsons|The Griffins|The Flintstones|The Jetsons|The Simpsons began as short cartoons on The Tracey Ullman Show in 1987.
+mc|1|Music history|Who is known as the "King of Pop"?|Michael Jackson|Prince|Elvis Presley|Justin Timberlake|Michael Jackson's moonwalk dazzled viewers on a 1983 Motown television special.
+mc|1|Classic film|In Star Wars, what is the name of Han Solo's ship?|Millennium Falcon|Star Destroyer|X-wing|Slave I|Han Solo boasts that the Millennium Falcon made the Kessel Run in less than twelve parsecs.
+mc|1|Animation|What is the name of the talking snowman in Frozen (2013)?|Olaf|Sven|Kristoff|Hans|Josh Gad provided the voice of Olaf in Frozen.
+mc|1|Instruments and genres|Which instrument has 88 keys on a standard model?|Piano|Organ|Accordion|Harpsichord|A standard piano has 52 white keys and 36 black keys.
+mc|1|Television|In which city is the sitcom Friends mainly set?|New York City|Chicago|Boston|Los Angeles|Although set in New York, Friends was filmed on a studio lot in Burbank, California.
+mc|1|Classic film|Who directed Jurassic Park (1993)?|Steven Spielberg|George Lucas|James Cameron|Ridley Scott|Jurassic Park's dinosaurs mixed groundbreaking computer graphics with life-size animatronic models.
+mc|1|Animation|What is the name of the green ogre in the 2001 DreamWorks film and its sequels?|Shrek|The Grinch|Hulk|Yoda|Shrek began as a 1990 picture book by William Steig.
+mc|1|Animation|What is the name of Mickey Mouse's girlfriend?|Minnie Mouse|Daisy Duck|Clarabelle Cow|Mabel|Minnie Mouse first appeared alongside Mickey in 1928.
+mc|1|Music history|"Bohemian Rhapsody" was a hit for which band?|Queen|Led Zeppelin|Pink Floyd|The Eagles|Bohemian Rhapsody runs nearly six minutes and has no repeating chorus.
+mc|1|Classic film|What is the name of the great lion in The Chronicles of Narnia?|Aslan|Mufasa|Leo|Simba|C. S. Lewis took the name Aslan from the Turkish word for lion.
+mc|1|Television|Which TV show features the characters Sheldon, Leonard and Penny?|The Big Bang Theory|Friends|How I Met Your Mother|Community|The Big Bang Theory ran for twelve seasons, from 2007 to 2019.
+mc|1|Classic film|What is Superman's home planet?|Krypton|Vulcan|Tatooine|Gallifrey|Superman was created by Jerry Siegel and Joe Shuster and first appeared in 1938.
+mc|1|Television|What color is SpongeBob SquarePants?|Yellow|Green|Pink|Blue|SpongeBob creator Stephen Hillenburg first imagined the character as a comic for teaching marine biology.
+mc|1|Classic film|Which film series features the line "May the Force be with you"?|Star Wars|Star Trek|The Matrix|Dune|The first Star Wars film was released in 1977.
+mc|1|Instruments and genres|How many strings does a standard guitar have?|Six|Four|Five|Seven|A standard guitar's strings are usually tuned E, A, D, G, B, E.
+mc|1|Animation|In Finding Nemo, what kind of fish is Nemo?|Clownfish|Blue tang|Angelfish|Goldfish|Real clownfish live safely among the stinging tentacles of sea anemones.
+mc|1|Music history|Which singer, known by one name, had a 1984 hit with "Like a Virgin"?|Madonna|Cher|Beyoncé|Rihanna|Madonna was born Madonna Louise Ciccone in Michigan in 1958.
+mc|1|Classic film|What is the name of Harry Potter's owl?|Hedwig|Errol|Pigwidgeon|Fawkes|Hedwig is a snowy owl, and several trained owls played her in the films.
+mc|1|Classic film|What is the name of Batman's butler?|Alfred|Jarvis|Jeeves|Hudson|Alfred Pennyworth has looked after Bruce Wayne since his parents died.
+mc|1|Classic film|In E.T. the Extra-Terrestrial (1982), which candy does Elliott use to lure E.T.?|Reese's Pieces|M&M's|Skittles|Jelly beans|Sales of Reese's Pieces reportedly soared after E.T. was released.
+mc|1|Classic film|What is James Bond's code number?|007|006|009|001|Ian Fleming named James Bond after an American bird expert.
+mc|2|Awards and firsts|Which film won the first Academy Award for Best Picture?|Wings|Ben-Hur|The Jazz Singer|Metropolis|Its director, William Wellman, had flown as a combat pilot in World War I.
+mc|2|Music history|Who composed the score for Star Wars (1977)?|John Williams|Hans Zimmer|Ennio Morricone|Jerry Goldsmith|John Williams has received more than fifty Oscar nominations.
+mc|2|Animation|What was Walt Disney's first feature-length animated film?|Snow White and the Seven Dwarfs|Pinocchio|Fantasia|Bambi|Snow White and the Seven Dwarfs premiered in December 1937.
+mc|2|Music history|Which band released the album The Dark Side of the Moon?|Pink Floyd|Led Zeppelin|Genesis|Yes|The Dark Side of the Moon stayed on the Billboard album chart for over 900 weeks.
+mc|2|Classic film|In Back to the Future, what speed must the DeLorean reach to travel in time?|88 mph|77 mph|99 mph|121 mph|The DeLorean's time circuits are powered by a flux capacitor.
+mc|2|Awards and firsts|Who played the Joker in The Dark Knight (2008)?|Heath Ledger|Jack Nicholson|Joaquin Phoenix|Jared Leto|Heath Ledger won a posthumous Oscar for Best Supporting Actor for the role.
+mc|2|Music history|Which album is most often cited as the best-selling album of all time?|Thriller|Back in Black|Rumours|Abbey Road|Thriller was released in 1982 and produced by Quincy Jones.
+mc|2|Television|Which TV series is set mainly on the fictional continent of Westeros?|Game of Thrones|The Witcher|The Wheel of Time|Vikings|Game of Thrones is based on George R. R. Martin's book series A Song of Ice and Fire.
+mc|2|Music history|Which singer was known as the "Queen of Soul"?|Aretha Franklin|Whitney Houston|Diana Ross|Tina Turner|In 1987 Aretha Franklin became the first woman inducted into the Rock and Roll Hall of Fame.
+mc|2|Classic film|In The Matrix, which color pill does Neo take?|Red|Blue|Green|White|The Matrix was released in 1999 and popularised the slow-motion bullet time effect.
+mc|2|Television|What fictional Indiana town is the setting of Stranger Things?|Hawkins|Derry|Twin Peaks|Sunnydale|Stranger Things is set in the 1980s and first streamed in 2016.
+mc|2|Classic film|Who directed Pulp Fiction?|Quentin Tarantino|Martin Scorsese|Guy Ritchie|Joel Coen|Pulp Fiction won the Palme d'Or at the 1994 Cannes Film Festival.
+mc|2|Television|What is the name of the coffee house in Friends?|Central Perk|Monk's Café|The Brew|Java Joe's|The orange sofa in Central Perk became one of television's most famous props.
+mc|2|Music history|Which Beatles album cover shows the band walking across a zebra crossing?|Abbey Road|Let It Be|Revolver|Help!|Abbey Road is named after the London street where the Beatles recorded.
+mc|2|Classic film|Who played the title role in Forrest Gump?|Tom Hanks|Robin Williams|Kevin Costner|Bill Murray|Tom Hanks won his second Best Actor Oscar in a row for Forrest Gump.
+mc|2|Music history|"The Four Seasons" is a set of violin concertos by which composer?|Antonio Vivaldi|Johann Sebastian Bach|George Frideric Handel|Joseph Haydn|Vivaldi published The Four Seasons with poems describing each season.
+mc|2|Television|What is the name of the paper company in the U.S. version of The Office?|Dunder Mifflin|Wernham Hogg|Initech|Vance Refrigeration|The American Office was adapted from a British series created by Ricky Gervais and Stephen Merchant.
+mc|2|Behind the scenes|Which 1975 film about a great white shark is often called the first summer blockbuster?|Jaws|Orca|The Deep|Piranha|The mechanical shark kept breaking down, so Spielberg showed it far less than planned.
+mc|2|Music history|What is the real name of the rapper Eminem?|Marshall Mathers|Curtis Jackson|Shawn Carter|Calvin Broadus|Eminem's stage name comes from his initials, M and M.
+mc|2|Classic film|In which film does Humphrey Bogart say "Here's looking at you, kid"?|Casablanca|The Big Sleep|Citizen Kane|The Maltese Falcon|Casablanca won the Academy Award for Best Picture.
+mc|2|Music history|Which group sang "Dancing Queen"?|ABBA|Boney M.|Bee Gees|Roxette|ABBA won the 1974 Eurovision Song Contest with Waterloo.
+mc|2|Classic film|How many Infinity Stones are there in the Marvel films?|Six|Five|Seven|Nine|The six stones control space, reality, power, mind, time and soul.
+mc|2|Classic film|Which hobbit did Elijah Wood play in The Lord of the Rings films?|Frodo Baggins|Samwise Gamgee|Bilbo Baggins|Pippin Took|The Lord of the Rings trilogy was filmed in New Zealand.
+mc|2|Television|In Breaking Bad, which chemistry teacher becomes a drug manufacturer?|Walter White|Jesse Pinkman|Saul Goodman|Hank Schrader|Bryan Cranston won four Emmy Awards for playing Walter White.
+mc|2|Music history|Which musical features the song "Memory" and is based on poems by T.S. Eliot?|Cats|Les Misérables|Evita|The Phantom of the Opera|Andrew Lloyd Webber wrote the music for Cats, which opened in London in 1981.
+mc|2|Music history|Who was the lead singer of Nirvana?|Kurt Cobain|Eddie Vedder|Chris Cornell|Dave Grohl|Nirvana's 1991 album Nevermind made grunge famous worldwide.
+mc|2|Classic film|Which actor has played both Wolverine and P.T. Barnum?|Hugh Jackman|Ryan Reynolds|Chris Hemsworth|Russell Crowe|Hugh Jackman played P.T. Barnum in the 2017 musical The Greatest Showman.
+mc|2|Animation|In Pixar's Up, what lifts Carl's house into the sky?|Balloons|A blimp|A tornado|Rockets|Up was the first animated film to open the Cannes Film Festival.
+mc|2|Instruments and genres|What instrument was jazz legend Miles Davis best known for playing?|Trumpet|Saxophone|Trombone|Piano|Miles Davis's 1959 album Kind of Blue is one of the best-selling jazz records ever.
+mc|2|Music history|Which composer wrote the "Moonlight Sonata"?|Ludwig van Beethoven|Frédéric Chopin|Wolfgang Amadeus Mozart|Franz Liszt|The nickname Moonlight Sonata was given by a critic after Beethoven's death.
+mc|2|Television|The 1960s TV series Star Trek followed the crew of which starship?|USS Enterprise|USS Voyager|Serenity|Galactica|The original Star Trek ran on NBC for three seasons from 1966.
+mc|2|Music history|ABBA came from which country?|Sweden|Norway|Denmark|Finland|ABBA's name uses the first letters of the four members' first names.
+mc|3|Classic film|Who directed the 1927 silent film Metropolis?|Fritz Lang|F.W. Murnau|Sergei Eisenstein|D.W. Griffith|Metropolis is set in a futuristic city and features a famous robot built to look like a woman named Maria.
+mc|3|Awards and firsts|Which film tied Ben-Hur's record of 11 Academy Awards in 1998?|Titanic|Gone with the Wind|West Side Story|Schindler's List|Ben-Hur, Titanic and The Return of the King share the record of 11 Oscars.
+mc|3|Music history|What was Freddie Mercury's birth name?|Farrokh Bulsara|Frederick Merrick|Farid Bulsar|Frank Mercer|Freddie Mercury was born in Zanzibar in 1946.
+mc|3|Music history|Which composer wrote the opera The Magic Flute?|Wolfgang Amadeus Mozart|Ludwig van Beethoven|Giuseppe Verdi|Richard Wagner|The Magic Flute features the Queen of the Night, whose aria reaches famously high notes.
+mc|3|Television|In which year did MTV launch in the United States?|1981|1978|1984|1986|MTV began broadcasting on August 1, 1981.
+mc|3|Awards and firsts|Who was the first actor to win an Academy Award posthumously?|Peter Finch|Heath Ledger|James Dean|Spencer Tracy|Peter Finch won Best Actor for the 1976 film Network after dying in early 1977.
+mc|3|Classic film|In Citizen Kane, what turns out to be "Rosebud"?|A sled|A horse|A woman|A flower|The sled is burned in the final scene, revealing its painted name.
+mc|3|Music history|Which band's original lineup included Syd Barrett?|Pink Floyd|The Doors|Cream|Jethro Tull|Syd Barrett wrote most of Pink Floyd's first album before leaving the band in 1968.
+mc|3|Classic film|Which director made Seven Samurai and Rashomon?|Akira Kurosawa|Yasujirō Ozu|Hayao Miyazaki|Kenji Mizoguchi|Seven Samurai inspired the American Western The Magnificent Seven.
+mc|3|Awards and firsts|Which Studio Ghibli film won the Academy Award for Best Animated Feature in 2003?|Spirited Away|Princess Mononoke|My Neighbor Totoro|Howl's Moving Castle|Spirited Away was directed by Hayao Miyazaki and released in Japan in 2001.
+mc|3|Television|What was the first music video played on MTV?|"Video Killed the Radio Star"|"Thriller"|"Take On Me"|"Money for Nothing"|Video Killed the Radio Star was recorded by the British group the Buggles.
+mc|3|Classic film|In Hitchcock's Psycho, what is the name of the motel?|Bates Motel|Overlook Motel|Norman Inn|Crane Lodge|Psycho was based on a 1959 novel by Robert Bloch.
+mc|3|Awards and firsts|Who won the first Academy Award for Best Actress?|Janet Gaynor|Mary Pickford|Greta Garbo|Bette Davis|Janet Gaynor won for three films at once at the first ceremony.
+mc|3|Classic film|What is the name of the commercial spaceship in Alien (1979)?|Nostromo|Sulaco|Prometheus|Discovery|Nostromo is the name of a novel by Joseph Conrad.
+mc|3|Music history|Who composed the music for the ballet The Nutcracker?|Pyotr Ilyich Tchaikovsky|Igor Stravinsky|Sergei Prokofiev|Nikolai Rimsky-Korsakov|The Nutcracker premiered in Saint Petersburg in 1892.
+mc|3|Music history|According to Guinness World Records, what is the best-selling single of all time?|"White Christmas" by Bing Crosby|"Candle in the Wind 1997" by Elton John|"Rock Around the Clock" by Bill Haley|"Shape of You" by Ed Sheeran|Irving Berlin wrote White Christmas, and Bing Crosby first sang it in the 1942 film Holiday Inn.
+mc|3|Classic film|Who directed 2001: A Space Odyssey?|Stanley Kubrick|Ridley Scott|Andrei Tarkovsky|George Lucas|Stanley Kubrick co-wrote 2001: A Space Odyssey with author Arthur C. Clarke.
+mc|3|Music history|Which singer-songwriter released the album Blue in 1971?|Joni Mitchell|Carole King|Joan Baez|Carly Simon|Joni Mitchell was born in Canada in 1943.
+mc|3|Classic film|In The Godfather, which animal's head is left in a film producer's bed?|Horse|Dog|Bull|Goat|The Godfather is based on a 1969 novel by Mario Puzo.
+mc|3|Classic film|What is the name of the ship's computer in 2001: A Space Odyssey?|HAL 9000|Skynet|Mother|WOPR|HAL sings the song Daisy Bell as he is shut down.
+mc|3|Music history|Which composer wrote "Ride of the Valkyries"?|Richard Wagner|Gustav Mahler|Johann Strauss II|Richard Strauss|Ride of the Valkyries comes from Die Walküre, part of Wagner's Ring cycle.
+mc|3|Music history|In which year was Bob Dylan awarded the Nobel Prize in Literature?|2016|2012|2008|2019|Dylan was the first songwriter to receive the Nobel Prize in Literature.
+mc|3|Music history|Which jazz trumpeter and singer was nicknamed "Satchmo"?|Louis Armstrong|Duke Ellington|Dizzy Gillespie|Count Basie|Louis Armstrong's What a Wonderful World became a hit in Britain in 1968.
+mc|3|Animation|What was the first feature-length film made entirely with computer animation?|Toy Story|Shrek|A Bug's Life|Antz|Toy Story was the first animated film nominated for Best Original Screenplay.
+mc|3|Television|Which animated series is the longest-running American scripted primetime TV series?|The Simpsons|Family Guy|South Park|King of the Hill|Matt Groening named most of the Simpson family after members of his own family.
+mc|3|Music history|Which Italian composer wrote the scores for many "spaghetti westerns," including The Good, the Bad and the Ugly?|Ennio Morricone|Nino Rota|Giorgio Moroder|Riz Ortolani|Ennio Morricone won an Oscar for the score of The Hateful Eight.
+mc|3|Awards and firsts|Which 1941 film is ranked first on the American Film Institute's original list of the 100 greatest American movies?|Citizen Kane|Casablanca|The Godfather|Gone with the Wind|The AFI list was first published in 1998.
+mc|3|Music history|The Broadway musical Hamilton was written by whom?|Lin-Manuel Miranda|Stephen Sondheim|Andrew Lloyd Webber|Jason Robert Brown|Hamilton opened on Broadway in 2015 and tells the story of Alexander Hamilton.
+mc|3|Classic film|What were the first names of the four Marx Brothers who made films together in the 1930s?|Groucho, Chico, Harpo and Zeppo|Groucho, Chico, Harpo and Gummo|Groucho, Chico, Harpo and Moe|Groucho, Larry, Harpo and Zeppo|Harpo never spoke on screen and communicated with a horn and whistles.
+mc|3|Music history|Which reggae musician recorded "No Woman, No Cry" with the Wailers?|Bob Marley|Peter Tosh|Jimmy Cliff|Toots Hibbert|Bob Marley was born in Jamaica in 1945 and died in 1981.

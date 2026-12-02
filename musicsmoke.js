@@ -1,0 +1,33 @@
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const p=await b.newPage({viewport:{width:1200,height:900}});
+const errs=[],log=[];p.on('pageerror',e=>errs.push('PAGE '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(m.text())});
+await p.goto('file://'+(process.env.GQ_ROOT||__dirname)+'/dist/index.html');await p.waitForTimeout(500);
+const M=()=>p.evaluate(()=>({cue:window.__music.cue,playing:window.__music.playing,on:window.__music.on,vol:window.__music.vol,rms:window.__music.rms?window.__music.rms():-1,patched:window.__music.patched}));
+const expect=async(name,label)=>{await p.waitForTimeout(700);const m=await M();log.push(label+': '+JSON.stringify(m));if(m.playing!==name)errs.push('ASSERT '+label+' expected '+name+' got '+m.playing)};
+if(!(await p.$('#mu-on')))errs.push('ASSERT music controls missing in gear panel');
+await p.mouse.click(5,5);await expect('menu','setup');
+if((await M()).rms<=0.0005)errs.push('ASSERT menu is silent');
+if((await M()).patched)errs.push('ASSERT music context still has fx classifier');
+await p.click('#startBtn');await expect('menu','rollcall');
+await p.click('#introGo');await expect('bed','board');
+await p.evaluate(()=>{const S=window.__poly.S;S.phase='roll';S.q=null;window.__poly.ask({c:0,seal:false,d:'mix'})});await expect('think','question');
+await p.evaluate(()=>document.dispatchEvent(new CustomEvent('gq:pick',{detail:{player:0,cat:1}})));await expect('finale','seal attempt');
+await p.evaluate(()=>{const P=window.__poly.S.players;P.forEach(pl=>pl.st=pl.st||{q:1,ok:1,steals:0,hard:0,best:1,maxDef:0});window.__poly.showWin(0)});await expect('winner','winner');
+if((await M()).rms<=0.0005)errs.push('ASSERT winner is silent');
+// toggle off/on + volume persist
+await p.evaluate(()=>{document.querySelector('.fx-gbtn').click()});await p.click('#mu-on');await p.waitForTimeout(300);
+let m=await M();if(m.on||m.playing)errs.push('ASSERT toggle off failed '+JSON.stringify(m));
+await p.click('#mu-on');await p.fill('#mu-vol','60');await p.waitForTimeout(800);m=await M();
+if(!m.on||m.playing!=='winner'||Math.abs(m.vol-.6)>.01)errs.push('ASSERT toggle on/vol failed '+JSON.stringify(m));
+const st=await p.evaluate(()=>localStorage.getItem('grandquiz-music'));
+await p.evaluate(()=>document.dispatchEvent(new CustomEvent('gq:seal',{detail:{player:0,cat:0}})));
+if(!(await p.evaluate(()=>window.__music.dipUntil>Date.now())))errs.push('ASSERT no dip on gq:seal');
+// r3: music is independent of the Sound effects setting (the hidden sfx->music link was removed; music has its own toggle)
+{const q=await b.newPage();q.on('pageerror',e=>errs.push('PAGE2 '+e.message));await q.goto('file://'+(process.env.GQ_ROOT||__dirname)+'/dist/index.html');
+ await q.evaluate(()=>{localStorage.removeItem('grandquiz-music');const f=JSON.parse(localStorage.getItem('grandquiz-v1-set')||'{}');f.sfx=false;localStorage.setItem('grandquiz-v1-set',JSON.stringify(f))});
+ await q.reload();await q.waitForTimeout(400);await q.mouse.click(5,5);await q.waitForTimeout(500);
+ let r=await q.evaluate(()=>({on:__music.on,pl:__music.playing}));if(!r.on||r.pl!=='menu')errs.push('ASSERT sfx off must not switch music off '+JSON.stringify(r));
+ await q.evaluate(()=>document.dispatchEvent(new CustomEvent('gq:settings',{detail:{sfx:false,host:true,hostMode:'auto'}})));await q.waitForTimeout(600);
+ r=await q.evaluate(()=>({on:__music.on,pl:__music.playing}));if(!r.on||r.pl!=='menu')errs.push('ASSERT gq:settings sfx off must not stop music '+JSON.stringify(r));
+ log.push('sfx-follow: '+JSON.stringify(r));await q.close()}if(!/"vol":0.6/.test(st))errs.push('ASSERT not persisted '+st);
+console.log(log.join('\n'));console.log(errs.length?'FAIL\n'+errs.join('\n'):'MUSIC SMOKE OK');await b.close();process.exit(errs.length?1:0)})();

@@ -1,0 +1,559 @@
+#G
+1|What is the capital of France?|Paris|Lyon|Marseille|Nice
+1|Which is the largest ocean on Earth?|Pacific|Atlantic|Indian|Arctic
+1|On which continent is Egypt?|Africa|Asia|Europe|South America
+1|What is the longest river in South America?|Amazon|Paraná|Orinoco|Magdalena
+1|Which country is home to the city of Tokyo?|Japan|China|South Korea|Thailand
+1|What is the capital of Italy?|Rome|Milan|Venice|Naples
+1|Which European country is shaped like a boot?|Italy|Greece|Portugal|Croatia
+1|Mount Everest sits on the border between Nepal and which country?|China|India|Bhutan|Pakistan
+1|What is the largest country in the world by area?|Russia|Canada|China|United States
+1|What is the capital of Spain?|Madrid|Barcelona|Seville|Valencia
+1|Which desert covers much of northern Africa?|Sahara|Gobi|Kalahari|Atacama
+1|What is the capital of the United Kingdom?|London|Manchester|Edinburgh|Birmingham
+1|Which U.S. state is made up entirely of islands?|Hawaii|Alaska|Florida|Rhode Island
+1|What is the capital of Canada?|Ottawa|Toronto|Vancouver|Montreal
+1|Which continent is the coldest?|Antarctica|Asia|Europe|North America
+1|In which country would you find the Great Pyramid of Giza?|Egypt|Mexico|Sudan|Peru
+1|Which river flows through London?|Thames|Seine|Severn|Avon
+1|What is the capital of Germany?|Berlin|Munich|Frankfurt|Hamburg
+1|Which country has the largest population in South America?|Brazil|Argentina|Colombia|Peru
+1|The Statue of Liberty stands in which U.S. city's harbor?|New York|Boston|Philadelphia|San Francisco
+1|Which ocean lies between Africa and Australia?|Indian|Atlantic|Pacific|Arctic
+1|Which country borders the United States to the north?|Canada|Mexico|Greenland|Russia
+1|What is the capital of Russia?|Moscow|Saint Petersburg|Kazan|Novosibirsk
+1|Which city is nicknamed the "Big Apple"?|New York City|Chicago|Los Angeles|Boston
+1|Which Italian city is famous for its canals and gondolas?|Venice|Florence|Rome|Turin
+1|What is the capital of China?|Beijing|Shanghai|Hong Kong|Guangzhou
+1|By the most common count, how many continents are there?|Seven|Five|Six|Eight
+1|Which country has a red maple leaf on its flag?|Canada|Norway|Switzerland|Austria
+1|What is the capital of Egypt?|Cairo|Alexandria|Luxor|Giza
+1|The Eiffel Tower is in which city?|Paris|Brussels|Lyon|Geneva
+2|What is the capital of Australia?|Canberra|Sydney|Melbourne|Perth
+2|What is the largest country in Africa by area?|Algeria|Nigeria|Egypt|DR Congo
+2|What is the smallest country in the world by area?|Vatican City|Monaco|San Marino|Liechtenstein
+2|Which is the longest river in Europe?|Volga|Danube|Rhine|Dnieper
+2|Which strait separates Spain from Morocco?|Strait of Gibraltar|Strait of Hormuz|Bosporus|Strait of Messina
+2|What is the capital of Turkey?|Ankara|Istanbul|Izmir|Antalya
+2|Which country has more natural lakes than any other?|Canada|Finland|Russia|United States
+2|Lake Titicaca lies on the border of Peru and which country?|Bolivia|Chile|Ecuador|Brazil
+2|What is the capital of New Zealand?|Wellington|Auckland|Christchurch|Queenstown
+2|Which African country was formerly known as Abyssinia?|Ethiopia|Eritrea|Somalia|Kenya
+2|The Atacama, one of the driest deserts on Earth, is mainly in which country?|Chile|Peru|Argentina|Bolivia
+2|What is the capital of Brazil?|Brasília|Rio de Janeiro|São Paulo|Salvador
+2|Which mountain range is traditionally used as part of the boundary between Europe and Asia?|Ural Mountains|Alps|Carpathians|Himalayas
+2|Which Swiss city is the seat of the federal government?|Bern|Zurich|Geneva|Basel
+2|Which is the largest island in the world (not counting continents)?|Greenland|New Guinea|Borneo|Madagascar
+2|The historic city of Timbuktu is in which country?|Mali|Niger|Chad|Mauritania
+2|Which U.S. state has the longest coastline?|Alaska|Florida|California|Hawaii
+2|What is the capital of South Korea?|Seoul|Busan|Incheon|Daegu
+2|Which body of water separates the Arabian Peninsula from northeast Africa?|Red Sea|Persian Gulf|Black Sea|Mediterranean Sea
+2|The city of Marrakesh is in which country?|Morocco|Tunisia|Algeria|Egypt
+2|Which of these capital cities stands on the Danube?|Vienna|Prague|Warsaw|Kyiv
+2|What is the capital of Argentina?|Buenos Aires|Córdoba|Rosario|Montevideo
+2|Victoria Falls lies on the border of Zambia and which country?|Zimbabwe|Botswana|Mozambique|Malawi
+2|What is the capital of Norway?|Oslo|Bergen|Stockholm|Trondheim
+2|What is the deepest lake in the world?|Lake Baikal|Lake Tanganyika|Lake Superior|Caspian Sea
+2|The island of Bali belongs to which country?|Indonesia|Malaysia|Philippines|Thailand
+2|What is the capital of India?|New Delhi|Mumbai|Kolkata|Bangalore
+2|Which river flows through Baghdad?|Tigris|Euphrates|Jordan|Nile
+2|The Great Barrier Reef lies off the coast of which Australian state?|Queensland|New South Wales|Western Australia|Victoria
+2|What is the capital of Ireland?|Dublin|Cork|Galway|Belfast
+2|Which landlocked country lies between India and China?|Nepal|Bangladesh|Myanmar|Sri Lanka
+2|What is the highest mountain in Africa?|Kilimanjaro|Mount Kenya|Mount Stanley|Ras Dashen
+3|Counting overseas territories, which country spans the most time zones?|France|Russia|United States|United Kingdom
+3|What is the capital of Kazakhstan?|Astana|Almaty|Tashkent|Bishkek
+3|Which country's coastline meets both the Atlantic and Indian Oceans?|South Africa|Namibia|Mozambique|Angola
+3|What is the capital of Bhutan?|Thimphu|Paro|Kathmandu|Punakha
+3|La Paz, the world's highest seat of national government, is in which country?|Bolivia|Ecuador|Peru|Colombia
+3|Lake Victoria is shared by Uganda, Kenya and which other country?|Tanzania|Rwanda|Burundi|Ethiopia
+3|What is the capital of Mongolia?|Ulaanbaatar|Erdenet|Darkhan|Hohhot
+3|Which two countries share the longest international land border?|Canada and the United States|Russia and Kazakhstan|Chile and Argentina|China and Mongolia
+3|The Strait of Malacca separates the Malay Peninsula from which island?|Sumatra|Java|Borneo|Sulawesi
+3|What is the capital of Burkina Faso?|Ouagadougou|Bamako|Niamey|Bobo-Dioulasso
+3|Which river forms much of the border between Texas and Mexico?|Rio Grande|Colorado|Pecos|Red River
+3|What is the world's largest landlocked country?|Kazakhstan|Mongolia|Chad|Bolivia
+3|Which sea is the only one with no coastline?|Sargasso Sea|Coral Sea|Tasman Sea|Ross Sea
+3|What is the capital of Myanmar?|Naypyidaw|Yangon|Mandalay|Bago
+3|The ancient rock-cut city of Petra is in which country?|Jordan|Israel|Syria|Lebanon
+3|The Faroe Islands are a self-governing territory of which country?|Denmark|Norway|Iceland|United Kingdom
+3|Which African country has three capital cities?|South Africa|Nigeria|Kenya|Egypt
+3|What is the longest river in Asia?|Yangtze|Yellow River|Mekong|Ganges
+3|What is the capital of Slovenia?|Ljubljana|Zagreb|Bratislava|Maribor
+3|Point Nemo, the spot farthest from any land, is in which ocean?|Pacific|Atlantic|Indian|Arctic
+3|Which country has the only national flag that is neither a rectangle nor a square?|Nepal|Bhutan|Switzerland|Vatican City
+3|Which city was formerly known as Edo?|Tokyo|Kyoto|Osaka|Nagasaki
+3|What is the capital of Nigeria?|Abuja|Lagos|Kano|Ibadan
+3|After Brazil, which is the largest country in South America by area?|Argentina|Peru|Colombia|Bolivia
+3|Which Canadian province is the only officially bilingual one?|New Brunswick|Quebec|Ontario|Manitoba
+3|Mount Kilimanjaro is in which country?|Tanzania|Kenya|Uganda|Ethiopia
+3|What is the capital of Uruguay?|Montevideo|Asunción|Punta del Este|Salto
+3|Which country has more ancient pyramids than Egypt?|Sudan|Mexico|Peru|Libya
+3|The Gobi Desert spans northern China and which country?|Mongolia|Kazakhstan|Russia|Afghanistan
+3|What is the capital of Canada's province of British Columbia?|Victoria|Vancouver|Kelowna|Surrey
+#E
+1|Which band was John Lennon a member of?|The Beatles|The Rolling Stones|The Who|The Kinks
+1|In the 1939 film The Wizard of Oz, what color are Dorothy's slippers?|Ruby red|Silver|Gold|Emerald green
+1|What is the name of the cowboy toy in Toy Story?|Woody|Buzz|Jessie|Rex
+1|Who played Jack Dawson in Titanic (1997)?|Leonardo DiCaprio|Brad Pitt|Matt Damon|Johnny Depp
+1|In The Lion King, what is the name of Simba's father?|Mufasa|Scar|Rafiki|Zazu
+1|Which superhero is also known as the Dark Knight?|Batman|Superman|Spider-Man|Iron Man
+1|Elvis Presley is known as the King of what?|Rock and roll|Pop|Soul|Country
+1|What is the name of the wizarding school in the Harry Potter films?|Hogwarts|Durmstrang|Beauxbatons|Ilvermorny
+1|Which cartoon family lives at 742 Evergreen Terrace?|The Simpsons|The Griffins|The Flintstones|The Jetsons
+1|Who is known as the "King of Pop"?|Michael Jackson|Prince|Elvis Presley|Justin Timberlake
+1|In Star Wars, what is the name of Han Solo's ship?|Millennium Falcon|Star Destroyer|X-wing|Slave I
+1|What is the name of the talking snowman in Frozen (2013)?|Olaf|Sven|Kristoff|Hans
+1|Which instrument has 88 keys on a standard model?|Piano|Organ|Accordion|Harpsichord
+1|In which city is the sitcom Friends mainly set?|New York City|Chicago|Boston|Los Angeles
+1|Who directed Jurassic Park (1993)?|Steven Spielberg|George Lucas|James Cameron|Ridley Scott
+1|What is the name of the green ogre in the 2001 DreamWorks film and its sequels?|Shrek|The Grinch|Hulk|Yoda
+1|What is the name of Mickey Mouse's girlfriend?|Minnie Mouse|Daisy Duck|Clarabelle Cow|Mabel
+1|"Bohemian Rhapsody" was a hit for which band?|Queen|Led Zeppelin|Pink Floyd|The Eagles
+1|What is the name of the great lion in The Chronicles of Narnia?|Aslan|Mufasa|Leo|Simba
+1|Which TV show features the characters Sheldon, Leonard and Penny?|The Big Bang Theory|Friends|How I Met Your Mother|Community
+1|What is Superman's home planet?|Krypton|Vulcan|Tatooine|Gallifrey
+1|What color is SpongeBob SquarePants?|Yellow|Green|Pink|Blue
+1|Which film series features the line "May the Force be with you"?|Star Wars|Star Trek|The Matrix|Dune
+1|How many strings does a standard guitar have?|Six|Four|Five|Seven
+1|In Finding Nemo, what kind of fish is Nemo?|Clownfish|Blue tang|Angelfish|Goldfish
+1|Which singer, known by one name, had a 1984 hit with "Like a Virgin"?|Madonna|Cher|Beyoncé|Rihanna
+1|What is the name of Harry Potter's owl?|Hedwig|Errol|Pigwidgeon|Fawkes
+1|What is the name of Batman's butler?|Alfred|Jarvis|Jeeves|Hudson
+1|In E.T. the Extra-Terrestrial (1982), which candy does Elliott use to lure E.T.?|Reese's Pieces|M&M's|Skittles|Jelly beans
+1|What is James Bond's code number?|007|006|009|001
+2|Which film won the first Academy Award for Best Picture?|Wings|Sunrise|The Jazz Singer|Metropolis
+2|Who composed the score for Star Wars (1977)?|John Williams|Hans Zimmer|Ennio Morricone|Jerry Goldsmith
+2|What was Walt Disney's first feature-length animated film?|Snow White and the Seven Dwarfs|Pinocchio|Fantasia|Bambi
+2|Which band released the album The Dark Side of the Moon?|Pink Floyd|Led Zeppelin|Genesis|Yes
+2|In Back to the Future, what speed must the DeLorean reach to travel in time?|88 mph|77 mph|99 mph|121 mph
+2|Who played the Joker in The Dark Knight (2008)?|Heath Ledger|Jack Nicholson|Joaquin Phoenix|Jared Leto
+2|Which album is most often cited as the best-selling album of all time?|Thriller|Back in Black|Rumours|Abbey Road
+2|Which TV series is set mainly on the fictional continent of Westeros?|Game of Thrones|The Witcher|The Wheel of Time|Vikings
+2|Which singer was known as the "Queen of Soul"?|Aretha Franklin|Whitney Houston|Diana Ross|Tina Turner
+2|In The Matrix, which color pill does Neo take?|Red|Blue|Green|White
+2|What fictional Indiana town is the setting of Stranger Things?|Hawkins|Derry|Twin Peaks|Sunnydale
+2|Who directed Pulp Fiction?|Quentin Tarantino|Martin Scorsese|Guy Ritchie|Joel Coen
+2|What is the name of the coffee house in Friends?|Central Perk|Monk's Café|The Brew|Java Joe's
+2|Which Beatles album cover shows the band walking across a zebra crossing?|Abbey Road|Let It Be|Revolver|Help!
+2|Who played the title role in Forrest Gump?|Tom Hanks|Robin Williams|Kevin Costner|Bill Murray
+2|"The Four Seasons" is a set of violin concertos by which composer?|Antonio Vivaldi|Johann Sebastian Bach|George Frideric Handel|Joseph Haydn
+2|What is the name of the paper company in the U.S. version of The Office?|Dunder Mifflin|Wernham Hogg|Initech|Vance Refrigeration
+2|Which 1975 film about a great white shark is often called the first summer blockbuster?|Jaws|Orca|The Deep|Piranha
+2|What is the real name of the rapper Eminem?|Marshall Mathers|Curtis Jackson|Shawn Carter|Calvin Broadus
+2|In which film does Humphrey Bogart say "Here's looking at you, kid"?|Casablanca|The Big Sleep|Citizen Kane|The Maltese Falcon
+2|Which group sang "Dancing Queen"?|ABBA|Boney M.|Bee Gees|Roxette
+2|How many Infinity Stones are there in the Marvel films?|Six|Five|Seven|Nine
+2|Which hobbit did Elijah Wood play in The Lord of the Rings films?|Frodo Baggins|Samwise Gamgee|Bilbo Baggins|Pippin Took
+2|In Breaking Bad, which chemistry teacher becomes a drug manufacturer?|Walter White|Jesse Pinkman|Saul Goodman|Hank Schrader
+2|Which musical features the song "Memory" and is based on poems by T.S. Eliot?|Cats|Les Misérables|Evita|The Phantom of the Opera
+2|Who was the lead singer of Nirvana?|Kurt Cobain|Eddie Vedder|Chris Cornell|Dave Grohl
+2|Which actor has played both Wolverine and P.T. Barnum?|Hugh Jackman|Ryan Reynolds|Chris Hemsworth|Russell Crowe
+2|In Pixar's Up, what lifts Carl's house into the sky?|Balloons|A blimp|A tornado|Rockets
+2|What instrument was jazz legend Miles Davis best known for playing?|Trumpet|Saxophone|Trombone|Piano
+2|Which composer wrote the "Moonlight Sonata"?|Ludwig van Beethoven|Frédéric Chopin|Wolfgang Amadeus Mozart|Franz Liszt
+2|The 1960s TV series Star Trek followed the crew of which starship?|USS Enterprise|USS Voyager|Serenity|Galactica
+2|ABBA came from which country?|Sweden|Norway|Denmark|Finland
+3|Who directed the 1927 silent film Metropolis?|Fritz Lang|F.W. Murnau|Sergei Eisenstein|D.W. Griffith
+3|Which film tied Ben-Hur's record of 11 Academy Awards in 1998?|Titanic|Gone with the Wind|West Side Story|Schindler's List
+3|What was Freddie Mercury's birth name?|Farrokh Bulsara|Frederick Merrick|Farid Bulsar|Frank Mercer
+3|Which composer wrote the opera The Magic Flute?|Wolfgang Amadeus Mozart|Ludwig van Beethoven|Giuseppe Verdi|Richard Wagner
+3|In which year did MTV launch in the United States?|1981|1978|1984|1986
+3|Who was the first actor to win an Academy Award posthumously?|Peter Finch|Heath Ledger|James Dean|Spencer Tracy
+3|In Citizen Kane, what turns out to be "Rosebud"?|A sled|A horse|A woman|A flower
+3|Which band's original lineup included Syd Barrett?|Pink Floyd|The Doors|Cream|Jethro Tull
+3|Which director made Seven Samurai and Rashomon?|Akira Kurosawa|Yasujirō Ozu|Hayao Miyazaki|Kenji Mizoguchi
+3|Which Studio Ghibli film won the Academy Award for Best Animated Feature in 2003?|Spirited Away|Princess Mononoke|My Neighbor Totoro|Howl's Moving Castle
+3|What was the first music video played on MTV?|"Video Killed the Radio Star"|"Thriller"|"Take On Me"|"Money for Nothing"
+3|In Hitchcock's Psycho, what is the name of the motel?|Bates Motel|Overlook Motel|Norman Inn|Crane Lodge
+3|Who won the first Academy Award for Best Actress?|Janet Gaynor|Mary Pickford|Greta Garbo|Bette Davis
+3|What is the name of the commercial spaceship in Alien (1979)?|Nostromo|Sulaco|Prometheus|Discovery
+3|Who composed the music for the ballet The Nutcracker?|Pyotr Ilyich Tchaikovsky|Igor Stravinsky|Sergei Prokofiev|Nikolai Rimsky-Korsakov
+3|According to Guinness World Records, what is the best-selling single of all time?|"White Christmas" by Bing Crosby|"Candle in the Wind 1997" by Elton John|"Rock Around the Clock" by Bill Haley|"Shape of You" by Ed Sheeran
+3|Who directed 2001: A Space Odyssey?|Stanley Kubrick|Ridley Scott|Andrei Tarkovsky|George Lucas
+3|Which singer-songwriter released the album Blue in 1971?|Joni Mitchell|Carole King|Joan Baez|Carly Simon
+3|In The Godfather, which animal's head is left in a film producer's bed?|Horse|Dog|Bull|Goat
+3|What is the name of the ship's computer in 2001: A Space Odyssey?|HAL 9000|Skynet|Mother|WOPR
+3|Which composer wrote "Ride of the Valkyries"?|Richard Wagner|Gustav Mahler|Johann Strauss II|Richard Strauss
+3|In which year was Bob Dylan awarded the Nobel Prize in Literature?|2016|2012|2008|2019
+3|Which jazz trumpeter and singer was nicknamed "Satchmo"?|Louis Armstrong|Duke Ellington|Dizzy Gillespie|Count Basie
+3|What was the first feature-length film made entirely with computer animation?|Toy Story|Shrek|A Bug's Life|Antz
+3|Which animated series is the longest-running American scripted primetime TV series?|The Simpsons|Family Guy|South Park|King of the Hill
+3|Which Italian composer wrote the scores for many "spaghetti westerns," including The Good, the Bad and the Ugly?|Ennio Morricone|Nino Rota|Giorgio Moroder|Riz Ortolani
+3|Which 1941 film is ranked first on the American Film Institute's original list of the 100 greatest American movies?|Citizen Kane|Casablanca|The Godfather|Gone with the Wind
+3|The Broadway musical Hamilton was written by whom?|Lin-Manuel Miranda|Stephen Sondheim|Andrew Lloyd Webber|Jason Robert Brown
+3|What were the first names of the four Marx Brothers who made films together in the 1930s?|Groucho, Chico, Harpo and Zeppo|Groucho, Chico, Harpo and Gummo|Groucho, Chico, Harpo and Moe|Groucho, Larry, Harpo and Zeppo
+3|Which reggae musician recorded "No Woman, No Cry" with the Wailers?|Bob Marley|Peter Tosh|Jimmy Cliff|Toots Hibbert
+#H
+1|Who was the first President of the United States?|George Washington|Thomas Jefferson|John Adams|Abraham Lincoln
+1|In which year did World War II end?|1945|1944|1946|1939
+1|Which ocean liner sank on its maiden voyage in 1912?|Titanic|Lusitania|Britannic|Queen Mary
+1|Who was the first person to walk on the Moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|Michael Collins
+1|Which ancient civilization built the pyramids of Giza?|Egyptians|Romans|Greeks|Maya
+1|What was the name of the barrier that divided East and West Berlin?|Berlin Wall|Iron Curtain Gate|Great Wall|Hadrian's Wall
+1|Which queen of ancient Egypt allied with Mark Antony against Rome?|Cleopatra|Nefertiti|Hatshepsut|Isis
+1|In which country did the Renaissance begin?|Italy|France|England|Spain
+1|In what year did Christopher Columbus first reach the Americas?|1492|1500|1488|1520
+1|Julius Caesar was a leader of which ancient state?|Rome|Greece|Persia|Carthage
+1|Who wrote the main draft of the U.S. Declaration of Independence?|Thomas Jefferson|Benjamin Franklin|John Adams|George Washington
+1|Which U.S. war was fought between the Union and the Confederacy?|American Civil War|War of 1812|Revolutionary War|Spanish–American War
+1|Who was the British Prime Minister for most of World War II?|Winston Churchill|Neville Chamberlain|Clement Attlee|Margaret Thatcher
+1|The Great Wall was built to protect which country's northern frontier?|China|Japan|Mongolia|India
+1|Which civilization built Machu Picchu?|Inca|Aztec|Maya|Olmec
+1|What was the name of the first artificial satellite, launched in 1957?|Sputnik 1|Explorer 1|Vostok 1|Telstar
+1|Napoleon Bonaparte was emperor of which country?|France|Spain|Italy|Austria
+1|Which civil rights leader gave the "I Have a Dream" speech in 1963?|Martin Luther King Jr.|Malcolm X|Rosa Parks|John Lewis
+1|The Vikings came from which region of Europe?|Scandinavia|The Balkans|Iberia|Gaul
+1|Who was the first woman to fly solo across the Atlantic Ocean?|Amelia Earhart|Bessie Coleman|Harriet Quimby|Jacqueline Cochran
+1|Which charter did King John of England agree to in 1215?|Magna Carta|Bill of Rights|Domesday Book|Act of Union
+1|What did the Wright brothers fly at Kitty Hawk in 1903?|A powered airplane|A hot-air balloon|A helicopter|A rocket
+1|Which U.S. President issued the Emancipation Proclamation?|Abraham Lincoln|Ulysses S. Grant|Andrew Johnson|George Washington
+1|In which city was President John F. Kennedy assassinated?|Dallas|Houston|Washington, D.C.|Chicago
+1|Which ancient Greek city-state was famous for its fierce warriors?|Sparta|Athens|Corinth|Thebes
+1|The Cold War was mainly a rivalry between the United States and which country?|Soviet Union|China|Germany|Cuba
+1|Which ship carried the Pilgrims to North America in 1620?|Mayflower|Santa María|Endeavour|Beagle
+1|Which South African leader spent 27 years in prison before becoming president?|Nelson Mandela|Desmond Tutu|F.W. de Klerk|Thabo Mbeki
+1|The Colosseum is in which city?|Rome|Athens|Istanbul|Naples
+1|Which country gave the Statue of Liberty to the United States?|France|United Kingdom|Spain|Italy
+2|In which year did the Berlin Wall fall?|1989|1991|1987|1985
+2|Who was the first emperor of Rome?|Augustus|Julius Caesar|Nero|Caligula
+2|In which year was the Battle of Hastings?|1066|1215|1415|966
+2|Which British monarch reigned for over 63 years in the 19th and early 20th centuries?|Queen Victoria|Queen Elizabeth I|Queen Anne|Queen Mary II
+2|Who led the Soviet Union during World War II?|Joseph Stalin|Vladimir Lenin|Nikita Khrushchev|Leon Trotsky
+2|In which year did the French Revolution begin?|1789|1776|1799|1812
+2|Genghis Khan founded which empire?|Mongol Empire|Ottoman Empire|Persian Empire|Mughal Empire
+2|What was the name of the NASA program that landed astronauts on the Moon?|Apollo|Gemini|Mercury|Skylab
+2|Whose nearly intact tomb did Howard Carter discover in 1922?|Tutankhamun|Ramses II|Khufu|Akhenaten
+2|The Hundred Years' War was fought mainly between England and which country?|France|Spain|Scotland|Netherlands
+2|Which explorer led the first expedition to sail around the world, though he died on the way?|Ferdinand Magellan|Vasco da Gama|James Cook|Francis Drake
+2|Who was the first woman to serve as Prime Minister of the United Kingdom?|Margaret Thatcher|Theresa May|Indira Gandhi|Golda Meir
+2|What is the 1962 standoff over Soviet missiles in Cuba called?|Cuban Missile Crisis|Bay of Pigs|Berlin Airlift|Suez Crisis
+2|Which city was the capital of the Byzantine Empire?|Constantinople|Rome|Athens|Alexandria
+2|In which year did Japan attack Pearl Harbor?|1941|1939|1942|1940
+2|Which Indian leader championed nonviolent resistance to British rule?|Mahatma Gandhi|Jawaharlal Nehru|Subhas Chandra Bose|B.R. Ambedkar
+2|The Battle of Waterloo was part of which conflict?|Napoleonic Wars|Seven Years' War|Crimean War|Thirty Years' War
+2|The Rosetta Stone helped scholars decipher what?|Egyptian hieroglyphs|Linear B|Cuneiform|Maya glyphs
+2|Who was the first human in space?|Yuri Gagarin|Alan Shepard|John Glenn|Gherman Titov
+2|Which ancient wonder stood at the harbor of Rhodes?|The Colossus|The Lighthouse|The Mausoleum|The Hanging Gardens
+2|Which dynasty built most of the Great Wall that survives today?|Ming|Qin|Han|Tang
+2|Who was the last Tsar of Russia?|Nicholas II|Alexander III|Peter the Great|Ivan the Terrible
+2|Which pandemic killed a large share of Europe's population in the mid-1300s?|The Black Death|The Spanish flu|The Plague of Justinian|Cholera
+2|The Boston Tea Party of 1773 protested taxes imposed by which country?|Great Britain|France|Spain|Netherlands
+2|In which year did the Soviet Union dissolve?|1991|1989|1993|1985
+2|On which ship did Charles Darwin make his famous voyage?|HMS Beagle|HMS Victory|HMS Bounty|HMS Endeavour
+2|Who was the British monarch during the American Revolution?|George III|George II|William IV|Victoria
+2|The Meiji Restoration of 1868 began the rapid modernization of which country?|Japan|China|Korea|Thailand
+2|Which ancient city was buried by the eruption of Mount Vesuvius in AD 79?|Pompeii|Ostia|Syracuse|Carthage
+2|What was the network of trade routes linking China with the Mediterranean called?|Silk Road|Spice Route|Amber Road|Incense Route
+2|Which English king had six wives?|Henry VIII|Henry VII|Edward VI|Richard III
+2|Whose ships on his first voyage were the Niña, the Pinta and the Santa María?|Christopher Columbus|Vasco da Gama|John Cabot|Amerigo Vespucci
+3|Which treaty formally ended World War I between the Allies and Germany?|Treaty of Versailles|Treaty of Paris|Treaty of Brest-Litovsk|Treaty of Trianon
+3|Which king was crowned Emperor of the Romans by Pope Leo III in the year 800?|Charlemagne|Otto I|Frederick Barbarossa|Charles V
+3|Which English king won the Battle of Agincourt in 1415?|Henry V|Edward III|Richard II|Henry IV
+3|Who founded the Achaemenid Persian Empire?|Cyrus the Great|Darius I|Xerxes I|Cambyses II
+3|Which Aztec ruler met the Spanish conquistador Hernán Cortés in 1519?|Moctezuma II|Cuauhtémoc|Atahualpa|Itzcóatl
+3|The Peace of Westphalia in 1648 ended which war?|Thirty Years' War|Seven Years' War|Hundred Years' War|War of the Spanish Succession
+3|Which female pharaoh built a famous mortuary temple at Deir el-Bahari?|Hatshepsut|Nefertiti|Cleopatra VII|Sobekneferu
+3|In which year did the Ottoman Turks capture Constantinople?|1453|1204|1492|1389
+3|Which Carthaginian general crossed the Alps with war elephants?|Hannibal|Hamilcar|Hasdrubal|Scipio
+3|Which country was the first to give women the vote in national elections, in 1893?|New Zealand|Australia|Finland|United States
+3|What was the code name for the Allied invasion of Normandy in 1944?|Operation Overlord|Operation Market Garden|Operation Torch|Operation Barbarossa
+3|Who was the founder and first President of the Republic of Turkey?|Mustafa Kemal Atatürk|İsmet İnönü|Enver Pasha|Celâl Bayar
+3|The Taiping Rebellion (1850–1864) took place in which country?|China|Japan|India|Korea
+3|In which year did Zulu forces defeat the British at the Battle of Isandlwana?|1879|1899|1857|1906
+3|Which French monarch had the longest reign?|Louis XIV|Louis XV|Charles VII|Francis I
+3|Which civilization developed cuneiform writing?|Sumerians|Egyptians|Phoenicians|Hittites
+3|Soldiers of which army found the Rosetta Stone in 1799?|French|British|Ottoman|Egyptian
+3|Which Mughal emperor commissioned the Taj Mahal?|Shah Jahan|Akbar|Aurangzeb|Babur
+3|In which year did the Chernobyl nuclear disaster occur?|1986|1979|1984|1991
+3|Who was the first Chancellor of the German Empire, from 1871?|Otto von Bismarck|Kaiser Wilhelm I|Paul von Hindenburg|Friedrich Ebert
+3|The Battle of Thermopylae in 480 BC pitted Greek forces against which empire?|Persian|Roman|Macedonian|Egyptian
+3|Which Inca emperor was captured by Francisco Pizarro in 1532?|Atahualpa|Huáscar|Pachacuti|Manco Cápac
+3|Who was the Roman emperor when Mount Vesuvius erupted in AD 79?|Titus|Vespasian|Nero|Domitian
+3|In which year did the Suez Canal open?|1869|1889|1914|1854
+3|What was the first permanent English settlement in North America, founded in 1607?|Jamestown|Plymouth|Roanoke|St. Augustine
+3|Which emperor's Edict of Milan in 313 granted tolerance to Christians in the Roman Empire?|Constantine the Great|Theodosius I|Diocletian|Justinian
+3|Which ancient wonder of the world is the only one still largely standing?|Great Pyramid of Giza|Lighthouse of Alexandria|Temple of Artemis|Statue of Zeus at Olympia
+3|Which Macedonian king created an empire stretching from Greece to India by 323 BC?|Alexander the Great|Philip II|Ptolemy I|Antigonus I
+3|Who was the Haitian revolutionary leader who led the 1791 slave uprising until his capture in 1802?|Toussaint Louverture|Jean-Jacques Dessalines|Henri Christophe|Simón Bolívar
+3|Which 1494 treaty divided newly found lands outside Europe between Spain and Portugal?|Treaty of Tordesillas|Treaty of Utrecht|Treaty of Zaragoza|Treaty of Madrid
+#A
+1|Who wrote Romeo and Juliet?|William Shakespeare|Charles Dickens|Christopher Marlowe|Jane Austen
+1|Who painted the Mona Lisa?|Leonardo da Vinci|Michelangelo|Raphael|Vincent van Gogh
+1|Which author created Sherlock Holmes?|Arthur Conan Doyle|Agatha Christie|Edgar Allan Poe|Charles Dickens
+1|In which novel would you meet Captain Ahab?|Moby-Dick|Treasure Island|The Old Man and the Sea|Robinson Crusoe
+1|Who wrote the Harry Potter books?|J.K. Rowling|J.R.R. Tolkien|Roald Dahl|C.S. Lewis
+1|Which Dutch painter famously cut off part of his own ear?|Vincent van Gogh|Rembrandt|Johannes Vermeer|Piet Mondrian
+1|What is the name of J.M. Barrie's boy who never grows up?|Peter Pan|Pinocchio|Oliver Twist|Tom Sawyer
+1|Who wrote The Cat in the Hat?|Dr. Seuss|Roald Dahl|Maurice Sendak|Shel Silverstein
+1|Which artist painted the ceiling of the Sistine Chapel?|Michelangelo|Leonardo da Vinci|Raphael|Donatello
+1|In Alice's Adventures in Wonderland, what does Alice follow down the hole?|A white rabbit|A black cat|A caterpillar|A hatter
+1|Who wrote Charlie and the Chocolate Factory?|Roald Dahl|Dr. Seuss|Beverly Cleary|E.B. White
+1|What type of poem traditionally has 14 lines?|Sonnet|Haiku|Limerick|Ode
+1|Who wrote A Christmas Carol?|Charles Dickens|Mark Twain|Leo Tolstoy|Oscar Wilde
+1|What is the name of the hobbit who goes on the adventure in The Hobbit?|Bilbo Baggins|Frodo Baggins|Samwise Gamgee|Gandalf
+1|What is the traditional syllable pattern of a haiku?|5-7-5|7-5-7|5-5-5|3-5-3
+1|Who wrote Pride and Prejudice?|Jane Austen|Charlotte Brontë|Emily Brontë|Mary Shelley
+1|Which two primary colors are mixed to make green in traditional painting?|Blue and yellow|Red and yellow|Red and blue|Blue and white
+1|Who wrote The Adventures of Tom Sawyer?|Mark Twain|Herman Melville|Jack London|Nathaniel Hawthorne
+1|In Charlotte's Web, what kind of animal is Wilbur?|A pig|A goat|A sheep|A cow
+1|Who wrote and illustrated The Very Hungry Caterpillar?|Eric Carle|Maurice Sendak|Beatrix Potter|Dr. Seuss
+1|Who wrote The Tale of Peter Rabbit?|Beatrix Potter|A.A. Milne|Kenneth Grahame|Lewis Carroll
+1|Which honey-loving bear lives in the Hundred Acre Wood?|Winnie-the-Pooh|Paddington|Baloo|Rupert
+1|Who painted The Starry Night?|Vincent van Gogh|Claude Monet|Paul Cézanne|Edvard Munch
+1|In which city is the Louvre museum?|Paris|Rome|Madrid|London
+1|Who wrote The Lord of the Rings?|J.R.R. Tolkien|C.S. Lewis|George R.R. Martin|Terry Pratchett
+1|Which Agatha Christie detective is famous for his mustache and his "little grey cells"?|Hercule Poirot|Sherlock Holmes|Philip Marlowe|Inspector Morse
+1|In which fairy tale does a girl leave a glass slipper behind at a ball?|Cinderella|Snow White|Sleeping Beauty|Rapunzel
+1|Which famous Michelangelo statue shows a biblical hero who carries a sling?|David|The Thinker|Moses|Pietà
+1|Who wrote Hamlet?|William Shakespeare|Ben Jonson|John Milton|Geoffrey Chaucer
+1|Who wrote Matilda?|Roald Dahl|Judy Blume|Enid Blyton|Lemony Snicket
+2|Who wrote Nineteen Eighty-Four (1984)?|George Orwell|Aldous Huxley|Ray Bradbury|H.G. Wells
+2|Who painted The Persistence of Memory, with its melting clocks?|Salvador Dalí|René Magritte|Pablo Picasso|Joan Miró
+2|"Call me Ishmael" is the opening line of which novel?|Moby-Dick|The Scarlet Letter|Billy Budd|Great Expectations
+2|Who wrote To Kill a Mockingbird?|Harper Lee|Truman Capote|John Steinbeck|William Faulkner
+2|Which Norwegian artist painted The Scream?|Edvard Munch|Gustav Klimt|Egon Schiele|Wassily Kandinsky
+2|Who wrote The Great Gatsby?|F. Scott Fitzgerald|Ernest Hemingway|John Steinbeck|Sinclair Lewis
+2|Claude Monet was a leading figure of which art movement?|Impressionism|Cubism|Surrealism|Baroque
+2|Who wrote War and Peace?|Leo Tolstoy|Fyodor Dostoevsky|Anton Chekhov|Ivan Turgenev
+2|In Mary Shelley's novel, who creates the monster?|Victor Frankenstein|Henry Jekyll|Abraham Van Helsing|Dorian Gray
+2|Which artist developed Cubism together with Georges Braque?|Pablo Picasso|Henri Matisse|Paul Cézanne|Marcel Duchamp
+2|Which ancient Greek poet is credited with The Odyssey?|Homer|Virgil|Sophocles|Ovid
+2|Who painted Girl with a Pearl Earring?|Johannes Vermeer|Rembrandt|Frans Hals|Jan van Eyck
+2|"It was the best of times, it was the worst of times" opens which novel?|A Tale of Two Cities|Oliver Twist|Bleak House|David Copperfield
+2|Who wrote Don Quixote?|Miguel de Cervantes|Lope de Vega|Gabriel García Márquez|Federico García Lorca
+2|Which American pop artist painted Campbell's Soup cans?|Andy Warhol|Roy Lichtenstein|Jackson Pollock|Keith Haring
+2|Who wrote Brave New World?|Aldous Huxley|George Orwell|H.G. Wells|Arthur C. Clarke
+2|Who narrates The Great Gatsby?|Nick Carraway|Jay Gatsby|Tom Buchanan|Daisy Buchanan
+2|Who wrote Jane Eyre?|Charlotte Brontë|Emily Brontë|Anne Brontë|George Eliot
+2|Which architect designed the Sagrada Família in Barcelona?|Antoni Gaudí|Le Corbusier|Frank Lloyd Wright|Santiago Calatrava
+2|Who wrote The Catcher in the Rye?|J.D. Salinger|Jack Kerouac|John Updike|Kurt Vonnegut
+2|Who sculpted The Thinker?|Auguste Rodin|Michelangelo|Donatello|Constantin Brâncuși
+2|Which Shakespeare play contains the line "To be, or not to be"?|Hamlet|Macbeth|King Lear|Othello
+2|What was the pen name of Samuel Langhorne Clemens?|Mark Twain|O. Henry|Lewis Carroll|George Eliot
+2|Who wrote Fahrenheit 451?|Ray Bradbury|Isaac Asimov|Philip K. Dick|Robert Heinlein
+2|Who painted The Last Supper in Milan?|Leonardo da Vinci|Michelangelo|Titian|Caravaggio
+2|Who wrote the poem "The Raven"?|Edgar Allan Poe|Walt Whitman|Emily Dickinson|Robert Frost
+2|In C.S. Lewis's books, which magical land is reached through a wardrobe?|Narnia|Middle-earth|Earthsea|Oz
+2|What is the Japanese art of paper folding called?|Origami|Ikebana|Bonsai|Kirigami
+2|In which city is Michelangelo's original statue of David displayed?|Florence|Rome|Venice|Milan
+2|Who wrote Of Mice and Men?|John Steinbeck|Ernest Hemingway|William Faulkner|Upton Sinclair
+2|Who painted Guernica in 1937?|Pablo Picasso|Joan Miró|Salvador Dalí|Francisco Goya
+2|What nationality was the painter Frida Kahlo?|Mexican|Spanish|Argentine|Cuban
+3|Who wrote One Hundred Years of Solitude?|Gabriel García Márquez|Mario Vargas Llosa|Jorge Luis Borges|Isabel Allende
+3|Which painter created The Garden of Earthly Delights?|Hieronymus Bosch|Pieter Bruegel the Elder|Albrecht Dürer|Jan van Eyck
+3|In Dante's Inferno, who guides Dante through Hell?|Virgil|Beatrice|Homer|Ovid
+3|Who wrote Things Fall Apart?|Chinua Achebe|Wole Soyinka|Ngũgĩ wa Thiong'o|Ben Okri
+3|Who wrote Crime and Punishment?|Fyodor Dostoevsky|Leo Tolstoy|Nikolai Gogol|Ivan Turgenev
+3|Who painted Las Meninas?|Diego Velázquez|Francisco Goya|El Greco|Bartolomé Murillo
+3|Who wrote the epic poem Paradise Lost?|John Milton|Edmund Spenser|William Blake|John Donne
+3|What is generally considered the oldest surviving great work of literature, from ancient Mesopotamia?|Epic of Gilgamesh|Mahabharata|The Iliad|Beowulf
+3|Which Austrian painter created The Kiss?|Gustav Klimt|Egon Schiele|Oskar Kokoschka|Koloman Moser
+3|Who wrote The Tale of Genji, often called the world's first novel?|Murasaki Shikibu|Sei Shōnagon|Matsuo Bashō|Yukio Mishima
+3|In Orwell's Animal Farm, what is the name of the pig who becomes a dictator?|Napoleon|Snowball|Squealer|Old Major
+3|Who wrote the novel Ulysses (1922)?|James Joyce|Samuel Beckett|Virginia Woolf|W.B. Yeats
+3|Which French writer created the character Jean Valjean?|Victor Hugo|Alexandre Dumas|Émile Zola|Gustave Flaubert
+3|Who painted The Birth of Venus?|Sandro Botticelli|Raphael|Titian|Fra Angelico
+3|Who wrote Madame Bovary?|Gustave Flaubert|Honoré de Balzac|Stendhal|Guy de Maupassant
+3|Which anti-art movement began at Zurich's Cabaret Voltaire in 1916?|Dada|Fauvism|Futurism|Constructivism
+3|Who wrote The Brothers Karamazov?|Fyodor Dostoevsky|Leo Tolstoy|Mikhail Bulgakov|Maxim Gorky
+3|Who wrote the play Waiting for Godot?|Samuel Beckett|Eugène Ionesco|Harold Pinter|Jean-Paul Sartre
+3|Which architect designed the Guggenheim Museum in Bilbao?|Frank Gehry|Zaha Hadid|I.M. Pei|Renzo Piano
+3|Who designed the glass pyramid at the Louvre?|I.M. Pei|Frank Gehry|Norman Foster|Jean Nouvel
+3|Who wrote The Metamorphosis, in which Gregor Samsa wakes up as a giant insect?|Franz Kafka|Thomas Mann|Hermann Hesse|Robert Musil
+3|Which Japanese artist made the woodblock print The Great Wave off Kanagawa?|Katsushika Hokusai|Utagawa Hiroshige|Kitagawa Utamaro|Yayoi Kusama
+3|Which novelist, writing under a male pen name, wrote Middlemarch?|George Eliot|Elizabeth Gaskell|Thomas Hardy|Anthony Trollope
+3|Which Greek playwright wrote Oedipus Rex?|Sophocles|Euripides|Aeschylus|Aristophanes
+3|Who wrote the poem The Waste Land (1922)?|T.S. Eliot|Ezra Pound|W.H. Auden|Wallace Stevens
+3|What is the painting technique of small dots of color, used by Georges Seurat, called?|Pointillism|Sfumato|Impasto|Chiaroscuro
+3|Who wrote The Canterbury Tales?|Geoffrey Chaucer|William Langland|Thomas Malory|John Gower
+3|Which Spanish painter created The Third of May 1808?|Francisco Goya|Diego Velázquez|El Greco|Joaquín Sorolla
+3|Which Renaissance technique, used by Leonardo, softens outlines with gradual blending of tones?|Sfumato|Fresco|Tenebrism|Grisaille
+3|Who wrote the novel Beloved (1987)?|Toni Morrison|Alice Walker|Maya Angelou|Zora Neale Hurston
+#S
+1|Which planet is known as the Red Planet?|Mars|Venus|Jupiter|Mercury
+1|Which gas do plants take in from the air for photosynthesis?|Carbon dioxide|Oxygen|Nitrogen|Hydrogen
+1|What is the largest planet in our solar system?|Jupiter|Saturn|Neptune|Earth
+1|How many legs does a spider have?|Eight|Six|Ten|Twelve
+1|What is H2O more commonly called?|Water|Hydrogen peroxide|Salt|Ozone
+1|What is the closest star to Earth?|The Sun|Proxima Centauri|Sirius|Polaris
+1|What is the largest animal that has ever lived?|Blue whale|African elephant|Sperm whale|Argentinosaurus
+1|Which part of a plant does most of its photosynthesis?|Leaves|Roots|Stem|Flowers
+1|At sea level, at what temperature in Celsius does water boil?|100°C|90°C|212°C|50°C
+1|Which organ pumps blood around the body?|Heart|Lungs|Liver|Kidneys
+1|What is the hardest naturally occurring mineral?|Diamond|Quartz|Topaz|Granite
+1|How many planets are in our solar system?|Eight|Nine|Seven|Ten
+1|What sweet food do honeybees make from flower nectar?|Honey|Syrup|Jam|Molasses
+1|What is the fastest land animal?|Cheetah|Lion|Pronghorn|Greyhound
+1|Which force keeps us on the ground?|Gravity|Magnetism|Friction|Inertia
+1|At what temperature in Fahrenheit does water freeze?|32°F|0°F|100°F|-10°F
+1|Which planet is best known for its spectacular rings?|Saturn|Jupiter|Mars|Mercury
+1|What is the chemical symbol for gold?|Au|Ag|Gd|Go
+1|What does a caterpillar turn into?|A butterfly or moth|A beetle|A dragonfly|A bee
+1|What is the largest organ of the human body?|Skin|Liver|Brain|Lungs
+1|A frog belongs to which group of animals?|Amphibians|Reptiles|Mammals|Fish
+1|Which planet is closest to the Sun?|Mercury|Venus|Mars|Earth
+1|What do we call an animal that eats only plants?|Herbivore|Carnivore|Omnivore|Insectivore
+1|What is the name of Earth's natural satellite?|The Moon|Phobos|Titan|Europa
+1|What is the tallest animal in the world?|Giraffe|Elephant|Ostrich|Moose
+1|What is the center of an atom called?|Nucleus|Electron|Orbit|Shell
+1|What color is chlorophyll?|Green|Red|Yellow|Blue
+1|What is the largest bird in the world?|Ostrich|Emu|Albatross|Condor
+1|Which gas makes up most of the air we breathe?|Nitrogen|Oxygen|Carbon dioxide|Argon
+1|What are baby frogs called before they grow legs?|Tadpoles|Cubs|Kits|Fry
+2|How many bones are there in the adult human body?|206|186|226|306
+2|What is the chemical symbol for sodium?|Na|So|Sd|S
+2|How many hearts does an octopus have?|Three|One|Two|Four
+2|Which part of the cell is often called its powerhouse?|Mitochondria|Nucleus|Ribosome|Golgi apparatus
+2|Roughly how fast does light travel in a vacuum?|300,000 km per second|30,000 km per second|3,000,000 km per second|150,000 km per second
+2|Which blood type is known as the universal red cell donor?|O negative|AB positive|A negative|B positive
+2|What is the most abundant element in the universe?|Hydrogen|Helium|Oxygen|Carbon
+2|Who developed the theory of general relativity?|Albert Einstein|Isaac Newton|Niels Bohr|Stephen Hawking
+2|What is the hottest planet in our solar system?|Venus|Mercury|Mars|Jupiter
+2|What is the pH of pure water at 25°C?|7|0|5|10
+2|Which gas makes up about 21% of Earth's atmosphere?|Oxygen|Nitrogen|Argon|Carbon dioxide
+2|What is the study of fungi called?|Mycology|Botany|Entomology|Virology
+2|What is the longest bone in the human body?|Femur|Tibia|Humerus|Pelvis
+2|What kind of animal is a Komodo dragon?|Lizard|Snake|Crocodile|Salamander
+2|Who discovered penicillin in 1928?|Alexander Fleming|Louis Pasteur|Joseph Lister|Robert Koch
+2|What is the chemical symbol for iron?|Fe|Ir|In|I
+2|The shape of a DNA molecule is described as what?|Double helix|Single strand|Triple helix|Beta sheet
+2|What do we call animals that are mainly active at night?|Nocturnal|Diurnal|Crepuscular|Arboreal
+2|Which part of the eye controls how much light enters it?|Iris|Retina|Cornea|Lens
+2|What is the smallest prime number?|2|1|3|0
+2|What is it called when water vapor cools and turns into liquid?|Condensation|Evaporation|Sublimation|Precipitation
+2|Which planet rotates on its side, with an axial tilt of about 98 degrees?|Uranus|Neptune|Saturn|Mars
+2|How many chromosomes does a typical human body cell have?|46|23|48|44
+2|Which element has the atomic number 1?|Hydrogen|Helium|Lithium|Oxygen
+2|What is a group of crows called?|A murder|A pride|A gaggle|A pod
+2|Which scientist set out the three laws of motion in 1687?|Isaac Newton|Galileo Galilei|Johannes Kepler|Albert Einstein
+2|What is the largest tropical rainforest on Earth?|Amazon|Congo|Daintree|Borneo
+2|What is the unit of electrical resistance?|Ohm|Volt|Ampere|Watt
+2|Which is the only mammal capable of true, sustained flight?|Bat|Flying squirrel|Sugar glider|Colugo
+2|A shark's skeleton is made mostly of what?|Cartilage|Bone|Keratin|Chitin
+2|Which gland produces insulin?|Pancreas|Thyroid|Liver|Adrenal gland
+2|Which planet has a giant storm called the Great Red Spot?|Jupiter|Saturn|Neptune|Mars
+3|What is the chemical symbol for tungsten?|W|Tu|Tn|Wo
+3|What is the closest known star to the Sun?|Proxima Centauri|Alpha Centauri A|Barnard's Star|Sirius
+3|Which organelle is the site of protein synthesis?|Ribosome|Lysosome|Mitochondrion|Vacuole
+3|Approximately how old is the universe?|13.8 billion years|4.5 billion years|20 billion years|100 billion years
+3|What is the only metal that is liquid at standard room temperature?|Mercury|Gallium|Cesium|Sodium
+3|Which metal has the highest melting point?|Tungsten|Titanium|Platinum|Iron
+3|What is the boundary around a black hole, beyond which nothing can escape, called?|Event horizon|Photon sphere|Singularity|Accretion disk
+3|What is Avogadro's number, approximately?|6.022 × 10^23|3.14 × 10^23|9.81 × 10^23|1.602 × 10^19
+3|What is the scientific name for modern humans?|Homo sapiens|Homo erectus|Homo habilis|Homo neanderthalensis
+3|Which physicist formulated the uncertainty principle?|Werner Heisenberg|Erwin Schrödinger|Max Planck|Paul Dirac
+3|What is the main component of natural gas?|Methane|Ethane|Propane|Butane
+3|Which animal has the largest eyes in the animal kingdom?|Colossal squid|Blue whale|Ostrich|Tarsier
+3|What is the SI unit of force?|Newton|Joule|Pascal|Watt
+3|Which element is named after the creator of the periodic table?|Mendelevium|Einsteinium|Curium|Nobelium
+3|Marie Curie won Nobel Prizes in Physics and in which other field?|Chemistry|Medicine|Peace|Literature
+3|What was the supercontinent that existed about 300 million years ago called?|Pangaea|Gondwana|Laurasia|Rodinia
+3|About how long does sunlight take to reach Earth?|8 minutes|8 seconds|1 hour|1 day
+3|What type of rock forms when lava or magma cools?|Igneous|Sedimentary|Metamorphic|Limestone
+3|Which vitamin does the skin produce when exposed to sunlight?|Vitamin D|Vitamin C|Vitamin A|Vitamin K
+3|What is the largest moon in the solar system?|Ganymede|Titan|Callisto|Io
+3|What is the scientific study of earthquakes called?|Seismology|Volcanology|Meteorology|Geodesy
+3|Which is the only group of birds that can fly backward?|Hummingbirds|Kingfishers|Swifts|Kestrels
+3|What is the chemical formula for table salt?|NaCl|KCl|NaOH|CaCl2
+3|At which laboratory was the Higgs boson discovered in 2012?|CERN|Fermilab|SLAC|Brookhaven
+3|Which part of the brain is chiefly responsible for balance and coordination?|Cerebellum|Hippocampus|Amygdala|Medulla
+3|What is the half-life of carbon-14, approximately?|5,730 years|1,200 years|50,000 years|570 years
+3|Which is the most electronegative element?|Fluorine|Oxygen|Chlorine|Nitrogen
+3|What are the tiny air sacs in the lungs, where gas exchange happens, called?|Alveoli|Bronchi|Villi|Nephrons
+3|What is the hardest substance in the human body?|Tooth enamel|Bone|Cartilage|Fingernail
+3|Who first proposed that continents drift, in 1912?|Alfred Wegener|Charles Lyell|James Hutton|Harry Hess
+3|Which scale measures the hardness of minerals from 1 to 10?|Mohs scale|Richter scale|Beaufort scale|Kelvin scale
+#P
+1|How many players does each soccer team have on the field?|11|10|9|12
+1|In which sport would you perform a slam dunk?|Basketball|Volleyball|Tennis|Handball
+1|How many holes are played in a standard round of golf?|18|9|12|21
+1|What is a perfect score in ten-pin bowling?|300|200|250|500
+1|Which sport is played with a shuttlecock?|Badminton|Squash|Table tennis|Tennis
+1|How often are the Summer Olympic Games normally held?|Every four years|Every two years|Every year|Every five years
+1|In chess, which piece can move only diagonally?|Bishop|Rook|Knight|King
+1|What color is the center ring of a standard archery target?|Gold|Red|Blue|Black
+1|How many points is a touchdown worth in American football?|6|7|3|5
+1|Which sport is played at the Wimbledon Championships?|Tennis|Cricket|Golf|Rugby
+1|In which sport do players score "tries"?|Rugby|Cricket|Hockey|Lacrosse
+1|How many rings are on the Olympic flag?|Five|Four|Six|Seven
+1|In which game do you win by declaring "checkmate"?|Chess|Checkers|Backgammon|Go
+1|Michael Jordan is most famous for which sport?|Basketball|Baseball|American football|Golf
+1|How many players does each basketball team have on the court?|Five|Six|Seven|Four
+1|In tennis, what word means a score of zero?|Love|Nil|Duck|Blank
+1|In baseball, how many strikes make an out?|Three|Two|Four|Five
+1|Which sport did Serena Williams play professionally?|Tennis|Golf|Track and field|Volleyball
+1|In which classic board game do you buy properties and collect rent?|Monopoly|Scrabble|Clue|Risk
+1|How many squares are on a chessboard?|64|32|81|100
+1|In which sport is the Stanley Cup awarded?|Ice hockey|Basketball|Baseball|American football
+1|How many dots are there in total on a standard six-sided die?|21|18|24|36
+1|In bowling, what is it called when you knock down all ten pins with your first ball?|Strike|Spare|Split|Turkey
+1|Usain Bolt is famous for which sport?|Sprinting|Swimming|Cycling|Long jump
+1|In which country was judo created?|Japan|China|Korea|Brazil
+1|In golf, what is a score of one under par on a hole called?|Birdie|Eagle|Bogey|Albatross
+1|In soccer, which player may handle the ball inside their own penalty area?|Goalkeeper|Sweeper|Striker|Captain
+1|How many cards are in a standard deck, not counting jokers?|52|54|48|50
+1|Which chess piece can jump over other pieces?|Knight|Bishop|Rook|King
+1|About how long is a marathon?|42.2 km (26.2 miles)|26.2 km (16.3 miles)|50 km (31 miles)|32 km (20 miles)
+2|Which country hosted the first FIFA World Cup in 1930?|Uruguay|Brazil|Italy|France
+2|In which city were the first modern Olympic Games held in 1896?|Athens|Paris|London|Rome
+2|How many players are on the field for the defensive team in baseball?|Nine|Eight|Ten|Eleven
+2|What is the diameter of a basketball hoop's rim, in inches?|18|16|20|24
+2|Which Grand Slam tennis tournament is played on clay courts?|French Open|Wimbledon|US Open|Australian Open
+2|In bowling, what are three strikes in a row called?|A turkey|A hat trick|A triple|An eagle
+2|How many players does each team have on the field in rugby union?|15|13|11|12
+2|In which sport might a bowler deliver a "googly"?|Cricket|Baseball|Golf|Polo
+2|Which boxer called himself "The Greatest"?|Muhammad Ali|Joe Frazier|Mike Tyson|Sugar Ray Leonard
+2|In golf, what is a score of two under par on a hole called?|Eagle|Birdie|Albatross|Condor
+2|How long is an Olympic-size swimming pool?|50 meters|25 meters|100 meters|75 meters
+2|In which sport is the Ryder Cup contested?|Golf|Tennis|Sailing|Cricket
+2|In which country did the earliest form of chess, chaturanga, develop?|India|China|Persia|Egypt
+2|How many points is a basket from beyond the three-point line worth?|3|2|4|1
+2|Which wrestling sport is traditionally Japan's national sport?|Sumo|Judo|Karate|Kendo
+2|The America's Cup is a trophy in which sport?|Sailing|Rowing|Polo|Golf
+2|How many minutes does a regulation professional soccer match last, not counting stoppage time?|90|80|100|120
+2|At which racetrack is the Kentucky Derby run?|Churchill Downs|Belmont Park|Pimlico|Saratoga
+2|What does a red card mean in soccer?|The player is sent off|A first warning|A penalty kick|A substitution
+2|Which famous multi-week cycling race traditionally finishes in Paris?|Tour de France|Giro d'Italia|Vuelta a España|Paris–Roubaix
+2|How many tiles are in a standard English-language Scrabble set?|100|98|104|120
+2|In poker, which hand ranks highest?|Royal flush|Four of a kind|Full house|Straight
+2|Which sport uses a "stone," a "house" and "sweeping"?|Curling|Lawn bowls|Ice hockey|Bobsleigh
+2|What is the maximum break in snooker, without a free ball?|147|155|100|180
+2|In darts, what is the highest possible score with three darts?|180|150|160|200
+2|Which martial art's name means "empty hand"?|Karate|Taekwondo|Aikido|Kung fu
+2|How many players does each volleyball team have on the court?|Six|Five|Seven|Four
+2|In which country did the sport of hurling originate?|Ireland|Scotland|Wales|Canada
+2|Pelé spent most of his club career with which Brazilian team?|Santos|Flamengo|Corinthians|São Paulo
+2|How many pieces does each player start with in standard checkers (draughts)?|12|10|15|16
+2|What color are the stones in the board game Go?|Black and white|Red and black|Black and gold|White and blue
+2|How high is a regulation basketball hoop above the floor?|10 feet|9 feet|11 feet|12 feet
+3|Which country won the first Rugby World Cup in 1987?|New Zealand|Australia|South Africa|England
+3|Who was the first gymnast to score a perfect 10 at the Olympics?|Nadia Comăneci|Olga Korbut|Simone Biles|Mary Lou Retton
+3|In which year were the first Winter Olympic Games held?|1924|1908|1932|1920
+3|Which male golfer has won the most major championships?|Jack Nicklaus|Tiger Woods|Walter Hagen|Ben Hogan
+3|What is the oldest of tennis's four Grand Slam tournaments?|Wimbledon|US Open|French Open|Australian Open
+3|In which sport was the 1980 "Miracle on Ice"?|Ice hockey|Figure skating|Speed skating|Curling
+3|At which Olympics did Jesse Owens win four gold medals?|Berlin 1936|London 1948|Los Angeles 1932|Amsterdam 1928
+3|How long is a cricket pitch, between the two sets of stumps?|22 yards|20 yards|25 yards|18 yards
+3|Which city hosted the 1992 Summer Olympics?|Barcelona|Atlanta|Seoul|Sydney
+3|In chess, which is the only move in which two of your pieces move at once?|Castling|En passant|Promotion|Fork
+3|What are the three weapons used in Olympic fencing?|Foil, épée and sabre|Foil, rapier and sabre|Épée, cutlass and foil|Sabre, dagger and épée
+3|Which athlete has won the most Olympic gold medals?|Michael Phelps|Larisa Latynina|Usain Bolt|Carl Lewis
+3|In cricket, what is a batter's dismissal without scoring called?|A duck|A golden over|A nought|A blob
+3|Which country has won the most gold medals in the history of the Summer Olympics?|United States|Soviet Union|China|Great Britain
+3|What is the maximum number of clubs a golfer may carry during a round under the rules?|14|12|16|10
+3|In which sport is play divided into periods called "chukkas"?|Polo|Lacrosse|Water polo|Hurling
+3|Who was the first person to run a mile in under four minutes, in 1954?|Roger Bannister|John Landy|Jim Ryun|Sebastian Coe
+3|In tennis, what is a score of 40–40 called?|Deuce|Advantage|Love-all|Tiebreak
+3|What kind of race is Alaska's Iditarod?|Sled dog race|Marathon|Sailing race|Horse race
+3|Badminton takes its name from a country estate in which country?|England|India|Scotland|Ireland
+3|How many players per team are in the water in water polo, including the goalkeeper?|Seven|Six|Eight|Nine
+3|Who won the Wimbledon women's singles title a record nine times?|Martina Navratilova|Serena Williams|Steffi Graf|Billie Jean King
+3|The Vince Lombardi Trophy is awarded in which sport?|American football|Basketball|Baseball|Ice hockey
+3|How many checkers does each player start with in backgammon?|15|12|16|10
+3|In which event did athletes adopt the "Fosbury Flop"?|High jump|Pole vault|Diving|Long jump
+3|Which country hosted the 2010 FIFA World Cup?|South Africa|Brazil|Germany|Japan
+3|The U.S. Triple Crown of horse racing is the Kentucky Derby, the Preakness Stakes and which race?|Belmont Stakes|Breeders' Cup Classic|Travers Stakes|Arlington Million
+3|How many players sit down to a standard game of mahjong?|Four|Two|Three|Six
+3|Which city hosted the first Summer Olympics held in Asia, in 1964?|Tokyo|Seoul|Beijing|Sapporo
+3|What is the name of the trophy for the men's team competition in international tennis?|Davis Cup|Ryder Cup|Walker Cup|Hopman Cup

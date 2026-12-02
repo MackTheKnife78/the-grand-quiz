@@ -1,0 +1,14 @@
+mc|1|Capitals and countries|What is the capital of Thailand?|Bangkok|Phuket|Chiang Mai|Pattaya|Bangkok's full ceremonial name is one of the longest place names in the world.
+mc|2|Capitals and countries|What is the capital of Hungary?|Budapest|Vienna|Prague|Belgrade|Buda and Pest were two separate cities until they joined together in 1873.
+mc|3|Capitals and countries|What is the capital of Ethiopia?|Addis Ababa|Gondar|Asmara|Khartoum|Addis Ababa means new flower in the Amharic language.
+mc|2|Landmarks and wonders|The giant red sandstone rock called Uluru rises from the desert of which country?|Australia|South Africa|Namibia|Mexico|Uluru is sacred to the Anangu people, who have lived around it for thousands of years.
+mc|3|Cities and nicknames|Which Spanish city holds the famous running of the bulls every July?|Pamplona|Seville|Valencia|Bilbao|The festival honors Saint Fermin and has been celebrated for centuries.
+mc|2|Rivers, mountains, oceans|Which sacred river flows across northern India and into Bangladesh?|Ganges|Nile|Mekong|Danube|Millions of people bathe in the Ganges during religious festivals.
+mc|2|Islands and borders|Which large island country lies just off the southern tip of India?|Sri Lanka|Madagascar|Cuba|Iceland|Sri Lanka was known as Ceylon until 1972.
+tf|1|Capitals and countries|Africa is the largest continent on Earth.|False||||Asia is the largest continent, and Africa comes second.
+tf|2|Islands and borders|Spain and Portugal share the same peninsula in southwestern Europe.|True||||It is called the Iberian Peninsula, after the ancient Iberians who lived there.
+ladder|1|Landmarks and wonders|I am made of three waterfalls called Horseshoe, American and Bridal Veil ~ A river linking Lake Erie and Lake Ontario feeds me ~ I sit on the border of Canada and the United States ~ I am the famous waterfall near Buffalo and Toronto|Niagara Falls|Victoria Falls|Angel Falls|Iguazu Falls|Visitors can ride boats right up to the base of the Horseshoe Falls.
+closest|3|Rivers, mountains, oceans|How many degrees of latitude lie between the equator and the North Pole?|90|degrees|||Latitude runs from zero degrees at the equator to ninety degrees at each pole.
+first|2|Capitals and countries|Which is bigger: Canada or Brazil?|Canada|Brazil|||Canada covers about ten million square kilometres, and Brazil about eight and a half million.
+odd|1|Capitals and countries|Odd one out: which doesn't belong?|Peru|Thailand|Vietnam|Cambodia|Thailand, Vietnam and Cambodia are in Southeast Asia, while Peru is in South America.
+list|2|Capitals and countries|Name as many U.S. states that start with the letter M as you can in 20 seconds.|Maine, Maryland, Massachusetts, Michigan, Minnesota, Mississippi, Missouri, Montana||||Eight states start with M, tying with the letter N for the most.

@@ -1,0 +1,3 @@
+mc|1|Board games|In which game do players place hands and feet on colored circles on a mat?|Twister|Jenga|Connect Four|Hungry Hippos|A spinner tells players which color and body part to use next.
+tf|1|Bat, ball and racket sports|In golf, the player with the highest score wins.|False||||Golf is scored by counting strokes, so the lowest total wins.
+odd|2|Olympics|Odd one out: which doesn't belong?|Chess|Archery|Fencing|Rowing|Archery, fencing and rowing are Olympic sports, while chess has its own separate Olympiad.

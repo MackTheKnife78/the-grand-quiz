@@ -1,0 +1,1 @@
+window.POLY_CLIPS={};

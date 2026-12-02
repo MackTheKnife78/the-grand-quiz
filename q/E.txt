@@ -1,0 +1,308 @@
+mc|1|Video games|Which video game hero is a plumber who stomps on Goombas?|Mario|Sonic|Link|Pac-Man|Mario first appeared in 1981 as Jumpman in the arcade game Donkey Kong.
+mc|1|Video games|What colour is Pac-Man?|Yellow|Red|Blue|Orange|Pac-Man's designer said the shape was inspired by a pizza with a slice missing.
+mc|1|Video games|In Minecraft, which green creature sneaks up and explodes?|Creeper|Zombie|Skeleton|Enderman|The Creeper was born from a mistake while the creator was building a pig model.
+mc|1|Video games|In The Legend of Zelda games, who is the hero you play as?|Link|Zelda|Ganon|Mario|Many people assume the hero is Zelda, but Zelda is actually the princess.
+mc|1|Video games|In Sonic the Hedgehog games, what do you collect to protect yourself?|Rings|Coins|Stars|Mushrooms|Sonic was created by Sega in 1991 to rival Nintendo's Mario.
+mc|1|Video games|In Pokémon, what do you throw to catch a wild creature?|A Poké Ball|A net|A lasso|A cage|The first Pokémon games launched in Japan in 1996 on the Game Boy.
+mc|1|Instruments and genres|Which instrument family does the trumpet belong to?|Brass|Woodwind|Percussion|Strings|Brass players make sound by buzzing their lips into a mouthpiece.
+mc|1|Instruments and genres|What do you use to play a violin?|A bow|A pick|Drumsticks|A mallet|Violin bows have traditionally been strung with horsehair.
+mc|1|Instruments and genres|Which Scottish instrument has a bag and several pipes?|Bagpipes|Harp|Accordion|Tin whistle|Players keep the air flowing by squeezing the bag under one arm.
+mc|1|Instruments and genres|What is the musical word for the speed of a piece of music?|Tempo|Pitch|Volume|Rhythm|Tempo is the Italian word for time.
+mc|1|Animation|What kind of animal is Disney's Dumbo?|Elephant|Hippo|Rhino|Giraffe|At about 64 minutes, Dumbo is one of Disney's shortest feature films.
+mc|1|Animation|In Disney's Aladdin, what is the name of Aladdin's pet monkey?|Abu|Iago|Rajah|Sebastian|Abu is a capuchin monkey who loves to steal treasure.
+mc|1|Animation|Which Disney princess has very long magical hair in Tangled?|Rapunzel|Elsa|Ariel|Belle|Her hair is about 70 feet long in the film.
+mc|1|Animation|Which cartoon rabbit asks, "What's up, Doc?"|Bugs Bunny|Daffy Duck|Porky Pig|Roger Rabbit|Bugs Bunny made his official debut in 1940 in the short A Wild Hare.
+mc|1|Television|Which green puppet frog hosts The Muppet Show?|Kermit|Fozzie|Gonzo|Rowlf|Jim Henson built the first Kermit in 1955 from his mother's old coat.
+mc|1|Television|On Sesame Street, which grouch lives in a trash can?|Oscar the Grouch|Elmo|Bert|Grover|Oscar was orange rather than green in the show's first season.
+mc|1|Television|What breed of dog is Scooby-Doo?|Great Dane|Labrador|Poodle|Bulldog|The cartoon first aired in 1969 as Scooby-Doo, Where Are You!
+mc|1|Television|Which British show follows a time-travelling Doctor and a blue police box?|Doctor Who|Star Trek|Red Dwarf|Blake's 7|The show began in 1963, and the police box ship is called the TARDIS.
+mc|1|Television|In the cartoon Peppa Pig, what is Peppa's little brother called?|George|Danny|Edmond|Freddy|George carries around a favourite toy dinosaur.
+mc|1|Television|What colour is Cookie Monster on Sesame Street?|Blue|Red|Green|Purple|Puppeteer Frank Oz originally performed Cookie Monster.
+mc|1|Classic film|What was the name of Charlie Chaplin's famous silent film character?|The Tramp|The Clown|The Sailor|The Baker|The Tramp wore baggy trousers, a tight jacket, big shoes and a bowler hat.
+mc|1|Classic film|Which 1964 Disney film features a magical nanny who flies with an umbrella?|Mary Poppins|The Sound of Music|Bedknobs and Broomsticks|Pete's Dragon|Julie Andrews won the Best Actress Oscar for the role.
+mc|1|Classic film|In the 1933 film King Kong, which building does Kong climb?|Empire State Building|Chrysler Building|Statue of Liberty|Space Needle|The Empire State Building had opened only two years earlier, in 1931.
+mc|1|Classic film|In which country is The Sound of Music set?|Austria|Switzerland|Germany|Sweden|The 1965 film was shot on location in and around Salzburg.
+mc|1|Music history|Which decade is most linked with disco music and platform shoes?|1970s|1950s|1960s|1990s|The 1977 film Saturday Night Fever helped spark the disco craze.
+mc|1|Music history|Which British band has Mick Jagger as its singer?|The Rolling Stones|The Beatles|Queen|The Who|The band formed in London in 1962 and is still famous for its tongue logo.
+mc|1|Music history|Which composer kept writing symphonies even after going deaf?|Ludwig van Beethoven|Johann Strauss|Joseph Haydn|George Gershwin|He finished his Ninth Symphony when he was almost completely deaf.
+mc|1|Awards and firsts|Which music award is a golden gramophone?|The Grammy|The Oscar|The Emmy|The Tony|The Grammy's name is short for gramophone.
+mc|1|Awards and firsts|Which award for television is a winged woman holding an atom?|The Emmy|The Grammy|The Tony|The Oscar|The name Emmy comes from immy, a nickname for an early TV camera tube.
+mc|1|Awards and firsts|Which awards honour the best of Broadway theatre?|The Tony Awards|The Emmys|The Grammys|The Golden Globes|They are named after actress and director Antoinette Perry.
+mc|1|Behind the scenes|What is the clapping board used at the start of each film take called?|Clapperboard|Teleprompter|Storyboard|Cue card|The clap helps editors line up the picture with the sound.
+mc|1|Behind the scenes|What do you call a comic-strip style plan of a film's scenes?|Storyboard|Soundtrack|Screenplay|Trailer|Walt Disney's studio helped make storyboards popular in the 1930s.
+mc|1|Behind the scenes|Who does the risky action in a film in place of the actor?|A stunt double|An understudy|An extra|A narrator|Stunt performers train in falls, fights and driving.
+mc|1|Behind the scenes|What do we call actors who fill the background of a scene without speaking?|Extras|Cameos|Leads|Narrators|Epic crowd scenes in old films sometimes used thousands of extras.
+mc|1|Behind the scenes|Who guides the actors and the creative look of a film?|The director|The gaffer|The composer|The stuntman|Directors call action to begin each take and cut to end it.
+mc|1|Behind the scenes|Which part of Los Angeles is a nickname for the American film industry?|Hollywood|Malibu|Burbank|Santa Monica|Film makers settled there in the 1910s for the sunshine and cheap land.
+mc|2|Classic film|Which actress played Holly Golightly in Breakfast at Tiffany's?|Audrey Hepburn|Grace Kelly|Marilyn Monroe|Elizabeth Taylor|Her black dress in the 1961 film was designed by Hubert de Givenchy.
+mc|2|Classic film|Which film director earned the nickname Master of Suspense?|Alfred Hitchcock|Orson Welles|Stanley Kubrick|Frank Capra|Hitchcock made brief cameo appearances in most of his own films.
+mc|2|Classic film|Which star splashes through puddles with an umbrella in Singin' in the Rain?|Gene Kelly|Fred Astaire|Frank Sinatra|Dean Martin|The 1952 musical is set during Hollywood's switch from silent films to talkies.
+mc|2|Classic film|Which silent comedian dangled from a clock face in Safety Last?|Harold Lloyd|Buster Keaton|Charlie Chaplin|Stan Laurel|Lloyd did his own stunts despite having lost part of his right hand in an accident.
+mc|2|Classic film|Which 1939 film features the Southern belle Scarlett O'Hara?|Gone with the Wind|Rebecca|Jezebel|Wuthering Heights|English actress Vivien Leigh won an Oscar for playing the American heroine.
+mc|2|Animation|In Monsters, Inc., what do the monsters first collect to power their city?|Screams|Batteries|Sunlight|Wind|By the end they learn that laughter gives far more energy than screams.
+mc|2|Animation|In Pixar's Ratatouille, what kind of animal is Remy?|A rat|A mouse|A hamster|A squirrel|The 2007 film is set in Paris and follows his dream of becoming a chef.
+mc|2|Animation|Which British studio makes the clay animations Wallace and Gromit?|Aardman|Pixar|Laika|DreamWorks|Aardman is based in Bristol, England.
+mc|2|Animation|What is the name of Bambi's rabbit friend?|Thumper|Flower|Faline|Friend Owl|Thumper is named for his habit of thumping his hind foot.
+mc|2|Animation|In The Little Mermaid, what is the name of the sea witch?|Ursula|Maleficent|Cruella|Yzma|Ursula's look was reportedly inspired by the performer Divine.
+mc|2|Television|Which 1970s sitcom featured a leather-jacketed character called Fonzie?|Happy Days|Taxi|Cheers|Alice|The show gave the world the phrase jump the shark.
+mc|2|Television|Which sitcom is set in a Boston bar where everybody knows your name?|Cheers|Taxi|Frasier|Wings|The spin-off Frasier followed one of its characters.
+mc|2|Television|Which 1990s sitcom starred Will Smith as a teen from West Philadelphia?|The Fresh Prince of Bel-Air|Family Matters|Martin|Sister, Sister|His character is sent to live with wealthy relatives in Los Angeles.
+mc|2|Television|Which British sitcom follows hotelier Basil and his chaotic Torquay hotel?|Fawlty Towers|Blackadder|Only Fools and Horses|Dad's Army|Only twelve episodes were made, across two series in 1975 and 1979.
+mc|2|Music history|Which singer was nicknamed the Godfather of Soul?|James Brown|Ray Charles|Otis Redding|Sam Cooke|He was also billed as the hardest-working man in show business.
+mc|2|Music history|Which Motown group did Diana Ross lead in the 1960s?|The Supremes|The Ronettes|The Shirelles|The Crystals|The Supremes scored a run of twelve number-one hits in the United States.
+mc|2|Music history|In which US city did jazz begin in the early 1900s?|New Orleans|Chicago|Memphis|New York|The city's mix of cultures blended blues, ragtime and brass band music.
+mc|2|Music history|Which child prodigy composer toured Europe from the age of six?|Wolfgang Amadeus Mozart|Joseph Haydn|Franz Schubert|Johann Sebastian Bach|His older sister Nannerl performed alongside him on those tours.
+mc|2|Music history|Which Welsh singer had the 1965 hit It's Not Unusual?|Tom Jones|Cliff Richard|Engelbert Humperdinck|Dusty Springfield|He was born Thomas Woodward and took his stage name from a film.
+mc|2|Instruments and genres|Which brass instrument uses a sliding tube to change its notes?|Trombone|Trumpet|French horn|Tuba|The name trombone is Italian for big trumpet.
+mc|2|Instruments and genres|Which instrument family includes the flute, even though many flutes are metal?|Woodwind|Brass|Percussion|Strings|Flutes count as woodwinds because sound comes from air splitting across an edge.
+mc|2|Instruments and genres|Which music style began at 1970s block parties in the Bronx?|Hip-hop|Disco|Punk|Funk|A 1973 party thrown by DJ Kool Herc is often called its birthday.
+mc|2|Instruments and genres|Which Spanish guitar and dance style comes from Andalusia?|Flamenco|Tango|Salsa|Samba|UNESCO added flamenco to its cultural heritage list in 2010.
+mc|2|Instruments and genres|Which Caribbean instrument is made from a metal oil drum?|The steelpan|The bongo|The marimba|The maracas|It was invented in Trinidad and Tobago in the 1930s and 1940s.
+mc|2|Video games|Which company created Super Mario Bros.?|Nintendo|Sega|Atari|Sony|The game arrived on the Nintendo Entertainment System in 1985.
+mc|2|Video games|In which country was Tetris invented?|Russia|Japan|The United States|Poland|Alexey Pajitnov created it in Moscow in 1984.
+mc|2|Video games|Which simple 1972 Atari game of electronic table tennis was an early arcade hit?|Pong|Pac-Man|Asteroids|Space Invaders|Pong's success helped launch the video game industry.
+mc|2|Video games|Which Nintendo console, released in 2006, used motion-sensing controllers?|The Wii|The GameCube|The Switch|The Wii U|Wii Sports was packed in with most consoles and got whole families bowling.
+mc|2|Video games|Which Pac-Man ghost is orange?|Clyde|Blinky|Pinky|Inky|The other three ghosts are red, pink and light blue.
+mc|2|Awards and firsts|Who was the first woman to win the Oscar for Best Director?|Kathryn Bigelow|Sofia Coppola|Jane Campion|Greta Gerwig|She won for The Hurt Locker, a film about a bomb disposal team in Iraq.
+mc|2|Awards and firsts|In which year were the first Academy Awards handed out?|1929|1927|1935|1939|That first ceremony lasted only about fifteen minutes.
+mc|2|Awards and firsts|Which animated film was the first ever nominated for Best Picture?|Beauty and the Beast|The Lion King|Toy Story|Snow White and the Seven Dwarfs|It earned that nomination at the Oscars held in 1992.
+mc|2|Awards and firsts|Which 1927 film is widely called the first feature-length talking picture?|The Jazz Singer|Wings|Sunrise|Metropolis|Star Al Jolson sang and spoke on screen, amazing audiences.
+mc|2|Behind the scenes|On a film set, what does the gaffer take charge of?|Lighting|Costumes|Sound|Stunts|The gaffer is the chief electrician who leads the lighting crew.
+mc|2|Behind the scenes|What are the sound artists who recreate footsteps and door slams called?|Foley artists|Boom operators|Gaffers|Grips|The job is named after Universal sound pioneer Jack Foley.
+mc|2|Behind the scenes|What name is given to the unedited clips shot each day on a film?|Dailies|Trailers|Teasers|Credits|In Britain they are often called rushes.
+mc|3|Classic film|Who directed the 1931 film Frankenstein?|James Whale|Tod Browning|Robert Wiene|Terence Fisher|Boris Karloff played the monster, and the role made him a star.
+mc|3|Classic film|Which actor played Count Dracula in the 1931 Universal film?|Bela Lugosi|Boris Karloff|Lon Chaney|Vincent Price|Lugosi was born in Hungary and kept the cape-wearing role for the rest of his career.
+mc|3|Classic film|Which Italian director made La Dolce Vita in 1960?|Federico Fellini|Vittorio De Sica|Luchino Visconti|Roberto Rossellini|A photographer character named Paparazzo gave us the word paparazzi.
+mc|3|Classic film|Which actress played faded silent star Norma Desmond in Sunset Boulevard?|Gloria Swanson|Bette Davis|Joan Crawford|Mae West|Swanson had been a genuine silent-film superstar herself.
+mc|3|Classic film|Which 1954 film made the line about being a contender famous for Marlon Brando?|On the Waterfront|A Streetcar Named Desire|The Wild One|Julius Caesar|The film won the Oscar for Best Picture.
+mc|3|Animation|Which animator helped design Mickey Mouse in 1928?|Ub Iwerks|Chuck Jones|Tex Avery|Max Fleischer|Iwerks animated much of the first Mickey cartoon, Plane Crazy, almost single-handedly.
+mc|3|Animation|Which cartoon pioneer created Betty Boop and Koko the Clown?|Max Fleischer|Walt Disney|Walter Lantz|Tex Avery|Fleischer's studio also made the first Popeye and Superman cartoons.
+mc|3|Animation|Which 1928 short gave Mickey Mouse his big break with synchronized sound?|Steamboat Willie|Plane Crazy|The Skeleton Dance|Flowers and Trees|Walt Disney himself supplied Mickey's squeaky voice.
+mc|3|Animation|Who directed the stop-motion film The Nightmare Before Christmas?|Henry Selick|Tim Burton|Nick Park|Wes Anderson|Tim Burton created the story and characters, but Selick sat in the director's chair.
+mc|3|Animation|Which Looney Tunes director created Wile E. Coyote and the Road Runner?|Chuck Jones|Tex Avery|Bob Clampett|Friz Freleng|The pair debuted in 1949 in the short Fast and Furry-ous.
+mc|3|Television|Which writer created and hosted The Twilight Zone?|Rod Serling|Alfred Hitchcock|Gene Roddenberry|Orson Welles|The anthology series began in 1959 and was known for twist endings.
+mc|3|Television|Who created the original Star Trek series?|Gene Roddenberry|Rod Serling|Isaac Asimov|George Lucas|It first aired in 1966 and ran for only three seasons.
+mc|3|Television|Which Monty Python member, the only American, later directed the film Brazil?|Terry Gilliam|John Cleese|Eric Idle|Michael Palin|Gilliam made the troupe's surreal cut-out animations.
+mc|3|Television|In the 1960s series The Prisoner, which number is the main character?|Six|One|Seven|Nine|Patrick McGoohan starred in the show and co-created it.
+mc|3|Television|Which 1960s sitcom followed TV comedy writer Rob Petrie?|The Dick Van Dyke Show|Bewitched|I Love Lucy|The Honeymooners|Mary Tyler Moore played his wife, Laura.
+mc|3|Music history|Who composed the 1875 opera Carmen?|Georges Bizet|Giacomo Puccini|Jacques Offenbach|Claude Debussy|Bizet died about three months after the premiere, never seeing its huge success.
+mc|3|Music history|Which Hungarian composer wrote the Hungarian Rhapsodies?|Franz Liszt|Béla Bartók|Johannes Brahms|Antonín Dvořák|His fans swooned so wildly at concerts that it was dubbed Lisztomania.
+mc|3|Music history|In which German city did the early Beatles play long club residencies in 1960 to 1962?|Hamburg|Berlin|Cologne|Munich|The marathon sets there sharpened their live performances.
+mc|3|Music history|Which record label first signed Elvis Presley?|Sun Records|RCA Victor|Motown|Atlantic Records|Sun was based in Memphis and run by Sam Phillips.
+mc|3|Music history|Who founded Motown Records in Detroit in 1959?|Berry Gordy|Quincy Jones|Phil Spector|Clive Davis|Gordy's studio was nicknamed Hitsville U.S.A.
+mc|3|Instruments and genres|Which orchestral instrument usually gives the tuning note at the start of a concert?|Oboe|Violin|Flute|Trumpet|Its pitch is steady and cuts clearly through the orchestra.
+mc|3|Instruments and genres|Which electronic instrument is played without being touched?|Theremin|Synthesizer|Mellotron|Keytar|Russian inventor Leon Theremin built it in the 1920s.
+mc|3|Instruments and genres|Which Jamaican music style came before reggae and featured upbeat horns?|Ska|Dub|Calypso|Soca|Ska's quick offbeat later slowed into rocksteady and then reggae.
+mc|3|Instruments and genres|Which Belgian instrument maker invented the saxophone?|Adolphe Sax|Antonio Stradivari|Theobald Boehm|Bartolomeo Cristofori|He patented the instrument in 1846.
+mc|3|Video games|Which Japanese designer created Mario and The Legend of Zelda?|Shigeru Miyamoto|Hideo Kojima|Satoru Iwata|Gunpei Yokoi|Miyamoto joined Nintendo in 1977 as an artist.
+mc|3|Video games|In which year did the original Pac-Man arcade game appear?|1980|1978|1983|1985|The game was made by Namco in Japan.
+mc|3|Video games|Which company created the Final Fantasy series?|Square|Capcom|Konami|Namco|The first game appeared in Japan in 1987.
+mc|3|Video games|Which 1998 shooter stars a scientist named Gordon Freeman?|Half-Life|Doom|Quake|Halo|It was made by Valve, the company that later launched Steam.
+mc|3|Awards and firsts|Which actress won four Best Actress Oscars, the first in 1934?|Katharine Hepburn|Meryl Streep|Ingrid Bergman|Bette Davis|Her wins spanned nearly fifty years, ending with On Golden Pond.
+mc|3|Awards and firsts|Which musical was the first sound film to win the Oscar for Best Picture?|The Broadway Melody|The Jazz Singer|All Quiet on the Western Front|Cimarron|It won at only the second Academy Awards ceremony, held in 1930.
+mc|3|Awards and firsts|Which Italian singer won the first Grammy for Record of the Year in 1959?|Domenico Modugno|Frank Sinatra|Perry Como|Dean Martin|His hit Volare also took home the Song of the Year award.
+mc|3|Awards and firsts|Which film won the first Oscar for Best Animated Feature?|Shrek|Monsters, Inc.|Ice Age|Finding Nemo|Shrek beat Monsters, Inc. and Jimmy Neutron for that first award in 2002.
+mc|3|Behind the scenes|Which sound designer created the lightsaber hum and R2-D2's beeps for Star Wars?|Ben Burtt|Walter Murch|Gary Rydstrom|Randy Thom|He built the lightsaber hum from an old projector motor and the buzz of a TV.
+mc|3|Behind the scenes|What is the technique of tracing over filmed footage to make animation?|Rotoscoping|Claymation|Motion capture|Cel shading|Max Fleischer invented the rotoscope in the 1910s.
+mc|3|Behind the scenes|Which composer wrote the screeching violins for Hitchcock's Psycho?|Bernard Herrmann|Henry Mancini|Elmer Bernstein|Max Steiner|His score for the 1960 film used only string instruments.
+mc|3|Behind the scenes|What did the Hollywood sign originally say when built in 1923?|Hollywoodland|Hollywood Hills|Tinseltown|Filmland|It advertised a housing development, and the last four letters were removed in 1949.
+tf|1|Video games|Pac-Man spends the game eating dots in a maze.|True||||In Japan the game was first called Puck-Man before the name was changed overseas.
+tf|1|Video games|Minecraft was originally created by the company Nintendo.|False||||It was created by Markus Persson, and Microsoft bought its studio Mojang in 2014.
+tf|1|Animation|In Toy Story, Buzz Lightyear believes he is a space ranger.|True||||Buzz's name was a nod to astronaut Buzz Aldrin, the second person on the Moon.
+tf|1|Animation|Donald Duck is a cartoon dog.|False||||Donald made his debut in 1934 in the short The Wise Little Hen.
+tf|1|Television|SpongeBob SquarePants lives in a pineapple.|True||||The show's creator, Stephen Hillenburg, was a marine biologist before becoming an animator.
+tf|1|Television|Big Bird from Sesame Street is bright blue.|False||||Big Bird is yellow and stands about eight feet tall.
+tf|1|Music history|The Beatles came from the English city of Liverpool.|True||||The band formed there in 1960 and became famous around the world within a few years.
+tf|1|Music history|Wolfgang Amadeus Mozart was born in Italy.|False||||He was born in Salzburg, Austria, in 1756, though he toured Italy as a boy.
+tf|1|Instruments and genres|A piano has pedals that you press with your feet.|True||||Most modern pianos have three pedals, and the right one makes notes ring on.
+tf|1|Instruments and genres|A drum is a woodwind instrument.|False||||Drums are percussion instruments, played by striking them with sticks or hands.
+tf|1|Classic film|The original 1933 King Kong film was made in full colour.|False||||It was black and white, with Kong brought to life by stop-motion animation.
+tf|1|Classic film|Silent films had no recorded spoken dialogue.|True||||Cinemas often hired live musicians to play along with the picture.
+tf|1|Awards and firsts|The Oscars are officially called the Academy Awards.|True||||The golden statuette is about thirteen and a half inches tall.
+tf|1|Awards and firsts|The Grammy Awards are given to the best film actors.|False||||Grammys honour recorded music, while film acting is honoured by the Oscars.
+tf|1|Behind the scenes|A film director calls out cut to end a take.|True||||Directors often shoot the same scene many times before they are happy with it.
+tf|1|Behind the scenes|Animated films are made without any voice actors.|False||||Actors record the voices, and animators often study their faces to match the drawings.
+tf|2|Classic film|Alfred Hitchcock directed the 1960 film Psycho.|True||||He shot it in black and white, partly to make the shower scene less gruesome.
+tf|2|Classic film|Charlie Chaplin was born in the United States.|False||||He was born in London in 1889 and later made his name in Hollywood.
+tf|2|Animation|Disney's Fantasia was released in the 1960s.|False||||It came out in 1940 and paired animation with classical music played by a major orchestra.
+tf|2|Animation|In the Pixar film Cars, the hero is a red race car named Lightning McQueen.|True||||The character was named in honour of Pixar animator Glenn McQueen.
+tf|2|Television|The sitcom Friends ran for ten seasons.|True||||The finale aired in 2004 and drew tens of millions of viewers.
+tf|2|Television|The sitcom Seinfeld is set in Chicago.|False||||It is set mainly in New York City, and was famously described as a show about nothing.
+tf|2|Music history|Elvis Presley was born in Mississippi.|True||||He was born in Tupelo and moved to Memphis, Tennessee, when he was thirteen.
+tf|2|Music history|Reggae star Bob Marley was born in Trinidad.|False||||He was born in the village of Nine Mile in Jamaica in 1945.
+tf|2|Instruments and genres|A concert harp has far more strings than a standard guitar.|True||||A concert harp usually has 47 strings and seven pedals.
+tf|2|Instruments and genres|The saxophone is classed as a brass instrument.|False||||It is a woodwind because sound comes from a vibrating reed, even though it is made of metal.
+tf|2|Video games|Donkey Kong came out before Super Mario Bros.|True||||Donkey Kong arrived in arcades in 1981, four years before Super Mario Bros.
+tf|2|Video games|The Game Boy handheld was made by Sega.|False||||Nintendo released the Game Boy in 1989, and it sold in huge numbers.
+tf|2|Awards and firsts|Walt Disney won more Academy Awards than any other person.|True||||He won 22 competitive Oscars plus four honorary ones.
+tf|2|Awards and firsts|The very first Best Picture winner, Wings, was a talking film.|False||||Wings was a silent film about fighter pilots in World War I.
+tf|2|Behind the scenes|Foley artists add many of a film's sound effects after the filming is finished.|True||||They use everyday objects, such as celery stalks, to make crunching and snapping sounds.
+tf|2|Behind the scenes|Most movie scenes are filmed in the same order they appear in the finished film.|False||||Scenes are usually shot by location and schedule, then put in order during editing.
+tf|3|Classic film|Orson Welles directed and starred in Citizen Kane.|True||||He was only about 25 years old when he made the film.
+tf|3|Classic film|Alfred Hitchcock won the Academy Award for Best Director.|False||||He was nominated five times but never won a competitive Oscar for directing.
+tf|3|Animation|Snow White and the Seven Dwarfs was released in 1937.|True||||People in Hollywood doubted it would succeed, nicknaming the project Disney's Folly.
+tf|3|Animation|Studio Ghibli is an animation studio from South Korea.|False||||It was founded in Japan in 1985 by Hayao Miyazaki, Isao Takahata and others.
+tf|3|Television|The Muppet Show was recorded in England.|True||||It was filmed at studios in Elstree, near London, from 1976 onwards.
+tf|3|Television|The first half-hour episode of The Simpsons aired in 1989.|True||||It was a Christmas special, and the series had previously appeared only as short cartoons.
+tf|3|Music history|Johann Sebastian Bach was born in Austria.|False||||Bach was born in Eisenach in what is now Germany in 1685.
+tf|3|Music history|The composer Frédéric Chopin was born in France.|False||||He was born near Warsaw in Poland and spent his adult life in Paris.
+tf|3|Instruments and genres|The bassoon is a double-reed instrument.|True||||Two thin reeds are bound together and vibrate against each other to make the sound.
+tf|3|Instruments and genres|The tuba is the highest-pitched member of the brass family.|False||||The tuba is the lowest-pitched of the main orchestral brass instruments.
+tf|3|Video games|Nintendo began in 1889 as a company that made playing cards.|True||||It was founded in Kyoto by Fusajiro Yamauchi and sold handmade hanafuda cards.
+tf|3|Video games|The arcade game Pong was made by Nintendo.|False||||Pong was made by Atari, a company founded in California in 1972.
+tf|3|Awards and firsts|Walt Disney won an Oscar for the 1932 cartoon Flowers and Trees.|True||||It was the first cartoon made in full three-strip Technicolor.
+tf|3|Awards and firsts|The Oscar statuette is made of solid gold.|False||||It is gold-plated bronze, and it weighs about eight and a half pounds.
+tf|3|Behind the scenes|The blood in the shower scene in Psycho was really chocolate syrup.|True||||Because the film was shot in black and white, the syrup looked convincingly dark on screen.
+tf|3|Behind the scenes|The original Star Wars was filmed entirely in California.|False||||Scenes were shot in the Tunisian desert and at Elstree Studios in England.
+ladder|1|Animation|I was born with icy powers I must hide ~ I rule the kingdom of Arendelle ~ My sister is named Anna ~ I sing Let It Go|Elsa|Ariel|Rapunzel|Moana|The song Let It Go won the Oscar for Best Original Song.
+ladder|1|Animation|I first appeared in 1928 ~ My best friends include Goofy and Donald Duck ~ I wear red shorts and big round ears ~ I am Disney's most famous mouse|Mickey Mouse|Jerry|Stuart Little|Speedy Gonzales|Walt Disney first planned to call him Mortimer until his wife suggested Mickey.
+ladder|1|Television|I am ten years old ~ I skateboard and prank Principal Skinner ~ My dad is Homer ~ My catchphrase is Eat my shorts|Bart Simpson|Stan Marsh|Charlie Brown|Dennis the Menace|His first name is an anagram of the word brat.
+ladder|1|Television|I am a British comic character played by Rowan Atkinson ~ I own a teddy bear ~ I drive a lime green Mini ~ I almost never speak|Mr. Bean|Mr. Magoo|Basil Fawlty|Paddington|The first Mr. Bean episode aired on British television in 1990.
+ladder|1|Classic film|I am a count from Transylvania ~ I sleep in a coffin by day ~ I dislike garlic ~ I can turn into a bat|Dracula|Frankenstein's monster|The Mummy|The Wolf Man|Author Bram Stoker published the original novel about him in 1897.
+ladder|1|Classic film|I am an archaeologist who loves history ~ I am afraid of snakes ~ I carry a whip and wear a fedora ~ I searched for the Lost Ark|Indiana Jones|Han Solo|Lara Croft|Rick O'Connell|Steven Spielberg and George Lucas created him together as a tribute to old adventure serials.
+ladder|1|Music history|We are a British group of five ~ Our 1996 first single was Wannabe ~ Our nicknames were Scary, Sporty, Baby, Ginger and Posh ~ We shouted girl power|The Spice Girls|Destiny's Child|Sugababes|All Saints|Wannabe reached number one in dozens of countries.
+ladder|1|Instruments and genres|I am struck with sticks ~ I come in a set with a snare and a bass ~ I include cymbals and a hi-hat ~ A drummer plays me|A drum kit|A xylophone|A tambourine|A timpani|The hi-hat cymbals are worked by a foot pedal so the drummer's hands stay free.
+ladder|1|Instruments and genres|I have four strings ~ I am the smallest and highest of my family ~ I am played with a bow ~ Antonio Stradivari made famous ones|The violin|The cello|The viola|The double bass|Hundreds of Stradivari instruments survive and are worth huge sums today.
+ladder|1|Instruments and genres|I am made of brass ~ I have three valves ~ I play fanfares ~ Louis Armstrong made me famous in jazz|The trumpet|The trombone|The tuba|The saxophone|Pressing the valves changes how long the air's path is, and so the pitch.
+ladder|1|Video games|I am yellow with red cheeks ~ I have a lightning bolt tail ~ My trainer is Ash ~ I only say my own name|Pikachu|Charmander|Jigglypuff|Meowth|Its name combines the Japanese words for a sparking sound and a mouse's squeak.
+ladder|1|Video games|I am a blue hedgehog ~ I run faster than anyone ~ My sidekick is a two-tailed fox ~ Sega made me|Sonic|Mario|Crash Bandicoot|Spyro|Sonic's red shoes were inspired by Michael Jackson's boots and Santa's colours.
+ladder|1|Video games|I am a game of blocks ~ My world is made of cubes you can dig up and build with ~ Markus Persson created me ~ Creepers explode in me|Minecraft|Roblox|Terraria|Fortnite|Microsoft bought the game's studio, Mojang, in 2014.
+ladder|2|Classic film|I was born Norma Jeane ~ I starred in Some Like It Hot ~ My white dress blew up over a subway grating ~ I sang Happy Birthday to a president|Marilyn Monroe|Grace Kelly|Audrey Hepburn|Elizabeth Taylor|Her white dress scene came from the 1955 film The Seven Year Itch.
+ladder|2|Classic film|We made dozens of comedy films from the 1920s to the 1940s ~ One of us was thin and one was round ~ We were Stan and Ollie ~ Another fine mess was our style|Laurel and Hardy|Abbott and Costello|The Three Stooges|Cheech and Chong|Stan Laurel was born in England and Oliver Hardy was born in Georgia.
+ladder|2|Animation|We debuted in 1940 ~ William Hanna and Joseph Barbera created us ~ A cat endlessly chases a mouse ~ Our names are a cat and mouse duo|Tom and Jerry|Sylvester and Tweety|Itchy and Scratchy|Pinky and the Brain|The cartoon series won seven Academy Awards for short films.
+ladder|2|Animation|I live in a magic lamp ~ I am blue and giant when I want to be ~ Robin Williams voiced me ~ I grant three wishes|The Genie|Jafar|Abu|The Sultan|Robin Williams recorded many hours of improvised lines for the role.
+ladder|2|Television|I am a paleontologist ~ I have been married and divorced several times ~ My pet monkey was named Marcel ~ I was once on a break with Rachel|Ross Geller|Chandler Bing|Joey Tribbiani|Gunther|The Friends cast earned equal pay for the later seasons of the show.
+ladder|2|Television|I am half Vulcan ~ I rarely show emotion ~ I raise one eyebrow ~ I say live long and prosper|Spock|Captain Kirk|Dr. McCoy|Scotty|Leonard Nimoy came up with the Vulcan hand salute himself.
+ladder|2|Music history|I was born in Hoboken, New Jersey in 1915 ~ I belonged to the Rat Pack ~ My nickname was Ol' Blue Eyes ~ I sang My Way|Frank Sinatra|Dean Martin|Bing Crosby|Tony Bennett|He began singing in big bands before going solo in the 1940s.
+ladder|2|Music history|I was born Reginald Dwight ~ I play piano ~ I wear giant glasses and sequined costumes ~ I sang Rocket Man and Your Song|Elton John|Billy Joel|David Bowie|Rod Stewart|He changed his name using the first names of two bandmates, Elton Dean and John Baldry.
+ladder|2|Instruments and genres|I was patented in Vienna in 1829 ~ I am squeezed to make air flow ~ I have buttons on one side and keys on the other ~ French cafés and polkas love me|The accordion|The harmonica|The bagpipes|The banjo|Bellows push air over reeds inside the box to make the notes.
+ladder|2|Instruments and genres|My sound came from African instruments brought to America ~ I have a round body covered like a drum ~ I am plucked in bluegrass ~ I have a long neck and strings|The banjo|The mandolin|The ukulele|The lute|Early banjos were made by enslaved Africans from gourds and animal skins.
+ladder|2|Video games|I am a giant ape ~ I wear a red tie ~ I throw barrels at a hero called Jumpman ~ I kidnapped Pauline|Donkey Kong|Diddy Kong|King Kong|Bowser|The 1981 game was where Mario first appeared, then named Jumpman.
+ladder|2|Video games|I am an English adventurer raised in a grand manor ~ I wear a braid and shorts ~ I explore ancient tombs ~ My series is called Tomb Raider|Lara Croft|Samus Aran|Princess Peach|Nathan Drake|The first Tomb Raider game was released in 1996.
+ladder|2|Behind the scenes|I am a colour ~ Actors stand in front of me during filming ~ I get replaced with a computer background ~ I am a screen that is green|Green screen|Teleprompter|Dolly track|Boom microphone|Green is common because it stands apart from skin tones.
+ladder|2|Awards and firsts|I am a golden statuette ~ The Academy of Motion Picture Arts and Sciences hands me out ~ I stand on a film reel ~ Actors thank everyone when they win me|The Oscar|The Emmy|The Grammy|The Golden Globe|Legend says a librarian said the statuette resembled her uncle Oscar.
+ladder|3|Classic film|I was born in Kansas in 1895 ~ I was nicknamed the Great Stone Face ~ I made The General in 1926 ~ I almost never smiled on screen|Buster Keaton|Harold Lloyd|Charlie Chaplin|Stan Laurel|He did his own stunts, including a famous falling house front in Steamboat Bill Jr.
+ladder|3|Classic film|I narrated a 1938 radio drama about Martians ~ I made my first film at age 25 ~ I played Harry Lime in The Third Man ~ I directed and starred in Citizen Kane|Orson Welles|Alfred Hitchcock|John Huston|Frank Capra|Many listeners reportedly believed the radio broadcast of The War of the Worlds was real news.
+ladder|3|Animation|I began as part of the computer division of Lucasfilm ~ Steve Jobs bought me in 1986 ~ My first feature was released in 1995 ~ I made Toy Story|Pixar|DreamWorks|Blue Sky|Illumination|Disney bought the studio in 2006.
+ladder|3|Animation|I was born in Tokyo in 1941 ~ I co-founded a studio in 1985 ~ I made Princess Mononoke ~ I directed My Neighbor Totoro and Spirited Away|Hayao Miyazaki|Isao Takahata|Satoshi Kon|Mamoru Hosoda|The friendly forest spirit Totoro appears in the Ghibli studio's logo.
+ladder|3|Television|I was born in Jamestown, New York in 1911 ~ I was a model and Hollywood B-movie actress ~ My husband was bandleader Desi Arnaz ~ I played Lucy Ricardo|Lucille Ball|Doris Day|Betty White|Mary Tyler Moore|She and Arnaz ran their own television studio, Desilu.
+ladder|3|Music history|I was born in Seattle ~ I played a right-handed guitar upside down ~ I set my guitar on fire at the 1967 Monterey festival ~ I played at Woodstock|Jimi Hendrix|Eric Clapton|Carlos Santana|Jimmy Page|He played a famous wailing version of the Star-Spangled Banner at Woodstock in 1969.
+ladder|3|Instruments and genres|I come from India ~ I have many strings that resonate on their own ~ Ravi Shankar was my master ~ George Harrison played me with the Beatles|The sitar|The tabla|The sarod|The oud|Harrison studied the sitar in India under Ravi Shankar in 1966.
+ladder|3|Instruments and genres|I came from Brazil in the late 1950s ~ I mix samba with cool jazz ~ João Gilberto helped create me ~ The Girl from Ipanema is my best-known song|Bossa nova|Samba|Salsa|Tango|The words bossa nova roughly mean new trend or new wave.
+ladder|3|Video games|I was founded in 1972 by Nolan Bushnell ~ My name comes from a term in the board game Go ~ My console was called the 2600 ~ I made Pong|Atari|Coleco|Magnavox|Commodore|Atari's name is a term in Go meaning a stone is in danger of capture.
+ladder|3|Awards and firsts|I was born in Miami and raised in the Bahamas ~ I was the first Black man to win Best Actor ~ I starred in In the Heat of the Night ~ I won for Lilies of the Field|Sidney Poitier|Denzel Washington|Harry Belafonte|Morgan Freeman|He won that Oscar at the ceremony held in 1964.
+ladder|3|Awards and firsts|I was born in Wichita, Kansas in 1893 ~ I was the first Black performer to win an Academy Award ~ I played Mammy ~ I won for Gone with the Wind|Hattie McDaniel|Ethel Waters|Dorothy Dandridge|Lena Horne|She won Best Supporting Actress at the ceremony held in 1940.
+ladder|3|Behind the scenes|I am a stock screaming sound effect ~ I first appeared in the 1951 film Distant Drums ~ I am named after a character shot with an arrow in a 1953 film ~ I am Wilhelm|The Wilhelm scream|The Howie scream|The Goofy holler|The Castle thunder|Sound designer Ben Burtt reused it in Star Wars and many films since.
+ladder|3|Behind the scenes|I was a colour film process ~ I was used for The Wizard of Oz ~ I used three strips of film to record red, green and blue ~ My name nods to MIT|Technicolor|Kodachrome|Cinemascope|Vistavision|The company's co-founders had studied at the Massachusetts Institute of Technology.
+closest|1|Instruments and genres|How many different letter names are used for musical notes?|7|letters|||After G, the pattern starts again at A one octave higher.
+closest|1|Music history|How many members were in the Spice Girls?|5|members|||Their nicknames were Scary, Sporty, Baby, Ginger and Posh.
+closest|1|Animation|How many dwarfs live in the cottage in Snow White?|7|dwarfs|||Their names include Doc, Grumpy, Happy, Sleepy, Bashful, Sneezy and Dopey.
+closest|1|Instruments and genres|How many valves does a standard trumpet have?|3|valves|||Pressing them in different combinations sends air through extra lengths of tubing.
+closest|1|Animation|How many fingers, including the thumb, does Mickey Mouse have on each hand?|4|fingers|||Cartoonists gave early cartoon characters fewer fingers because they were quicker to draw.
+closest|1|Television|How many main friends are in the sitcom Friends?|6|friends|||The cast included three women and three men who shared Central Perk.
+closest|1|Video games|How many ghosts chase Pac-Man around the maze?|4|ghosts|||Their names are Blinky, Pinky, Inky and Clyde.
+closest|1|Classic film|How many films make up the original Star Wars trilogy?|3|films|||They came out in 1977, 1980 and 1983.
+closest|1|Awards and firsts|The letters EGOT stand for how many different major entertainment awards?|4|awards|||They are the Emmy, Grammy, Oscar and Tony.
+closest|1|Behind the scenes|How many words are in the call lights, camera, action?|3|words|||Directors use the call to start each take on set.
+closest|1|Television|How many Teletubbies are there?|4|Teletubbies|||Their names are Tinky Winky, Dipsy, Laa-Laa and Po.
+closest|2|Behind the scenes|How many frames per second is the traditional speed of film?|24|frames|||This speed became the standard after sound arrived in the late 1920s.
+closest|2|Animation|In what year was Snow White and the Seven Dwarfs first released?|1937||||It was Disney's first full-length animated feature and was produced in Technicolor.
+closest|2|Television|How many episodes of the British sitcom Fawlty Towers were made?|12||||John Cleese and Connie Booth co-wrote it and played Basil and Polly.
+closest|2|Music history|How many symphonies did Ludwig van Beethoven complete?|9|symphonies|||His Ninth Symphony features a choir singing Ode to Joy.
+closest|2|Music history|In what year did the Beatles first appear on The Ed Sullivan Show?|1964||||About seventy million Americans watched them play that first night.
+closest|2|Instruments and genres|How many white keys are on a standard piano?|52|keys|||The standard piano also has 36 black keys, making 88 in total.
+closest|2|Video games|How many Pokémon were there in the very first generation of games?|151|Pokémon|||The 151st was the mythical Pokémon Mew, hidden away in the original games.
+closest|2|Video games|In what year did the original Game Boy launch in Japan?|1989||||Nintendo's handheld came with a black and white screen and four AA batteries.
+closest|2|Awards and firsts|How many Academy Awards did The Return of the King win in 2004?|11|Oscars|||It won every category it was nominated in, tying the record for most Oscars won by one film.
+closest|2|Classic film|In what year was the film Casablanca first released?|1942||||The film was set in Morocco but was filmed entirely in California.
+closest|2|Television|In what year did Sesame Street first air?|1969||||Its goal was to help prepare young children, especially those from poorer families, for school.
+closest|3|Animation|In what year was Mickey Mouse's Steamboat Willie released?|1928||||Many historians treat this cartoon as Mickey's official birthday.
+closest|3|Classic film|In what year did Charlie Chaplin's The Gold Rush come out?|1925||||The film includes a scene where the Tramp eats his own boot.
+closest|3|Television|How many episodes did the original run of The Twilight Zone have?|156|episodes|||The show ran for five seasons between 1959 and 1964.
+closest|3|Music history|In what year was the first Woodstock festival held?|1969||||It was held on a farm in Bethel, New York, and thousands more people came than expected.
+closest|3|Music history|How many Brandenburg Concertos did Johann Sebastian Bach write?|6|concertos|||He sent them to a Margrave of Brandenburg in 1721 hoping for a job.
+closest|3|Instruments and genres|How many strings does a standard mandolin have?|8|strings|||They are arranged in four pairs, which are tuned like a violin's strings.
+closest|3|Video games|In what year was the first Legend of Zelda game released in Japan?|1986||||It was one of the first console games with a battery to save progress.
+closest|3|Video games|In what year was the original Sony PlayStation first released in Japan?|1994||||It began as a failed joint project with Nintendo.
+closest|3|Awards and firsts|In what year were the first Tony Awards presented?|1947||||They honour the theatre and are named after Antoinette Perry.
+closest|3|Behind the scenes|How many feet tall is each letter of the Hollywood sign?|45|feet|||The sign sits on Mount Lee in the Hollywood Hills, with each letter a freestanding structure.
+first|1|Animation|Which came first: Snow White or Frozen?|Snow White|Frozen|||Snow White was nicknamed Disney's Folly by doubters while it was being made.
+first|1|Animation|Which came first: Mickey Mouse or SpongeBob SquarePants?|Mickey Mouse|SpongeBob SquarePants|||SpongeBob made his debut in 1999, more than seventy years after Mickey's first cartoon.
+first|1|Video games|Which came first: Pac-Man or Minecraft?|Pac-Man|Minecraft|||Minecraft's first public test version appeared in 2009.
+first|1|Video games|Which came first: Super Mario Bros. or Pokémon?|Super Mario Bros.|Pokémon|||Pokémon arrived in Japan in 1996, eleven years after Mario's big hit.
+first|1|Music history|Which came first: Elvis Presley's Heartbreak Hotel or Michael Jackson's Thriller?|Heartbreak Hotel|Thriller|||Heartbreak Hotel was Elvis's first number-one hit in the United States in 1956.
+first|1|Music history|Which came first: the Beatles or the Spice Girls?|The Beatles|The Spice Girls|||The Spice Girls burst onto the scene with their first single in 1996.
+first|1|Classic film|Which came first: The Wizard of Oz or Star Wars?|The Wizard of Oz|Star Wars|||The Wizard of Oz was released nearly four decades before Star Wars arrived in 1977.
+first|1|Television|Which came first: Sesame Street or The Simpsons?|Sesame Street|The Simpsons|||The Simpsons began as short cartoons in 1987, when Sesame Street was already almost two decades old.
+first|1|Instruments and genres|Which is older: the piano or the electric guitar?|The piano|The electric guitar|||Bartolomeo Cristofori built the first piano in Italy around the year 1700.
+first|1|Awards and firsts|Which came first: the Oscars or the Grammys?|The Oscars|The Grammys|||The first Grammys were not held until thirty years after the first Oscars.
+first|1|Behind the scenes|Which came first: silent films or talking films?|Silent films|Talking films|||The Jazz Singer in 1927 is usually credited with launching the talkie era.
+first|2|Instruments and genres|Which is older: the violin or the saxophone?|The violin|The saxophone|||The violin took its modern form in Italy in the 1500s, while the saxophone dates from the 1840s.
+first|2|Music history|Which came first: Mozart's The Magic Flute or Beethoven's Fifth Symphony?|The Magic Flute|The Fifth Symphony|||Mozart's opera premiered in 1791, just a couple of months before he died.
+first|2|Music history|Which came first: jazz or rock and roll?|Jazz|Rock and roll|||Jazz began in the early 1900s, and rock and roll took off in the 1950s.
+first|2|Television|Which came first: Doctor Who or Star Trek?|Doctor Who|Star Trek|||Doctor Who started in November 1963, nearly three years ahead of Star Trek.
+first|2|Television|Which came first: Seinfeld or Friends?|Seinfeld|Friends|||Seinfeld's debut was in 1989, five years before Friends arrived in 1994.
+first|2|Animation|Which came first: Fantasia or Cinderella?|Fantasia|Cinderella|||Disney's Cinderella came out in 1950 after a run of wartime anthology films.
+first|2|Video games|Which came first: Pong or Pac-Man?|Pong|Pac-Man|||Pong arrived in arcades in 1972, eight years before Pac-Man in 1980.
+first|2|Video games|Which came first: Tetris or Sonic the Hedgehog?|Tetris|Sonic the Hedgehog|||Tetris was created in 1984, seven years before Sega's blue mascot appeared in 1991.
+first|2|Classic film|Which came first: Citizen Kane or Psycho?|Citizen Kane|Psycho|||Citizen Kane came out in 1941, nineteen years before Hitchcock's thriller in 1960.
+first|2|Awards and firsts|Which came first: the Oscars or the Emmys?|The Oscars|The Emmys|||The first Emmys were handed out in 1949, twenty years after the first Oscars.
+first|2|Behind the scenes|Which came first: the motion picture camera or television?|The motion picture camera|Television|||Early film cameras date from the 1890s, while practical television came in the 1920s.
+first|3|Animation|Which came first: Felix the Cat or Mickey Mouse?|Felix the Cat|Mickey Mouse|||Felix was the biggest cartoon star of the silent era, before Mickey in 1928.
+first|3|Classic film|Which came first: The Birth of a Nation or The Jazz Singer?|The Birth of a Nation|The Jazz Singer|||D. W. Griffith directed that long silent epic in 1915.
+first|3|Television|Which came first: I Love Lucy or The Twilight Zone?|I Love Lucy|The Twilight Zone|||I Love Lucy debuted in 1951, eight years before the eerie anthology series.
+first|3|Television|Which came first: Sesame Street or Happy Days?|Sesame Street|Happy Days|||Happy Days premiered in 1974 and was set in the 1950s.
+first|3|Music history|Which came first: Motown Records or Apple Records?|Motown Records|Apple Records|||The Beatles founded Apple Records in 1968, nine years after Motown began in Detroit.
+first|3|Instruments and genres|Which is older: the clarinet or the saxophone?|The clarinet|The saxophone|||The clarinet was developed in Germany around 1700, well before the saxophone.
+first|3|Video games|Which came first: the Atari 2600 or the Nintendo Entertainment System?|The Atari 2600|The Nintendo Entertainment System|||The Atari 2600 launched in 1977, helping to bring video games into living rooms.
+first|3|Video games|Which came first: Space Invaders or Donkey Kong?|Space Invaders|Donkey Kong|||Space Invaders hit arcades in 1978, three years before Donkey Kong.
+first|3|Awards and firsts|Which came first: the Golden Globes or the Grammys?|The Golden Globes|The Grammys|||The Golden Globes began in 1944, fifteen years before the first Grammys.
+first|3|Behind the scenes|Which came first: the Hollywood sign or the Hollywood Walk of Fame?|The Hollywood sign|The Hollywood Walk of Fame|||The sign went up in 1923, but the first Walk of Fame stars appeared in 1960.
+odd|1|Instruments and genres|Odd one out: which doesn't belong?|Flute|Trumpet|Trombone|Tuba|The other three are brass instruments, while the flute is a woodwind.
+odd|1|Instruments and genres|Odd one out: which doesn't belong?|Ballet|Jazz|Blues|Reggae|Jazz, blues and reggae are styles of music, while ballet is a style of dance.
+odd|1|Animation|Odd one out: which doesn't belong?|Minnie Mouse|Cinderella|Snow White|Aurora|Cinderella, Snow White and Aurora are Disney princesses, while Minnie is Mickey's mouse girlfriend.
+odd|1|Television|Odd one out: which doesn't belong?|Elmo|Kermit|Miss Piggy|Fozzie Bear|Kermit, Miss Piggy and Fozzie are Muppets, while Elmo lives on Sesame Street.
+odd|1|Video games|Odd one out: which doesn't belong?|Sonic|Mario|Luigi|Princess Peach|Mario, Luigi and Peach are Nintendo characters, while Sonic belongs to Sega.
+odd|1|Music history|Odd one out: which doesn't belong?|Mick Jagger|John Lennon|Paul McCartney|Ringo Starr|Lennon, McCartney and Starr were Beatles, while Jagger sings for the Rolling Stones.
+odd|1|Classic film|Odd one out: which doesn't belong?|Frodo|Luke Skywalker|Princess Leia|Han Solo|The other three are Star Wars heroes, while Frodo comes from The Lord of the Rings.
+odd|1|Awards and firsts|Odd one out: which doesn't belong?|Nobel Prize|Oscar|Emmy|Tony|Oscars, Emmys and Tonys honour entertainment, while Nobel Prizes honour science, literature and peace.
+odd|1|Behind the scenes|Odd one out: which doesn't belong?|Easel|Camera|Microphone|Clapperboard|The other three are tools used on a film set, while an easel holds a painter's canvas.
+odd|2|Classic film|Odd one out: which doesn't belong?|Jaws|Psycho|Vertigo|The Birds|Psycho, Vertigo and The Birds were directed by Alfred Hitchcock, while Steven Spielberg directed Jaws.
+odd|2|Classic film|Odd one out: which doesn't belong?|Buster Keaton|Groucho Marx|Harpo Marx|Chico Marx|Groucho, Harpo and Chico were brothers in a comedy act, while Keaton was a solo silent star.
+odd|2|Animation|Odd one out: which doesn't belong?|Shrek|Up|Coco|Brave|Up, Coco and Brave are Pixar films, while Shrek was made by DreamWorks.
+odd|2|Animation|Odd one out: which doesn't belong?|Mickey Mouse|Bugs Bunny|Daffy Duck|Porky Pig|Bugs, Daffy and Porky are Looney Tunes stars from Warner Bros., while Mickey is a Disney star.
+odd|2|Television|Odd one out: which doesn't belong?|Breaking Bad|Friends|Cheers|Seinfeld|Friends, Cheers and Seinfeld are sitcoms, while Breaking Bad is a crime drama.
+odd|2|Television|Odd one out: which doesn't belong?|Sheldon Cooper|Chandler Bing|Joey Tribbiani|Phoebe Buffay|Chandler, Joey and Phoebe are characters from Friends, while Sheldon is from The Big Bang Theory.
+odd|2|Music history|Odd one out: which doesn't belong?|Nirvana|The Beatles|The Rolling Stones|The Who|The other three are British bands from the 1960s, while Nirvana was an American band from the 1990s.
+odd|2|Instruments and genres|Odd one out: which doesn't belong?|Bluegrass|Reggae|Ska|Dub|Reggae, ska and dub all come from Jamaica, while bluegrass comes from the American South.
+odd|2|Video games|Odd one out: which doesn't belong?|Kirby|Pikachu|Bulbasaur|Eevee|Pikachu, Bulbasaur and Eevee are all Pokémon, while Kirby is a separate Nintendo character.
+odd|2|Awards and firsts|Odd one out: which doesn't belong?|Star Wars|Titanic|Gladiator|Rocky|Titanic, Gladiator and Rocky all won Best Picture, while Star Wars lost to Annie Hall.
+odd|3|Classic film|Odd one out: which doesn't belong?|Humphrey Bogart|Charlie Chaplin|Buster Keaton|Harold Lloyd|Chaplin, Keaton and Lloyd were famous silent-comedy stars, while Bogart's fame came in the sound era.
+odd|3|Animation|Odd one out: which doesn't belong?|Akira|Spirited Away|Ponyo|Kiki's Delivery Service|The other three are Studio Ghibli films, while Akira is a separate 1988 anime classic.
+odd|3|Television|Odd one out: which doesn't belong?|William Adama|James T. Kirk|Jean-Luc Picard|Kathryn Janeway|Kirk, Picard and Janeway are Star Trek captains, while Adama commands in Battlestar Galactica.
+odd|3|Music history|Odd one out: which doesn't belong?|Johann Sebastian Bach|Giuseppe Verdi|Giacomo Puccini|Gioachino Rossini|Verdi, Puccini and Rossini were Italian opera composers, while Bach was a German composer who wrote no operas.
+odd|3|Music history|Odd one out: which doesn't belong?|The Beach Boys|The Temptations|The Four Tops|The Supremes|The other three were Motown groups from Detroit, while the Beach Boys were a California surf-pop band.
+odd|3|Instruments and genres|Odd one out: which doesn't belong?|Snare drum|Xylophone|Marimba|Glockenspiel|Xylophone, marimba and glockenspiel play specific notes, while a snare drum has no set pitch.
+odd|3|Video games|Odd one out: which doesn't belong?|Game Boy|Genesis|Dreamcast|Saturn|Genesis, Dreamcast and Saturn were Sega consoles, while Game Boy was a Nintendo handheld.
+odd|3|Behind the scenes|Odd one out: which doesn't belong?|Steven Spielberg|John Williams|Hans Zimmer|Ennio Morricone|Williams, Zimmer and Morricone are famous film composers, while Spielberg is best known as a director.
+odd|3|Awards and firsts|Odd one out: which doesn't belong?|The Wizard of Oz|Gone with the Wind|Casablanca|Ben-Hur|Gone with the Wind, Casablanca and Ben-Hur all won Best Picture, while The Wizard of Oz did not.
+list|1|Music history|Name as many members of the Beatles as you can in 20 seconds.|John Lennon, Paul McCartney, George Harrison, Ringo Starr||||The band's name was a pun on beetles and the word beat.
+list|1|Animation|Name as many of the seven dwarfs from Snow White as you can in 20 seconds.|Doc, Grumpy, Happy, Sleepy, Bashful, Sneezy, Dopey||||Dopey is the only dwarf who never speaks in the film.
+list|1|Instruments and genres|Name as many sections of a symphony orchestra as you can in 20 seconds.|Strings, Woodwinds, Brass, Percussion||||The strings are the biggest section, often making up more than half of the players.
+list|1|Television|Name as many of the six main characters in Friends as you can in 20 seconds.|Ross, Rachel, Monica, Chandler, Joey, Phoebe||||Rachel, Monica and Phoebe were played by Jennifer Aniston, Courteney Cox and Lisa Kudrow.
+list|1|Video games|Name as many of the four ghosts in the original Pac-Man as you can in 20 seconds.|Blinky, Pinky, Inky, Clyde||||Each ghost has its own chasing style, which makes the maze harder to escape.
+list|1|Awards and firsts|Name as many of the four awards in the abbreviation EGOT as you can in 20 seconds.|Emmy, Grammy, Oscar, Tony||||Winning all four is a rare feat that only a small group of performers have achieved.
+list|1|Classic film|Name as many of Dorothy's travelling companions in The Wizard of Oz as you can in 20 seconds.|Scarecrow, Tin Man, Cowardly Lion, Toto||||Toto was played by a female Cairn terrier named Terry.
+list|2|Television|Name as many of the four Teletubbies as you can in 20 seconds.|Tinky Winky, Dipsy, Laa-Laa, Po||||Each Teletubby has a different antenna shape on its head.
+list|2|Music history|Name as many of the Spice Girls' nicknames as you can in 20 seconds.|Scary, Sporty, Baby, Ginger, Posh||||The nicknames were first given to the group by a British magazine.
+list|2|Animation|Name as many of the four Teenage Mutant Ninja Turtles as you can in 20 seconds.|Leonardo, Donatello, Michelangelo, Raphael||||The turtles are named after famous artists from the Italian Renaissance.
+list|2|Instruments and genres|Name as many of the four main string instruments in a symphony orchestra as you can in 20 seconds.|Violin, Viola, Cello, Double bass||||The double bass is so big that its player usually stands or sits on a high stool.
+list|2|Video games|Name as many of the three original starter Pokémon as you can in 20 seconds.|Bulbasaur, Charmander, Squirtle||||Players picked one of these three at the start of Pokémon Red and Blue.
+list|2|Awards and firsts|Name as many of the four acting categories at the Oscars as you can in 20 seconds.|Best Actor, Best Actress, Best Supporting Actor, Best Supporting Actress||||The Academy has given acting awards since the very first ceremony in 1929.
+list|2|Behind the scenes|Name as many of the three main stages of making a film as you can in 20 seconds.|Pre-production, Production, Post-production||||Editing, music and visual effects all happen in the final stage.
+list|3|Classic film|Name as many of the four original Ghostbusters as you can in 20 seconds.|Peter Venkman, Ray Stantz, Egon Spengler, Winston Zeddemore||||The original film came out in 1984 and was set in New York City.
+list|3|Animation|Name as many of Winnie the Pooh's friends in the Hundred Acre Wood as you can in 20 seconds.|Piglet, Tigger, Eeyore, Rabbit, Owl, Kanga, Roo||||The stories were written by A. A. Milne and based on his son's stuffed toys.
+list|3|Television|Name as many of the four main characters in Seinfeld as you can in 20 seconds.|Jerry, George, Elaine, Kramer||||The show was co-created by Jerry Seinfeld and Larry David.
+list|3|Music history|Name as many of the four members of ABBA by first name as you can in 20 seconds.|Agnetha, Bjorn, Benny, Anni-Frid||||The group's name is made from the first letters of the members' names.
+list|3|Instruments and genres|Name as many of the four main types of saxophone as you can in 20 seconds.|Soprano, Alto, Tenor, Baritone||||The alto and tenor are the most common, and the soprano is often straight like a clarinet.
+list|3|Video games|Name as many of the three legendary birds of the first Pokémon games as you can in 20 seconds.|Articuno, Zapdos, Moltres||||They are linked to ice, lightning and fire.

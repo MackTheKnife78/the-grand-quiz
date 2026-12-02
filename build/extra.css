@@ -1,0 +1,199 @@
+
+/* v2: narrator, new question types, Host's Choice */
+.tile.hc{--c:conic-gradient(from 45deg,#1b8ac2,#df3f78,#c88a07,#8752cf,#24944f,#e8701d,#1b8ac2);background:var(--c)}
+.tile.hc .ic{width:58%;height:58%}
+.cap{position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;width:min(720px,calc(100% - 20px));display:none;align-items:center;gap:12px;background:#1d1220;color:#fbefe3;border-radius:18px;padding:10px 12px 10px 16px;box-shadow:0 14px 40px rgba(0,0,0,.5)}
+.cap.on{display:flex}
+.cap .host{flex:none;width:38px;height:38px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffd98a,#c88a07);display:grid;place-items:center;color:#2b1b27}
+.cap .host .ic{width:22px;height:22px}
+.cap.talk .host{animation:talk .5s ease-in-out infinite alternate}
+@keyframes talk{to{transform:scale(1.12)}}
+.cap p{flex:1;margin:0;font:600 16px/1.35 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.cap p b{display:block;font:700 12px Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;opacity:.7;letter-spacing:.3px}
+.cap button{flex:none;min-height:40px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.14);color:#fbefe3;font-weight:800;cursor:pointer}
+.ovq{align-items:start;padding-top:max(14px,4vh)}
+.opt kbd{text-transform:uppercase}
+.opt.gone{opacity:.25;text-decoration:line-through}
+.opt.tried{background:color-mix(in srgb,var(--bad) 25%,transparent);border-color:var(--bad)}
+.tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tf .opt{justify-content:center;font-size:18px}
+.clues{margin:0 0 12px;padding:0;list-style:none;counter-reset:c}
+.clues li{counter-increment:c;padding:8px 12px 8px 42px;position:relative;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,transparent);margin:6px 0;font-weight:700}
+.clues li::before{content:counter(c);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:13px}
+.guess{display:grid;gap:8px;margin:8px 0}
+.guess label{display:flex;align-items:center;gap:10px;font-weight:700}
+.guess input{width:9em;font:700 16px Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:44px;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink)}
+.guess .win{color:var(--ok)}
+.timer{height:10px;border-radius:99px;background:var(--line);overflow:hidden;margin:10px 0}.timer i{display:block;height:100%;background:var(--c);width:100%;transition:width 1s linear}
+.lifes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.lifes .btn{min-height:38px;font-size:14px}
+.tok{display:inline-flex;gap:3px;margin-left:6px;vertical-align:middle}.tok i{width:10px;height:10px;border-radius:50%;background:#ffb703;border:1px solid rgba(0,0,0,.25)}
+.pick{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px 0}
+.pick .btn{min-height:64px;border-radius:16px;flex-direction:column;display:flex;align-items:center;justify-content:center;line-height:1.2}
+.pick .btn small{font-weight:600;opacity:.8}
+.fact{margin:10px 0 0;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--line) 60%,transparent);font-size:15px}
+.kid{font:700 13px Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:36px;padding:0 10px;border-radius:10px;border:2px solid var(--line);background:transparent;cursor:pointer}
+.kid[aria-pressed=true]{background:#24944f;border-color:#24944f;color:#fff}
+.voicecheck{font-size:13px}
+
+.nudge{display:inline-block;margin-left:6px;padding:0 5px;border-radius:6px;background:#24944f;color:#fff;font-size:.75em;vertical-align:middle}
+
+/* round 2: roll call, ask the table, awards */
+.rollcall{text-align:center;padding:26px 18px 20px}
+.rc-k{margin:0;font:800 12px Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;letter-spacing:2px;text-transform:uppercase;opacity:.65}
+.rc-h{margin:4px 0 16px;font:700 clamp(26px,5vw,38px)/1.1 Fredoka,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.rc{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px;margin-bottom:8px}
+.rcp{display:flex;flex-direction:column;align-items:center;gap:4px;padding:14px 8px;border-radius:18px;border:3px solid var(--pc);background:color-mix(in srgb,var(--pc) 12%,transparent);animation:rcIn .5s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d);transition:transform .25s,box-shadow .25s}
+.rcp.on{transform:scale(1.08);box-shadow:0 0 0 4px color-mix(in srgb,var(--pc) 35%,transparent),0 10px 30px color-mix(in srgb,var(--pc) 45%,transparent)}
+.rcdot{width:54px;height:54px;border-radius:50%;background:var(--pc);color:#1d1220;display:grid;place-items:center;font:700 26px Fredoka,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-shadow:inset 0 -4px 0 rgba(0,0,0,.18)}
+.rcp b{font:700 17px Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcp small{font-weight:700;opacity:.65}
+@keyframes rcIn{from{opacity:0;transform:translateY(24px) scale(.8)}}
+.opt.tv{position:relative}
+.tcount{margin-left:auto;min-width:28px;height:28px;border-radius:99px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
+.tcount:empty{visibility:hidden}
+.tnote{margin:0 0 8px}
+.tchart{display:grid;gap:6px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,transparent)}
+.tbar{display:grid;grid-template-columns:auto 1fr 2ch;gap:8px;align-items:center;font-weight:800}
+.tb{height:16px;border-radius:99px;background:var(--line);overflow:hidden}
+.tb i{display:block;height:100%;width:var(--w);background:var(--c);border-radius:99px;animation:tbGrow .7s cubic-bezier(.2,.9,.3,1) both}
+@keyframes tbGrow{from{width:0}}
+.aw-h{margin:16px 0 8px;font:700 20px Fredoka,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}
+.awards{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:10px}
+.aw{display:flex;flex-direction:column;align-items:center;gap:2px;padding:12px 8px;border-radius:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--pc) 28%,transparent),color-mix(in srgb,#ffb703 14%,transparent));border:2px solid color-mix(in srgb,var(--pc) 60%,transparent);animation:rcIn .55s cubic-bezier(.2,1.4,.4,1) both;animation-delay:var(--d)}
+.aw .ic{width:28px;height:28px;color:#ffb703}
+.aw b{font:700 15px Fredoka,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif}.aw span{font-weight:800}.aw small{opacity:.7;font-weight:700}
+.stats{width:100%;border-collapse:collapse;margin:14px 0 4px;font-size:14px;text-align:left}
+.stats th{font:800 11px Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-transform:uppercase;letter-spacing:.5px;opacity:.6;padding:4px 6px}
+.stats td{padding:6px;border-top:1px solid var(--line)}.stats td small{opacity:.6}
+.stats tr.champ td{background:color-mix(in srgb,#ffb703 16%,transparent);font-weight:800}
+@media (prefers-reduced-motion:reduce){.rcp,.aw,.tb i{animation:none}}
+
+/* round 3: rivals choose, number line */
+.oppick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
+.oppk{min-height:58px;border-radius:16px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+.oppk .ic{width:24px;height:24px}
+.nl{position:relative;height:96px;margin:8px 10px 4px}
+.nltrack{position:absolute;left:0;right:0;top:48px;height:4px;border-radius:4px;background:var(--line)}
+.nldot{position:absolute;left:var(--x);top:40px;transform:translateX(-50%);animation:nlIn .6s cubic-bezier(.2,1.2,.4,1) both;animation-delay:var(--d)}
+.nldot i{display:block;width:20px;height:20px;border-radius:50%;background:var(--pc);border:3px solid var(--paper);box-shadow:0 2px 6px rgba(0,0,0,.3)}
+.nldot span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 11px Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;top:calc(26px + var(--row)*14px)}
+.nldot.best i{box-shadow:0 0 0 4px #ffb703,0 0 14px #ffb703}
+.nlans{position:absolute;left:var(--x);top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;animation:nlDrop .5s cubic-bezier(.3,1.5,.5,1) .8s both}
+.nlans b{font:700 14px Fredoka,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--c);color:#fff;padding:1px 8px;border-radius:99px}
+.nlans i{width:3px;height:30px;background:var(--c)}
+@keyframes nlIn{from{left:50%;opacity:0;transform:translateX(-50%) scale(.3)}}
+@keyframes nlDrop{from{opacity:0;transform:translate(-50%,-30px) scale(1.8)}}
+@media (prefers-reduced-motion:reduce){.nldot,.nlans{animation:none}}
+
+/* round 4: heat meter, phone awards */
+.heat{display:inline-flex;align-items:flex-end;gap:2px;margin-left:8px;height:16px;vertical-align:middle}
+.heat i{width:5px;border-radius:2px;background:rgba(255,255,255,.3)}
+.heat i:nth-child(1){height:6px}.heat i:nth-child(2){height:11px}.heat i:nth-child(3){height:16px}
+.heat.h1 i:nth-child(1){background:#6fe07a}
+.heat.h2 i:nth-child(-n+2){background:#ffd02e}
+.heat.h3 i{background:#ff4d5a;box-shadow:0 0 6px #ff4d5a}
+@media (max-width:600px){
+ .awards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .aw{padding:10px 6px;min-width:0}.aw b{font-size:14px}.aw span,.aw small{overflow-wrap:anywhere;text-align:center}
+ .stats{font-size:12px}.stats th,.stats td{padding:4px 3px}.stats td small{display:none}
+ .winner{padding:22px 12px}
+}
+
+/* qa fixes: keep the question card's action row above the caption bar; caption never hides the board */
+:root{--caph:96px}
+#qov{padding-bottom:var(--caph)}
+#qov .card{display:flex;flex-direction:column;max-height:calc(100vh - 28px - var(--caph));max-height:calc(100dvh - 28px - var(--caph))}
+#qov .qb{overflow-y:auto;min-height:0;overscroll-behavior:contain}
+#qov .qb>.foot{position:sticky;bottom:-20px;z-index:2;background:var(--paper);margin:12px -20px -20px;padding:10px 20px 14px;box-shadow:0 -10px 14px -10px rgba(0,0,0,.25)}
+#qov .qb>.foot:empty{display:none}
+body.capon main.wrap{padding-bottom:calc(40px + var(--caph))}
+button,input,select,textarea{font-family:inherit}
+.opt .otx{flex:1}
+.opt .who{display:inline-flex;align-items:center;gap:4px;font-weight:800;font-size:12px;padding:2px 8px;border-radius:99px;background:rgba(0,0,0,.18)}
+.opt .who .dot{width:10px;height:10px}
+.opt .mark{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font-weight:900;font-size:16px;background:#fff}
+.opt .mark.ok{color:var(--ok)}.opt .mark.no{color:var(--bad)}
+.opt.tried .mark.no{background:var(--bad);color:#fff}
+#qov .qh{flex:none}
+/* ux pass: turn ring in the current player's colour; collapsed "More options" in setup */
+.hub{box-shadow:inset 0 0 0 4px color-mix(in srgb,var(--pc,transparent) 55%,transparent)}
+details.adv{margin-top:14px;border:2px solid var(--line);border-radius:12px;padding:0 12px 12px}
+details.adv>summary{cursor:pointer;min-height:44px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 10px;font-weight:800;list-style:revert}
+details.adv>summary:focus-visible{outline:3px solid #ffb703;outline-offset:2px;border-radius:8px}
+details.adv .advsum{font-weight:600;font-size:13px;color:var(--muted)}
+details.adv[open] .advsum{display:none}
+details.adv>label.l:first-of-type{margin-top:4px}
+/* fx.css zooms the question card 1.45x on big screens; zoom scales max-height too, so divide it back out */
+@media(min-width:1600px) and (min-height:900px){#qov #qcard{max-height:calc((100dvh - 48px - var(--caph))/1.45)}}
+/* accessibility pass: bigger host caption, clearer tile icons, optional Large text */
+.cap p{font-size:18px}.cap p b{font-size:14px;opacity:.85}
+.tile .ic{filter:drop-shadow(0 0 1px rgba(0,0,0,.55))}
+body.gq-big{font-size:20px}
+body.gq-big .cap p{font-size:22px}body.gq-big .cap p b{font-size:16px}
+body.gq-big .dir,body.gq-big .legend,body.gq-big .rules,body.gq-big .note,body.gq-big .stats,body.gq-big .lifes .btn,body.gq-big .status{font-size:18px}
+body.gq-big .opt .who,body.gq-big .voicecheck{font-size:15px}
+body.gq-big .cap button{min-height:48px;font-size:18px}
+
+/* ui pass: fix - phone gear no longer covers the logo while the caption is up (moves to top-right, panel opens leftwards) */
+@media(max-width:600px){
+ html body:has(#cap.on) #fx-gear{left:auto;right:8px;top:8px}
+ html body:has(#cap.on) #fx-gear .fx-gpanel{left:auto;right:0}
+}
+/* ui pass: improvement - touch targets of at least 44px for lifelines, caption buttons and the kid toggle on phones/touch */
+@media(max-width:600px),(pointer:coarse){
+ .lifes .btn,.cap button,.kid{min-height:44px}
+ .lifes{gap:10px}
+}
+/* ui pass: recommendation - standings strip above the question card (scoreboard stays visible while a question covers it) */
+#qstrip{position:fixed;left:50%;top:8px;transform:translateX(-50%);z-index:21;display:none;gap:8px;max-width:calc(100% - 16px);pointer-events:none}
+body:has(#qov.on) #qstrip:not(:empty){display:flex}
+#qstrip .qs{display:flex;align-items:center;gap:6px;min-width:0;padding:5px 12px 5px 8px;border-radius:99px;background:rgba(29,18,32,.88);color:#fbefe3;font:800 18px/1 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;border:2px solid transparent;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+#qstrip .qs.now{border-color:var(--pc);background:color-mix(in srgb,var(--pc) 30%,#1d1220);border-width:3px}
+#qstrip .qs .qsnow{flex:none;font-style:normal;font-weight:900;font-size:.8em;letter-spacing:.5px;padding:3px 6px;border-radius:99px;background:var(--pc);color:#1d1220}
+#qstrip .qs i{flex:none;width:12px;height:12px;border-radius:50%;background:var(--pc)}
+#qstrip .qs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:14ch}
+#qstrip .qs.now span{font-weight:900}
+body.gq-big #qstrip .qs{font-size:24px}
+#qstrip .qs b{flex:none;font-weight:900;color:#ffd98a}
+body:has(#qov.on) #qov{--strip:44px}
+@media(min-height:640px){
+ body:has(#qstrip:not(:empty)) #qov{padding-top:max(var(--strip),4vh)}
+ body:has(#qstrip:not(:empty)) #qov #qcard{max-height:calc(100dvh - 28px - var(--caph) - var(--strip))}
+}
+@media(max-height:639px){#qstrip{display:none!important}}
+@media(max-width:600px){#qstrip{gap:4px}#qstrip .qs,body.gq-big #qstrip .qs{padding:4px 8px 4px 6px;font-size:13px}body.gq-big #qstrip .qs{font-size:15px}#qstrip .qs span{max-width:6ch}#qstrip .qs .qsnow{padding:2px 4px}}
+@media(min-width:1600px) and (min-height:900px){
+ body:has(#qstrip:not(:empty)) #qov #qcard{max-height:calc((100dvh - 48px - var(--caph) - var(--strip))/1.45)}
+ #qstrip{zoom:1.35;top:12px}
+ body:has(#qov.on) #qov{--strip:60px}
+}
+@media(prefers-reduced-motion:no-preference){#qstrip .qs{transition:background .2s,border-color .2s}}
+/* director fixes: Large text also grows the question card (fx.css sets these in px, so match its specificity) */
+html body.gq-big .qt{font-size:clamp(25px,3.8vw,32px)}
+html body.gq-big .opt,html body.gq-big .tf .opt{font-size:22px}
+html body.gq-big .ans{font-size:27px}
+html body.gq-big .fact{font-size:19px}
+html body.gq-big .cap p{font-size:22px}
+@media(max-width:600px){html body.gq-big .qt{font-size:23px}html body.gq-big .opt{font-size:19px}html body.gq-big .cap p{font-size:19px}}
+.guess input.hid{border-style:dashed}.guess input.hid::placeholder{color:var(--ok,#2f9e6a);opacity:1;font-weight:800}
+/* How to play: quick start + folded full rules */
+.quick{font-size:14px;margin:0 0 8px;padding-left:18px}
+.quick li{margin:3px 0}
+details.rules-full>summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:800;list-style:revert}
+details.rules-full>summary:focus-visible{outline:3px solid #ffb703;outline-offset:2px;border-radius:8px}
+body.gq-big .quick{font-size:18px}
+/* ux r3 (R2): Display: TV mirrors the big-screen rules above at any viewport size */
+body.gq-tv #qov #qcard{max-height:calc((100dvh - 48px - var(--caph))/1.45)}
+body.gq-tv:has(#qstrip:not(:empty)) #qov #qcard{max-height:calc((100dvh - 48px - var(--caph) - var(--strip))/1.45)}
+body.gq-tv #qstrip{zoom:1.35;top:12px}
+body.gq-tv:has(#qov.on) #qov{--strip:60px}
+/* accessibility r3: persistent live region, always-on pawn initials, Large text for small labels, bad-guess note */
+.sr-only{position:absolute!important;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);clip-path:inset(50%);white-space:nowrap;border:0}
+.pawn{display:grid;place-items:center;container-type:inline-size;font:900 48cqi/1 Nunito,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;font-style:normal;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000;overflow:hidden}
+.guess .gbad{display:block;color:var(--bad,#d0342c);font-weight:800;font-size:13px}
+body.gq-big .guess .gbad{font-size:16px}
+body.gq-big .rc-k{font-size:16px;opacity:.9}
+body.gq-big .stats th{font-size:15px;opacity:.85}
+body.gq-big .nldot span{font-size:15px;top:calc(26px + var(--row)*20px)}
+body.gq-big .nl{height:112px}
+body.gq-big .nlans b{font-size:17px}

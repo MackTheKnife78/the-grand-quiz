@@ -1,0 +1,4 @@
+mc|1|Myths and legends|Which mythical bird rises from its own ashes?|The phoenix|The griffin|The roc|The harpy|In legend, the phoenix burns up at the end of its long life and is born again.
+mc|2|Children's books|Who is credited with telling the fable of the tortoise and the hare?|Aesop|Homer|Hans Christian Andersen|Charles Perrault|Aesop was an ancient Greek storyteller whose fables end with a lesson.
+tf|2|Word origins|The word piano is short for the Italian word pianoforte.|True||||Pianoforte means soft-loud, because the instrument can play both gently and strongly.
+mc|3|Poetry and plays|Who wrote the nonsense poem The Owl and the Pussycat?|Edward Lear|Lewis Carroll|Roald Dahl|A. A. Milne|Lear was famous for nonsense verse and for popularizing the limerick.

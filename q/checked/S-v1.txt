@@ -1,0 +1,93 @@
+mc|1|Space|Which planet is known as the Red Planet?|Mars|Venus|Jupiter|Mercury|Iron oxide, basically rust, in its dust and rocks gives Mars its reddish color.
+mc|1|Plants|Which gas do plants take in from the air for photosynthesis?|Carbon dioxide|Oxygen|Nitrogen|Hydrogen|Plants take it in through tiny pores on their leaves called stomata.
+mc|1|Space|What is the largest planet in our solar system?|Jupiter|Saturn|Neptune|Earth|Jupiter is more than twice as massive as all the other planets combined.
+mc|1|Animals|How many legs does a spider have?|Eight|Six|Ten|Twelve|Most spiders also have eight eyes, though some have six, four or even none.
+mc|1|Chemistry|What is H2O more commonly called?|Water|Hydrogen peroxide|Salt|Ozone|Each water molecule has two hydrogen atoms joined to one oxygen atom.
+mc|1|Space|What is the closest star to Earth?|The Sun|Proxima Centauri|Sirius|Polaris|Sunlight takes about eight minutes to reach us, while light from the next nearest star takes over four years.
+mc|1|Animals|What is the largest animal that has ever lived?|Blue whale|African elephant|Sperm whale|Argentinosaurus|A blue whale's heart is roughly the size of a small car.
+mc|1|Plants|Which part of a plant does most of its photosynthesis?|Leaves|Roots|Stem|Flowers|Leaves are flat and wide to catch as much sunlight as possible.
+mc|1|Chemistry|At sea level, at what temperature in Celsius does water boil?|100°C|90°C|212°C|50°C|The Celsius scale was originally built around the freezing and boiling points of water.
+mc|1|Human body|Which organ pumps blood around the body?|Heart|Lungs|Liver|Kidneys|Your heart pumps roughly seven thousand liters of blood every day.
+mc|1|Earth and weather|What is the hardest naturally occurring mineral?|Diamond|Quartz|Topaz|Granite|Diamond is so hard that diamond-tipped tools are used to cut stone and glass.
+mc|1|Space|How many planets are in our solar system?|Eight|Nine|Seven|Ten|Pluto was counted as the ninth planet until astronomers reclassified it as a dwarf planet in 2006.
+mc|1|Animals|What sweet food do honeybees make from flower nectar?|Honey|Syrup|Jam|Molasses|Sealed honey keeps for an extremely long time; edible honey has been found in ancient Egyptian tombs.
+mc|1|Animals|What is the fastest land animal?|Cheetah|Lion|Pronghorn|Greyhound|A cheetah can go from standing still to about 100 kilometers per hour in around three seconds.
+mc|1|Physics|Which force keeps us on the ground?|Gravity|Magnetism|Friction|Inertia|On the Moon, gravity is about one sixth as strong as on Earth.
+mc|1|Chemistry|At what temperature in Fahrenheit does water freeze?|32°F|0°F|100°F|-10°F|On the Fahrenheit scale, water boils at 212 degrees, exactly 180 degrees above freezing.
+mc|1|Space|Which planet is best known for its spectacular rings?|Saturn|Jupiter|Mars|Mercury|Saturn's rings are made of countless chunks of ice and rock, some tiny and some as big as houses.
+mc|1|Chemistry|What is the chemical symbol for gold?|Au|Ag|Gd|Go|Au comes from aurum, the Latin word for gold.
+mc|1|Animals|What does a caterpillar turn into?|A butterfly or moth|A beetle|A dragonfly|A bee|A caterpillar can grow to many times its hatching size before it changes form.
+mc|1|Human body|What is the largest organ of the human body?|Skin|Liver|Brain|Lungs|Your outer layer of skin replaces itself roughly every month.
+mc|1|Animals|A frog belongs to which group of animals?|Amphibians|Reptiles|Mammals|Fish|Many frogs can take in water and even oxygen through their skin.
+mc|1|Space|Which planet is closest to the Sun?|Mercury|Venus|Mars|Earth|Mercury zips around the Sun in just 88 Earth days.
+mc|1|Animals|What do we call an animal that eats only plants?|Herbivore|Carnivore|Omnivore|Insectivore|Some of the biggest land animals, like elephants and hippos, are herbivores.
+mc|1|Space|What is the name of Earth's natural satellite?|The Moon|Phobos|Titan|Europa|The Moon is slowly drifting away from Earth, by about four centimeters each year.
+mc|1|Animals|What is the tallest animal in the world?|Giraffe|Elephant|Ostrich|Moose|A newborn giraffe is already about as tall as an adult person.
+mc|1|Chemistry|What is the center of an atom called?|Nucleus|Electron|Orbit|Shell|The nucleus holds almost all of an atom's mass in a tiny space.
+mc|1|Plants|What color is chlorophyll?|Green|Red|Yellow|Blue|Chlorophyll soaks up red and blue light and reflects green, which is why leaves look green.
+mc|1|Animals|What is the largest bird in the world?|Ostrich|Emu|Albatross|Condor|An ostrich's eye is bigger than its brain.
+mc|1|Chemistry|Which gas makes up most of the air we breathe?|Nitrogen|Oxygen|Carbon dioxide|Argon|Nitrogen makes up about 78 percent of the air.
+mc|1|Animals|What are baby frogs called before they grow legs?|Tadpoles|Cubs|Kits|Fry|Tadpoles breathe through gills, much like fish, before they develop lungs.
+mc|2|Human body|How many bones are there in the adult human body?|206|186|226|306|More than half of them are in your hands and feet.
+mc|2|Chemistry|What is the chemical symbol for sodium?|Na|So|Sd|S|Na comes from natrium, an old Latin name for the element.
+mc|2|Animals|How many hearts does an octopus have?|Three|One|Two|Four|Two hearts pump blood through the gills, and the third pumps it around the body.
+mc|2|Human body|Which part of the cell is often called its powerhouse?|Mitochondria|Nucleus|Ribosome|Golgi apparatus|Mitochondria have their own DNA, separate from the DNA in the cell's nucleus.
+mc|2|Physics|Roughly how fast does light travel in a vacuum?|300,000 km per second|30,000 km per second|3,000,000 km per second|150,000 km per second|At that speed, light could circle Earth about seven times in one second.
+mc|2|Human body|Which blood type is known as the universal red cell donor?|O negative|AB positive|A negative|B positive|Hospitals keep O negative blood ready for emergencies when there is no time to test a patient.
+mc|2|Space|What is the most abundant element in the universe?|Hydrogen|Helium|Oxygen|Carbon|Hydrogen makes up roughly three quarters of all ordinary matter in the universe by mass.
+mc|2|Physics|Who developed the theory of general relativity?|Albert Einstein|Isaac Newton|Niels Bohr|Stephen Hawking|Einstein published it in 1915, describing gravity as the bending of space and time.
+mc|2|Space|What is the hottest planet in our solar system?|Venus|Mercury|Mars|Jupiter|Its thick carbon dioxide atmosphere traps heat, making it hotter than Mercury.
+mc|2|Chemistry|What is the pH of pure water at 25°C?|7|0|5|10|Anything below 7 is acidic, and anything above 7 is alkaline.
+mc|2|Earth and weather|Which gas makes up about 21% of Earth's atmosphere?|Oxygen|Nitrogen|Argon|Carbon dioxide|Much of the oxygen we breathe was made by tiny ocean plankton.
+mc|2|Plants|What is the study of fungi called?|Mycology|Botany|Entomology|Virology|The word comes from the Greek mykes, meaning mushroom.
+mc|2|Human body|What is the longest bone in the human body?|Femur|Tibia|Humerus|Pelvis|The femur is about a quarter of a person's height.
+mc|2|Animals|What kind of animal is a Komodo dragon?|Lizard|Snake|Crocodile|Salamander|Komodo dragons live on a handful of Indonesian islands.
+mc|2|Inventions and units|Who discovered penicillin in 1928?|Alexander Fleming|Louis Pasteur|Joseph Lister|Robert Koch|Fleming noticed mold killing bacteria on a dish he had left out.
+mc|2|Chemistry|What is the chemical symbol for iron?|Fe|Ir|In|I|Fe comes from ferrum, the Latin word for iron.
+mc|2|Human body|The shape of a DNA molecule is described as what?|Double helix|Single strand|Triple helix|Beta sheet|James Watson and Francis Crick described the double helix in 1953, helped by Rosalind Franklin's X-ray images.
+mc|2|Animals|What do we call animals that are mainly active at night?|Nocturnal|Diurnal|Crepuscular|Arboreal|Many nocturnal animals have a shiny layer behind their eyes that makes them glow in torchlight.
+mc|2|Human body|Which part of the eye controls how much light enters it?|Iris|Retina|Cornea|Lens|The pattern of your iris is unique, so it can be used like a fingerprint.
+mc|2||What is the smallest prime number?|2|1|3|0|Two is the only even prime number.
+mc|2|Earth and weather|What is it called when water vapor cools and turns into liquid?|Condensation|Evaporation|Sublimation|Precipitation|Clouds form when water vapor condenses into tiny droplets around specks of dust.
+mc|2|Space|Which planet rotates on its side, with an axial tilt of about 98 degrees?|Uranus|Neptune|Saturn|Mars|Because of its tilt, each pole of Uranus gets about 42 years of sunlight, then 42 years of darkness.
+mc|2|Human body|How many chromosomes does a typical human body cell have?|46|23|48|44|They come in 23 pairs, one of each pair from each parent.
+mc|2|Chemistry|Which element has the atomic number 1?|Hydrogen|Helium|Lithium|Oxygen|Hydrogen is the lightest element of all.
+mc|2|Animals|What is a group of crows called?|A murder|A pride|A gaggle|A pod|Crows can recognize individual human faces and remember them for years.
+mc|2|Physics|Which scientist set out the three laws of motion in 1687?|Isaac Newton|Galileo Galilei|Johannes Kepler|Albert Einstein|He published them in a book usually called the Principia.
+mc|2|Plants|What is the largest tropical rainforest on Earth?|Amazon|Congo|Daintree|Borneo|The Amazon rainforest stretches across nine countries in South America.
+mc|2|Inventions and units|What is the unit of electrical resistance?|Ohm|Volt|Ampere|Watt|It is named after the German physicist Georg Ohm.
+mc|2|Animals|Which is the only mammal capable of true, sustained flight?|Bat|Flying squirrel|Sugar glider|Colugo|Bats make up about a fifth of all mammal species.
+mc|2|Animals|A shark's skeleton is made mostly of what?|Cartilage|Bone|Keratin|Chitin|Cartilage is the same bendy material found in your nose and ears.
+mc|2|Human body|Which gland produces insulin?|Pancreas|Thyroid|Liver|Adrenal gland|Insulin helps the body's cells take in sugar from the blood.
+mc|2|Space|Which planet has a giant storm called the Great Red Spot?|Jupiter|Saturn|Neptune|Mars|The storm is wider than the whole Earth.
+mc|3|Chemistry|What is the chemical symbol for tungsten?|W|Tu|Tn|Wo|W comes from wolfram, another name for the element.
+mc|3|Space|What is the closest known star to the Sun?|Proxima Centauri|Alpha Centauri A|Barnard's Star|Sirius|Proxima Centauri is a small red dwarf about 4.2 light-years away.
+mc|3|Human body|Which organelle is the site of protein synthesis?|Ribosome|Lysosome|Mitochondrion|Vacuole|A single cell can contain millions of ribosomes.
+mc|3|Space|Approximately how old is the universe?|13.8 billion years|4.5 billion years|20 billion years|100 billion years|The universe is about three times older than Earth, which formed roughly 4.5 billion years ago.
+mc|3|Chemistry|What is the only metal that is liquid at standard room temperature?|Mercury|Gallium|Cesium|Sodium|Gallium melts at about 30 degrees Celsius, so it can melt in your hand.
+mc|3|Chemistry|Which metal has the highest melting point?|Tungsten|Titanium|Platinum|Iron|Tungsten melts at about 3,400 degrees Celsius, which is why it was used in light bulb filaments.
+mc|3|Space|What is the boundary around a black hole, beyond which nothing can escape, called?|Event horizon|Photon sphere|Singularity|Accretion disk|The first picture of a black hole's shadow was released in 2019.
+mc|3|Chemistry|What is Avogadro's number, approximately?|6.022 × 10^23|3.14 × 10^23|9.81 × 10^23|1.602 × 10^19|It is the number of particles in one mole of a substance.
+mc|3|Human body|What is the scientific name for modern humans?|Homo sapiens|Homo erectus|Homo habilis|Homo neanderthalensis|Homo sapiens means wise human in Latin.
+mc|3|Physics|Which physicist formulated the uncertainty principle?|Werner Heisenberg|Erwin Schrödinger|Max Planck|Paul Dirac|It says you cannot know both a particle's exact position and its exact speed at once.
+mc|3|Chemistry|What is the main component of natural gas?|Methane|Ethane|Propane|Butane|Methane has no smell, so gas companies add a smelly chemical to help detect leaks.
+mc|3|Animals|Which animal has the largest eyes in the animal kingdom?|Colossal squid|Blue whale|Ostrich|Tarsier|Its eyes can be about as wide as a dinner plate.
+mc|3|Inventions and units|What is the SI unit of force?|Newton|Joule|Pascal|Watt|One newton is roughly the weight of a small apple.
+mc|3|Chemistry|Which element is named after the creator of the periodic table?|Mendelevium|Einsteinium|Curium|Nobelium|Dmitri Mendeleev left gaps in his table for elements that had not yet been discovered.
+mc|3|Chemistry|Marie Curie won Nobel Prizes in Physics and in which other field?|Chemistry|Medicine|Peace|Literature|She was the first person ever to win two Nobel Prizes.
+mc|3|Earth and weather|What was the supercontinent that existed about 300 million years ago called?|Pangaea|Gondwana|Laurasia|Rodinia|The name Pangaea comes from Greek words meaning all the Earth.
+mc|3|Space|About how long does sunlight take to reach Earth?|8 minutes|8 seconds|1 hour|1 day|If the Sun suddenly vanished, we would not notice for about eight minutes.
+mc|3|Earth and weather|What type of rock forms when lava or magma cools?|Igneous|Sedimentary|Metamorphic|Limestone|Igneous comes from the Latin word for fire.
+mc|3|Human body|Which vitamin does the skin produce when exposed to sunlight?|Vitamin D|Vitamin C|Vitamin A|Vitamin K|Vitamin D helps your body absorb calcium to build strong bones.
+mc|3|Space|What is the largest moon in the solar system?|Ganymede|Titan|Callisto|Io|Jupiter's moon Ganymede is even bigger than the planet Mercury.
+mc|3|Earth and weather|What is the scientific study of earthquakes called?|Seismology|Volcanology|Meteorology|Geodesy|The word comes from the Greek seismos, meaning shaking.
+mc|3|Animals|Which is the only group of birds that can fly backward?|Hummingbirds|Kingfishers|Swifts|Kestrels|A hummingbird's wings can beat dozens of times every second.
+mc|3|Chemistry|What is the chemical formula for table salt?|NaCl|KCl|NaOH|CaCl2|Sodium on its own is a reactive metal, and chlorine on its own is a poisonous gas.
+mc|3|Physics|At which laboratory was the Higgs boson discovered in 2012?|CERN|Fermilab|SLAC|Brookhaven|It was found using the Large Hadron Collider, a ring about 27 kilometers around.
+mc|3|Human body|Which part of the brain is chiefly responsible for balance and coordination?|Cerebellum|Hippocampus|Amygdala|Medulla|Cerebellum means little brain in Latin.
+mc|3|Chemistry|What is the half-life of carbon-14, approximately?|5,730 years|1,200 years|50,000 years|570 years|Scientists use carbon-14 to date ancient bones, wood and other remains of living things.
+mc|3|Chemistry|Which is the most electronegative element?|Fluorine|Oxygen|Chlorine|Nitrogen|Fluorine is so reactive that it can make even some noble gases react.
+mc|3|Human body|What are the tiny air sacs in the lungs, where gas exchange happens, called?|Alveoli|Bronchi|Villi|Nephrons|Your lungs contain hundreds of millions of alveoli.
+mc|3|Human body|What is the hardest substance in the human body?|Tooth enamel|Bone|Cartilage|Fingernail|Enamel cannot repair itself once it is damaged, because it contains no living cells.
+mc|3|Earth and weather|Who first proposed that continents drift, in 1912?|Alfred Wegener|Charles Lyell|James Hutton|Harry Hess|Many scientists rejected his idea until evidence for plate tectonics emerged in the 1960s.
+mc|3|Earth and weather|Which scale measures the hardness of minerals from 1 to 10?|Mohs scale|Richter scale|Beaufort scale|Kelvin scale|Talc is the softest mineral on the scale at 1, and diamond is the hardest at 10.

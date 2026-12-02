@@ -1,0 +1,292 @@
+mc|1|Space|What is the name of the galaxy our Sun belongs to?|Milky Way|Andromeda|Whirlpool|Pinwheel|It contains hundreds of billions of stars, and we see its glowing band on dark nights.
+mc|1|Space|Moonlight is really reflected light from which star?|The Sun|Sirius|Polaris|Vega|The Moon makes no light of its own; it simply bounces sunlight back to us.
+mc|1|Space|Who was the first person to walk on the Moon?|Neil Armstrong|Buzz Aldrin|Yuri Gagarin|John Glenn|He stepped onto the lunar surface in July 1969 during the Apollo 11 mission.
+mc|1|Space|What do we call a space rock that burns up as a bright streak in our sky?|Meteor|Planet|Satellite|Moon|Most meteors are no bigger than a grain of sand.
+mc|1|Human body|Which part of your skeleton protects your brain?|Skull|Ribs|Spine|Pelvis|An adult skull is made of 22 bones, most of them locked tightly together.
+mc|1|Human body|How many senses do people traditionally list?|Five|Three|Seven|Nine|Sight, hearing, smell, taste and touch are the classic five, though we sense balance too.
+mc|1|Human body|Fluid in which body part helps you keep your balance?|Ear|Knee|Stomach|Nose|Tiny fluid-filled canals in the inner ear tell your brain which way is up.
+mc|1|Human body|Which bones form a cage around your heart and lungs?|Ribs|Kneecaps|Wrists|Ankles|Your ribs move up and outward every time you breathe in.
+mc|1|Animals|What is a baby kangaroo called?|Joey|Cub|Calf|Pup|A newborn joey is only about the size of a jellybean.
+mc|1|Animals|Which sea animal has eight arms and no bones?|Octopus|Starfish|Jellyfish|Crab|With no bones, an octopus can squeeze through gaps barely bigger than its beak.
+mc|1|Animals|What do giant pandas mostly eat?|Bamboo|Fish|Berries|Grass|A panda can spend up to fourteen hours a day eating bamboo.
+mc|1|Animals|Which bird cannot fly but is an expert swimmer in cold seas?|Penguin|Ostrich|Emu|Kiwi|Penguins use their stiff wings like flippers to zoom through the water.
+mc|1|Animals|How many legs does an insect have?|Six|Four|Eight|Ten|All insects also have three body parts: a head, a thorax and an abdomen.
+mc|1|Plants|Which part of a plant takes in water from the soil?|Roots|Leaves|Petals|Fruit|Roots also anchor the plant firmly in the ground.
+mc|1|Plants|What do the bright petals of a flower help to attract?|Bees and butterflies|Rabbits|Worms|Fish|Insects carry pollen from flower to flower while feeding on sweet nectar.
+mc|1|Plants|Which orange vegetable grows underground?|Carrot|Pumpkin|Tomato|Pepper|Wild carrots have thin, pale roots; farmers bred them over centuries into fat orange ones.
+mc|1|Plants|What grows from an acorn?|Oak tree|Pine tree|Apple tree|Palm tree|Squirrels bury many acorns, and the forgotten ones can grow into new oak trees.
+mc|1|Chemistry|What do we call water when it freezes solid?|Ice|Steam|Vapor|Mist|Most of the fresh water on Earth is locked up as ice in glaciers and ice sheets.
+mc|1|Chemistry|Which gas do we breathe out more of than we breathe in?|Carbon dioxide|Oxygen|Helium|Hydrogen|Exhaled air holds about a hundred times more carbon dioxide than the air we inhale.
+mc|1|Chemistry|What do you see when you mix baking soda and vinegar?|Fizzing bubbles|A rainbow|Thick smoke|Bright sparks|The fizz is carbon dioxide gas, the same gas found in soda drinks.
+mc|1|Chemistry|Which gas makes party balloons float?|Helium|Oxygen|Carbon dioxide|Nitrogen|Helium is lighter than air, so balloons filled with it rise.
+mc|1|Chemistry|What is ordinary window glass mostly made from?|Sand|Salt|Clay|Wax|Sand is melted at very high heat, then cooled into clear glass.
+mc|1|Physics|Which metal sticks to a magnet?|Iron|Gold|Aluminum|Copper|Nickel and cobalt are magnetic too, but iron is by far the most common magnetic metal.
+mc|1|Physics|What makes a rubbed balloon stick to your hair?|Static electricity|Gravity|Wind|Sound|Rubbing moves tiny electric charges from one surface to the other.
+mc|1|Physics|What do we call a push or a pull?|Force|Heat|Light|Sound|Forces can start things moving, stop them, or change their direction.
+mc|1|Earth and weather|Which color is on the outer edge of a rainbow?|Red|Violet|Green|Yellow|Violet sits on the inner edge, closest to the center of the arc.
+mc|1|Earth and weather|What do we call a spinning funnel of wind that touches the ground?|Tornado|Blizzard|Drought|Avalanche|The strongest tornado winds can spin faster than 300 kilometers per hour.
+mc|1|Earth and weather|Which is the largest ocean on Earth?|Pacific|Atlantic|Indian|Arctic|The Pacific covers about a third of the whole planet's surface.
+mc|1|Earth and weather|What causes day and night on Earth?|Earth spinning|The Sun moving around us|The Moon blocking the Sun|Clouds covering the Sun|Earth makes one full spin about every 24 hours.
+mc|1|Earth and weather|Which continent is the coldest?|Antarctica|Asia|Europe|Africa|Antarctica holds about ninety percent of all the ice on Earth.
+mc|1|Inventions and units|How many centimeters are in one meter?|100|10|1000|50|The word centi means one hundredth.
+mc|1|Inventions and units|Which invention helps you see faraway stars?|Telescope|Microscope|Stethoscope|Periscope|Galileo pointed an early telescope at the sky in 1609 and saw mountains on the Moon.
+mc|1|Inventions and units|What machine did the Wright brothers fly in 1903?|An airplane|A helicopter|A hot-air balloon|A rocket|Their first flight lasted only twelve seconds.
+mc|1|Inventions and units|Which tool measures how hot or cold something is?|Thermometer|Telescope|Clock|Ruler|Most modern thermometers use colored alcohol or electronics instead of mercury.
+mc|1|Inventions and units|How many grams make up one kilogram?|1000|100|10|10000|Kilo means one thousand.
+mc|2|Space|Who was the first human to travel into space?|Yuri Gagarin|Neil Armstrong|Alan Shepard|Buzz Aldrin|His single orbit of Earth took about 108 minutes.
+mc|2|Space|A light-year is a measure of what?|Distance|Time|Speed|Brightness|It is how far light travels in one year, nearly ten trillion kilometers.
+mc|2|Space|What type of star is our Sun?|Yellow dwarf|Red giant|White dwarf|Neutron star|The Sun is a middle-aged star with roughly five billion years of fuel left.
+mc|2|Space|What was the first artificial satellite, launched in 1957, called?|Sputnik|Explorer|Vostok|Telstar|Sputnik 1 was a metal ball that beeped as it circled the Earth.
+mc|2|Human body|How many teeth does a complete adult set have?|32|28|36|30|That count includes four wisdom teeth, which many people have removed.
+mc|2|Human body|Which blood cells carry oxygen around the body?|Red blood cells|White blood cells|Platelets|Skin cells|They contain hemoglobin, which also gives blood its red color.
+mc|2|Human body|Which pair of organs filters waste from your blood to make urine?|Kidneys|Lungs|Tonsils|Eyes|Healthy kidneys filter your whole blood supply many times every day.
+mc|2|Human body|A lack of which vitamin causes the sailors' disease scurvy?|Vitamin C|Vitamin A|Vitamin D|Vitamin B12|Sailors on long voyages once prevented scurvy by eating limes and oranges.
+mc|2|Human body|What happens to your pupils in bright light?|They get smaller|They get larger|They turn blue|They close forever|Smaller pupils let in less light to protect the back of the eye.
+mc|2|Animals|A baby swan is called what?|Cygnet|Gosling|Duckling|Chick|Cygnets are often gray or brown before they grow white feathers.
+mc|2|Animals|How do honeybees tell hive mates where flowers are?|Waggle dance|Humming a tune|Tapping the hive|Leaving honey trails|The angle of the dance shows direction, and its length shows distance.
+mc|2|Animals|How many humps does a Bactrian camel have?|Two|One|Three|None|Bactrian camels live in the cold deserts of Central Asia, such as the Gobi.
+mc|2|Animals|Which bird lays the biggest egg?|Ostrich|Eagle|Emu|Swan|An ostrich egg weighs about as much as two dozen chicken eggs.
+mc|2|Plants|What is it called when pollen moves from flower to flower?|Pollination|Germination|Evaporation|Migration|Bees, birds, bats and the wind all help move pollen around.
+mc|2|Plants|Botanically speaking, a tomato is what kind of food?|Fruit|Root|Leaf|Stem|A fruit is the part of a plant that holds seeds, so tomatoes and cucumbers qualify.
+mc|2|Plants|What does a Venus flytrap mainly catch?|Insects|Birds|Fish|Mice|Its leaves snap shut when trigger hairs inside are touched twice.
+mc|2|Plants|From which tree do we get chocolate?|Cacao|Coffee|Vanilla|Cashew|Chocolate is made from seeds found inside large pods growing on cacao trees.
+mc|2|Chemistry|What is solid carbon dioxide commonly called?|Dry ice|Frost|Hail|Quartz|At about minus 78 degrees Celsius, it turns straight into gas instead of melting.
+mc|2|Chemistry|Which acid gives lemons their sour taste?|Citric acid|Sulfuric acid|Nitric acid|Hydrochloric acid|Citric acid is also found in oranges, limes and many berries.
+mc|2|Chemistry|What is the chemical symbol for potassium?|K|P|Po|Pt|The symbol K comes from kalium, the Latin name for the element.
+mc|2|Chemistry|Which metal is the main ingredient of steel?|Iron|Copper|Aluminum|Tin|Steel is iron mixed with a little carbon.
+mc|2|Physics|Which of these is a good conductor of electricity?|Copper|Rubber|Wood|Glass|Electric wires are made of copper, then covered in plastic to keep us safe.
+mc|2|Physics|What kind of energy is stored in a stretched rubber band?|Potential energy|Sound energy|Nuclear energy|Light energy|Let go, and the stored energy turns into movement.
+mc|2|Physics|What does a glass prism do to white light?|Splits it into colors|Makes it disappear|Turns it black|Speeds it up|White light is a mix of colors, which bend by different amounts.
+mc|2|Physics|What do we call the flow of electric charge through a wire?|Current|Friction|Pressure|Gravity|Current is measured in amperes, often called amps for short.
+mc|2|Earth and weather|Which instrument measures air pressure?|Barometer|Thermometer|Anemometer|Seismograph|A falling barometer reading often warns that stormy weather is on the way.
+mc|2|Earth and weather|What mainly causes ocean tides?|The Moon's gravity|Wind blowing across the sea|Whales swimming|Underwater volcanoes|The Sun pulls too, but the much nearer Moon has the bigger effect.
+mc|2|Earth and weather|Which type of cloud brings thunderstorms?|Cumulonimbus|Cirrus|Stratus|Cumulus|Towering cumulonimbus clouds can reach higher than Mount Everest.
+mc|2|Earth and weather|What is the deepest known part of the oceans called?|Mariana Trench|Java Trench|Puerto Rico Trench|Kermadec Trench|It lies in the western Pacific and is nearly eleven kilometers deep.
+mc|2|Inventions and units|Who is credited with inventing the World Wide Web?|Tim Berners-Lee|Bill Gates|Steve Jobs|Alan Turing|He created it while working at the research lab CERN in 1989.
+mc|2|Inventions and units|Who built the first European printing press with movable metal type, around 1440?|Johannes Gutenberg|Christopher Columbus|Leonardo da Vinci|Galileo Galilei|Printed Bibles from his press were among Europe's first big printed books.
+mc|2|Inventions and units|Which unit is used to measure how loud a sound is?|Decibel|Hertz|Lumen|Newton|Hertz measures pitch, while decibels measure loudness.
+mc|2|Inventions and units|What does a Geiger counter detect?|Radiation|Earthquakes|Wind speed|Magnetic north|Its clicking speeds up when more radiation is nearby.
+mc|3|Space|Which dwarf planet is found in the asteroid belt?|Ceres|Pluto|Eris|Makemake|Ceres is the largest object in the asteroid belt, about 940 kilometers across.
+mc|3|Space|Which is the largest volcano in our solar system?|Olympus Mons|Mauna Loa|Mount Etna|Maxwell Montes|This giant on Mars is about two and a half times as tall as Mount Everest.
+mc|3|Space|Which moon of Saturn has a thick, hazy atmosphere?|Titan|Enceladus|Mimas|Iapetus|Titan is the only moon in our solar system with a dense atmosphere.
+mc|3|Space|Which constellation contains the bright star Betelgeuse?|Orion|Ursa Major|Cassiopeia|Scorpius|Betelgeuse is a red supergiant marking one of Orion's shoulders.
+mc|3|Human body|In which part of the body are the three smallest bones found?|Ear|Hand|Foot|Nose|The hammer, anvil and stirrup pass sound vibrations along to the inner ear.
+mc|3|Human body|Which is the largest muscle in the human body?|Gluteus maximus|Biceps|Quadriceps|Deltoid|It is the main muscle in your bottom, and it helps you stand up and climb stairs.
+mc|3|Human body|Which pigment gives human skin its color?|Melanin|Keratin|Hemoglobin|Collagen|Melanin helps protect skin from harmful ultraviolet light from the Sun.
+mc|3|Human body|Which gland is often called the master gland?|Pituitary|Thyroid|Adrenal|Salivary|It is about the size of a pea and controls many other glands.
+mc|3|Animals|Which land animal is pregnant for about 22 months?|African elephant|Giraffe|Rhinoceros|Hippopotamus|Her calf already weighs around 100 kilograms at birth.
+mc|3|Animals|What color is a polar bear's skin under its fur?|Black|White|Pink|Gray|Black skin soaks up warmth, while its see-through fur only looks white.
+mc|3|Animals|Which amphibian can regrow lost limbs and even parts of its heart?|Axolotl|Bullfrog|Cane toad|Tree frog|Axolotls stay in their young, water-living form for their whole lives.
+mc|3|Animals|Which bird has nostrils at the tip of its long beak?|Kiwi|Heron|Pelican|Toucan|It sniffs out worms and insects in the soil at night.
+mc|3|Animals|What is a group of flamingos called?|Flamboyance|Pride|Murder|Parliament|Flamingos gather in huge groups, sometimes numbering in the thousands.
+mc|3|Plants|Which plant tissue carries water upward from the roots?|Xylem|Phloem|Cuticle|Stigma|Xylem works like thin straws, pulling water to the tops of tall trees.
+mc|3|Plants|Which pigment makes carrots orange?|Carotene|Chlorophyll|Melanin|Anthocyanin|Our bodies use it to make vitamin A.
+mc|3|Plants|Which plant has the world's largest single flower?|Rafflesia|Sunflower|Lotus|Peony|It can reach nearly a meter wide and smells like rotting meat.
+mc|3|Plants|Which plant did Gregor Mendel use to uncover the basics of heredity?|Pea plants|Wheat|Tomatoes|Sunflowers|He grew and studied nearly thirty thousand pea plants in his monastery garden.
+mc|3|Chemistry|What is the chemical symbol for lead?|Pb|Le|Ld|Pl|Pb comes from plumbum, the Latin word for lead, which also gave us plumber.
+mc|3|Chemistry|What is the fourth state of matter, found in lightning and stars?|Plasma|Gel|Foam|Vapor|Plasma is superheated gas whose atoms are split into charged particles.
+mc|3|Chemistry|Which metal is the most abundant in Earth's crust?|Aluminum|Iron|Copper|Gold|Aluminum is locked up in rock, so extracting it takes a lot of electricity.
+mc|3|Chemistry|Which acid does your stomach make to help digest food?|Hydrochloric acid|Citric acid|Acetic acid|Sulfuric acid|Your stomach lining is replaced every few days to withstand the acid.
+mc|3|Physics|Newton's third law says every action has what?|An equal and opposite reaction|A matching speed|A delayed reaction|A growing force|Rockets launch by pushing gas down, so the gas pushes the rocket up.
+mc|3|Physics|About what temperature is absolute zero in Celsius?|-273°C|-100°C|-500°C|-32°C|Nothing can get colder, because particles there have almost no motion left.
+mc|3|Physics|Which color of visible light has the shortest wavelength?|Violet|Red|Green|Yellow|Red has the longest wavelength, so red and violet sit at opposite ends.
+mc|3|Physics|Who discovered X-rays in 1895?|Wilhelm Röntgen|Marie Curie|Nikola Tesla|Max Planck|His first X-ray picture showed the bones in his wife's hand.
+mc|3|Earth and weather|Which layer of Earth is made of liquid iron and nickel?|Outer core|Mantle|Crust|Inner core|Movement in this liquid layer generates Earth's magnetic field.
+mc|3|Earth and weather|Which warm ocean current helps keep Western Europe mild?|Gulf Stream|Humboldt Current|Canary Current|Labrador Current|It carries warm water from the Gulf of Mexico across the Atlantic.
+mc|3|Earth and weather|Which type of rock is marble?|Metamorphic|Igneous|Sedimentary|Volcanic|Marble forms when limestone is changed by intense heat and pressure.
+mc|3|Earth and weather|In which layer of the atmosphere does our weather happen?|Troposphere|Stratosphere|Mesosphere|Thermosphere|Nearly all clouds and storms form in this lowest layer of air.
+mc|3|Inventions and units|Who invented the first electric battery in 1800?|Alessandro Volta|Michael Faraday|Benjamin Franklin|Thomas Edison|The unit called the volt is named in his honor.
+mc|3|Inventions and units|What is the standard scientific unit of energy?|Joule|Newton|Watt|Pascal|A joule is roughly the energy needed to lift an apple one meter.
+mc|3|Inventions and units|Who invented dynamite in 1867?|Alfred Nobel|Isaac Newton|Louis Pasteur|Henry Ford|His fortune later funded the Nobel Prizes.
+mc|3|Inventions and units|Who designed the Analytical Engine, an early mechanical computer?|Charles Babbage|Alan Turing|Blaise Pascal|Thomas Edison|Ada Lovelace wrote what is often called the first computer program for it.
+mc|3|Inventions and units|Which inventor made rubber tougher with heat and sulfur in 1839?|Charles Goodyear|Henry Ford|Harvey Firestone|John Dunlop|This process, called vulcanization, stopped rubber going sticky in hot weather.
+tf|1|Space|The Moon is bigger than the Earth.|False||||The Moon is only about a quarter as wide as Earth.
+tf|1|Human body|Your heart is about the size of your fist.|True||||It beats billions of times in an average lifetime.
+tf|1|Human body|A healthy person has three lungs.|False||||You have two lungs, and the left one is smaller to make room for your heart.
+tf|1|Animals|Wild penguins live at the North Pole.|False||||Wild penguins live mostly in the Southern Hemisphere, while polar bears live in the Arctic.
+tf|1|Animals|Dolphins are mammals.|True||||Dolphins breathe air through a blowhole and feed their babies milk.
+tf|1|Plants|Potatoes grow on trees.|False||||Potatoes grow underground as swollen stems called tubers.
+tf|1|Plants|Plants need sunlight to make their own food.|True||||Leaves use sunlight, water and air to make sugar for the plant.
+tf|1|Chemistry|Ice floats on water.|True||||Water is unusual because it expands as it freezes, so ice is lighter than liquid water.
+tf|1|Chemistry|Oil and water mix together easily.|False||||Oil is lighter than water and does not mix, so it floats on top.
+tf|1|Physics|Light travels faster than sound.|True||||That is why you see lightning before you hear its thunder.
+tf|1|Physics|Sound can travel through empty space.|False||||Sound needs something to travel through, like air or water, and space is nearly empty.
+tf|1|Earth and weather|The Sun rises in the west.|False||||The Sun rises in the east because Earth spins that way.
+tf|1|Inventions and units|A magnifying glass makes small things look bigger.|True||||Its curved glass lens bends light so objects appear larger.
+tf|2|Space|Venus takes longer to spin once on its axis than to travel once around the Sun.|True||||One spin takes Venus about 243 Earth days, but one orbit takes only about 225.
+tf|2|Space|Saturn is the only planet in our solar system with rings.|False||||Jupiter, Uranus and Neptune have rings too, though they are much fainter.
+tf|2|Human body|Babies are born with more bones than adults have.|True||||Many of a baby's bones fuse together as they grow.
+tf|2|Human body|People only use ten percent of their brains.|False||||Brain scans show that nearly all parts of the brain are active over a day.
+tf|2|Animals|Camels store water in their humps.|False||||Camel humps hold fat, which can be turned into energy when food is scarce.
+tf|2|Animals|A group of owls is called a parliament.|True||||Owls have long been symbolic of wisdom, which may explain the name.
+tf|2|Animals|Goldfish only remember things for three seconds.|False||||Goldfish can remember things for months and can learn to expect feeding times.
+tf|2|Plants|Mushrooms are a type of plant.|False||||Mushrooms are fungi, which belong to their own separate kingdom of life.
+tf|2|Plants|Each tiny dot on the outside of a strawberry contains a seed.|True||||Each dot is technically a tiny fruit, and a strawberry carries about two hundred of them.
+tf|2|Chemistry|Water boils at a lower temperature on top of a high mountain.|True||||Air pressure is lower up high, so water boils below 100 degrees Celsius.
+tf|2|Chemistry|Adding salt to water raises its freezing point.|False||||Salt lowers the freezing point, which is why roads are salted in winter.
+tf|2|Physics|A feather and a hammer fall at the same speed on the Moon.|True||||Astronaut David Scott showed this on the airless Moon during Apollo 15 in 1971.
+tf|2|Physics|Sound travels faster in air than in water.|False||||Sound moves about four times faster through water than through air.
+tf|2|Earth and weather|Lightning never strikes the same place twice.|False||||The Empire State Building is struck by lightning about twenty times a year.
+tf|2|Earth and weather|Earth's inner core is solid.|True||||Immense pressure keeps the iron and nickel there solid, despite the extreme heat.
+tf|2|Inventions and units|The microwave oven was invented by accident.|True||||Engineer Percy Spencer noticed a chocolate bar melting in his pocket near radar equipment.
+tf|3|Space|A teaspoon of neutron star material would weigh billions of tons.|True||||Neutron stars squeeze more than the Sun's mass into a ball the size of a city.
+tf|3|Space|Jupiter has a solid surface that astronauts could stand on.|False||||Jupiter is mostly hydrogen and helium, getting denser and hotter toward its center.
+tf|3|Human body|Mature human red blood cells have no nucleus.|True||||Without a nucleus, they have more room to carry oxygen.
+tf|3|Human body|The humerus is a bone in the leg.|False||||The humerus is the upper arm bone, while the femur is in the thigh.
+tf|3|Animals|An octopus has blue blood.|True||||Its blood uses copper to carry oxygen, which turns it blue.
+tf|3|Animals|A starfish has a brain.|False||||Starfish have no central brain; a ring of nerves runs through the body and arms instead.
+tf|3|Plants|Apples belong to the rose family.|True||||Pears, plums and strawberries are in the rose family too.
+tf|3|Plants|Ferns grow from seeds.|False||||Ferns reproduce with tiny spores, found on the undersides of their fronds.
+tf|3|Chemistry|Water is at its densest at about 4 degrees Celsius.|True||||Because of this, lakes freeze from the top down, leaving liquid water below for fish.
+tf|3|Chemistry|Noble gases react very easily with other elements.|False||||They are called noble because they rarely react, thanks to their full outer electron shells.
+tf|3|Physics|Heat from the Sun can travel through empty space.|True||||Heat crosses space as radiation, which needs no air or other material to carry it.
+tf|3|Physics|A neutron has a positive electric charge.|False||||Neutrons are neutral, while protons are positive and electrons are negative.
+tf|3|Earth and weather|Granite is an igneous rock.|True||||It formed from magma that cooled slowly deep underground, giving it large visible crystals.
+tf|3|Earth and weather|Warm air sinks while cold air rises.|False||||Warm air is lighter so it rises, while cold, denser air sinks.
+tf|3|Inventions and units|The kilogram was once defined by a metal cylinder kept near Paris.|True||||Scientists replaced that physical object with a definition based on nature's constants in 2019.
+tf|3|Inventions and units|The inch is a metric unit of length.|False||||The inch is an imperial unit, defined as exactly 2.54 centimeters.
+ladder|1|Space|I am about a quarter as wide as the Earth ~ I have no air, no wind and no weather ~ My craters were made by space rocks ~ I circle the Earth about once a month|The Moon|Mars|Venus|Europa|The same side of the Moon always faces Earth.
+ladder|1|Space|I am about 150 million kilometers from Earth ~ I am mostly hydrogen and helium ~ I am a giant ball of hot glowing gas ~ I give Earth its light and warmth|The Sun|The Moon|Mars|Jupiter|The Sun holds more than 99 percent of all the mass in our solar system.
+ladder|2|Space|My day lasts less than ten hours ~ I am wider than eleven Earths side by side ~ A storm bigger than Earth rages on me ~ I am the largest planet in the solar system|Jupiter|Saturn|Neptune|Uranus|Astronomers have watched Jupiter's Great Red Spot swirling for well over a century.
+ladder|3|Space|I am a ball of ice and dust ~ I come from the cold outer solar system ~ I grow a glowing tail when I near the Sun ~ The most famous of my kind returns every 76 years|A comet|An asteroid|A meteor|A planet|A comet's tail always points away from the Sun, pushed by sunlight and the solar wind.
+ladder|3|Space|I can form when a giant star runs out of fuel and collapses ~ My gravity is so strong that time slows down near me ~ Not even light can escape my pull ~ My name says I am dark, and I am a hole in space|A black hole|A neutron star|A white dwarf|A supernova|A black hole's gravity comes from a huge amount of mass packed into a tiny space.
+ladder|1|Human body|I am about the size of your fist ~ I beat roughly 100000 times every day ~ I have four chambers ~ I pump blood around your body|Heart|Lungs|Brain|Liver|Your heart starts beating long before you are born.
+ladder|1|Human body|I am shaped a bit like the letter J ~ My juices contain strong acid ~ I stretch to hold your food after you swallow ~ I churn what you eat into a mush|Stomach|Spleen|Heart|Brain|Stomach muscles squeeze and churn food, mixing it with acid for a few hours.
+ladder|2|Human body|I weigh about one and a half kilograms ~ I use about a fifth of your body's energy ~ I am protected inside your skull ~ I control your thoughts, memories and movements|Brain|Heart|Spinal cord|Liver|Your brain has roughly eighty-six billion nerve cells.
+ladder|2|Human body|You have two of me, but I am not quite the same size ~ I am full of tiny air sacs ~ I swell and shrink about fifteen times a minute ~ I fill with air each time you breathe in|Lungs|Heart|Kidneys|Stomach|Your lungs hold about six liters of air when completely full.
+ladder|3|Human body|I am the largest organ inside your body ~ I can regrow after part of me is removed ~ I make bile to help break down fats ~ I sit on the right side, just under your ribs|Liver|Spleen|Pancreas|Kidney|A liver can regrow to nearly full size within a few months.
+ladder|1|Animals|I can live more than sixty years ~ I am the largest animal walking on land ~ My big ears help me cool down ~ I use my long trunk to drink and grab things|Elephant|Rhinoceros|Hippopotamus|Giraffe|An elephant's trunk can pick up a single peanut or lift a heavy log.
+ladder|1|Animals|I live mostly in Australia ~ I can bound along at over 50 kilometers per hour ~ I carry my baby in a pouch ~ I hop on powerful back legs|Kangaroo|Koala|Wombat|Rabbit|Kangaroos use their strong tail like a fifth leg when moving slowly.
+ladder|2|Animals|My eyes can swivel separately, looking two ways at once ~ My tongue shoots out to snatch insects ~ I grip branches with feet shaped like tongs ~ I am a lizard famous for changing color|Chameleon|Gecko|Iguana|Salamander|Chameleons mostly change color to show mood and control body heat, not just to hide.
+ladder|2|Animals|I dance to show my sisters where the flowers are ~ I live in a colony with one queen ~ I make wax and honey ~ I buzz from flower to flower, and I can sting|Honeybee|Wasp|Ant|Butterfly|A honeybee visits fifty to one hundred flowers on a single trip.
+ladder|3|Animals|Males of my kind have a venomous spur on their back legs ~ I am a mammal that lays eggs ~ I have a bill like a duck and a tail like a beaver ~ I swim in Australian rivers|Platypus|Beaver|Otter|Armadillo|Platypuses hunt underwater with their eyes closed, sensing prey's electric signals with their bills.
+ladder|1|Plants|I live where it hardly ever rains ~ I store water inside my thick green stem ~ My leaves have shrunk into sharp spines ~ Do not hug me, because I am prickly|Cactus|Fern|Oak tree|Sunflower|Some giant saguaro cacti live for more than a hundred years.
+ladder|2|Plants|Botanically, I am a fruit, though many people call me a vegetable ~ My seeds can be roasted and eaten ~ I am usually orange, round and heavy ~ People carve a face in me at Halloween|Pumpkin|Orange|Carrot|Watermelon|Pumpkins are mostly water, about ninety percent.
+ladder|3|Plants|My head is made of hundreds of tiny flowers called florets ~ Young versions of me turn their faces to follow the Sun ~ My seeds are eaten as snacks and pressed for oil ~ My name tells you I love the Sun|Sunflower|Daisy|Marigold|Dandelion|Its seeds are arranged in spirals that often follow the Fibonacci numbers.
+ladder|3|Plants|I have no true roots, flowers or seeds ~ I reproduce using spores ~ I grow in soft green carpets in damp, shady places ~ Old rocks and tree trunks often wear me like a green coat|Moss|Fern|Ivy|Clover|Mosses were among the first plants to move from water onto land, hundreds of millions of years ago.
+ladder|3|Plants|Some of my kind live for over a thousand years ~ My thick trunk stores water for the dry season ~ I am called the upside-down tree because my branches look like roots ~ I am famous for a huge swollen trunk in Africa|Baobab|Redwood|Banyan|Oak|A baobab's swollen trunk can store over a hundred thousand liters of water.
+ladder|1|Chemistry|I can be a solid, a liquid or a gas ~ I cover most of Earth's surface ~ I boil at 100 degrees Celsius at sea level ~ Your body is mostly made of me|Water|Oil|Juice|Milk|Water is the only common substance found naturally as a solid, liquid and gas on Earth.
+ladder|1|Chemistry|I am made of two elements, sodium and chlorine ~ I dissolve easily in water ~ I can be mined or left behind when seawater dries ~ I come in shakers on the dinner table|Salt|Sugar|Pepper|Baking soda|Salt has been used to preserve food for thousands of years.
+ladder|2|Chemistry|I am so unreactive that ancient coins made of me still shine ~ I do not rust or tarnish ~ I am soft enough to hammer into thin sheets ~ I am a shiny yellow metal used in jewelry and medals|Gold|Silver|Copper|Brass|Gold can be hammered into sheets so thin that light shines through them.
+ladder|3|Chemistry|I am element number six ~ All known life is built on me ~ In different forms I am diamond and graphite ~ I am the main part of charcoal and pencil lead|Carbon|Silicon|Nitrogen|Calcium|Diamond and graphite are both pure carbon, arranged in very different ways.
+ladder|3|Chemistry|I share my name with a Roman messenger god ~ My chemical symbol is Hg ~ I am a silvery metal that is liquid at room temperature ~ I was once used inside old thermometers|Mercury|Silver|Lead|Tin|Its symbol Hg comes from hydrargyrum, a Greek-based word meaning liquid silver.
+ladder|1|Physics|An apple's fall is said to have made Newton think of me ~ I keep the Moon circling Earth ~ I give you your weight ~ I pull everything toward the ground|Gravity|Magnetism|Friction|Static electricity|Gravity is weaker on the Moon, so astronauts could bounce along in huge strides.
+ladder|1|Physics|I have a north end and a south end ~ Opposite ends pull together ~ I attract iron ~ I stick notes to the fridge|A magnet|A battery|A lens|A spring|If you cut a magnet in half, each piece still has two poles.
+ladder|2|Physics|I am heard in canyons, tunnels and empty halls ~ I need a hard surface to happen ~ I am sound that bounces back ~ Shout, and I repeat your words|An echo|Thunder|A whisper|A hum|Bats and dolphins use echoes to find their way and locate food.
+ladder|2|Physics|I turn motion into heat ~ Rub your hands together and you feel me ~ Brakes and shoe soles rely on me ~ I am the force that slows a sliding box|Friction|Gravity|Magnetism|Inertia|Without friction you could not walk, because your feet would slip every step.
+ladder|3|Physics|My name is short for light amplification by stimulated emission of radiation ~ All my light has one color and travels in a narrow line ~ I scan barcodes and help surgeons cut ~ I make a thin red dot on a presentation screen|Laser|Lens|Radar|Mirror|The first working laser was built in 1960 using a ruby crystal.
+ladder|1|Earth and weather|I can be active, dormant or extinct ~ Many islands, like Hawaii, were built by me ~ I send out ash, gas and glowing rock ~ I erupt lava from a crater|Volcano|Earthquake|Tornado|Glacier|Most of the world's volcanoes lie around the Pacific Ocean's Ring of Fire.
+ladder|2|Earth and weather|I break off from glaciers and ice shelves ~ Only about a tenth of me sticks out above the water ~ Ships must steer clear of me ~ A famous one sank the Titanic|Iceberg|Glacier|Snowdrift|Island|Icebergs are made of fresh water, because they come from compressed snow.
+ladder|2|Earth and weather|Scientists record me with a seismograph ~ I happen when plates in Earth's crust suddenly slip ~ I can trigger tsunamis and landslides ~ I make the ground shake|Earthquake|Tornado|Landslide|Avalanche|Most earthquakes happen along the edges of Earth's giant tectonic plates.
+ladder|2|Earth and weather|I am called a typhoon or a cyclone in other parts of the world ~ I feed on warm ocean water ~ I have a calm center called an eye ~ My winds spiral around that center|Hurricane|Tornado|Blizzard|Monsoon|Hurricane winds blow at least 119 kilometers per hour.
+ladder|3|Earth and weather|I am caused by charged particles from the Sun striking our atmosphere ~ I appear near the poles ~ Some call me the northern lights ~ I paint the night sky green and purple|Aurora|Rainbow|Lightning|Meteor shower|The northern version is called aurora borealis, and the southern version is aurora australis.
+ladder|2|Inventions and units|I was first invented in China, long before ships used me ~ My needle is a tiny magnet ~ Sailors and hikers use me to find direction ~ My needle always points north|Compass|Telescope|Sextant|Barometer|A compass needle points north because Earth itself acts like a giant magnet.
+ladder|2|Inventions and units|Dutch lens makers built early versions of me around 1600 ~ Antonie van Leeuwenhoek used me to see tiny living things ~ I make very small things look larger ~ Scientists use me to look at cells|Microscope|Telescope|Periscope|Stethoscope|Leeuwenhoek was the first to see bacteria, which he called tiny animalcules.
+ladder|3|Inventions and units|Benjamin Franklin made me famous in the 1750s ~ I am a pointed metal rod on top of a building ~ I carry electricity safely down to the ground ~ I protect roofs from lightning strikes|Lightning rod|Weather vane|Antenna|Flagpole|Franklin never patented it, saying inventions should be shared freely.
+ladder|3|Inventions and units|René Laennec made the first one from a rolled-up paper tube in 1816 ~ I help doctors listen to hearts and lungs ~ I have a chest piece and two ear tips ~ I hang around a doctor's neck|Stethoscope|Microscope|Thermometer|Otoscope|Laennec invented it partly to avoid pressing his ear against a patient's chest.
+closest|1|Space|About how many days does Earth take to orbit the Sun?|365|days|||It takes a little over 365 days, which is why we add a leap day every four years.
+closest|2|Space|How many astronauts walked on the Moon during the Apollo program?|12|astronauts|||They made six successful landings between 1969 and 1972.
+closest|2|Space|In what year did Yuri Gagarin become the first human in space?|1961||||He ejected from his Vostok 1 capsule near the end and landed by parachute.
+closest|3|Space|About how many Earths could line up across the width of the Sun?|109|Earths|||The Sun is so big that about 1.3 million Earths could fit inside it.
+closest|1|Human body|What is normal human body temperature in degrees Celsius?|37|degrees|||In Fahrenheit that is about 98.6, though it varies a little through the day.
+closest|1|Human body|How many teeth are in a child's full set of baby teeth?|20|teeth|||Baby teeth start falling out around age six.
+closest|2|Human body|How many pairs of ribs do most people have?|12|pairs|||That makes 24 ribs in all.
+closest|3|Human body|How many bones are in one human hand and wrist combined?|27|bones|||Both hands and wrists hold over a quarter of all the bones in your body.
+closest|1|Animals|How many wings does a butterfly have?|4|wings|||Butterfly wings are covered in tiny overlapping scales, which give them their colors.
+closest|2|Animals|How many toes does an ostrich have on each foot?|2|toes|||The ostrich is the only bird with just two toes, which helps it run fast.
+closest|3|Animals|How many neck bones does a giraffe have?|7|bones|||Nearly all mammals, from mice to humans, have seven neck bones.
+closest|1|Plants|How many leaflets does a typical clover leaf have?|3|leaflets|||A rare four-leaf clover is considered lucky.
+closest|2|Plants|In what year did Gregor Mendel publish his pea plant experiments?|1866||||His work on heredity was ignored for decades, until it was rediscovered around 1900.
+closest|3|Plants|In what year did Linnaeus publish Species Plantarum, his book naming plants?|1753||||His two-part naming system is still used for plants today.
+closest|1|Chemistry|How many atoms are in one molecule of water?|3|atoms|||Two hydrogen atoms bond to one oxygen atom.
+closest|2|Chemistry|What is the atomic number of oxygen?|8||||Oxygen makes up nearly half of the weight of Earth's crust.
+closest|3|Chemistry|How many protons are in an atom of gold?|79|protons|||The number of protons is what defines each element.
+closest|1|Physics|How many watts are in a kilowatt?|1000|watts|||Home electricity is billed in kilowatt-hours.
+closest|2|Physics|How fast, in meters per second, does a falling object speed up every second on Earth?|9.8|meters per second|||Ignoring air, a falling object reaches about 98 meters per second after ten seconds.
+closest|3|Physics|About how fast does sound travel through air at room temperature, in meters per second?|343|meters per second|||That is roughly 1,200 kilometers per hour.
+closest|1|Earth and weather|How many arms does a typical snowflake have?|6|arms|||Snowflakes grow six-sided because of how water molecules lock together as ice.
+closest|2|Earth and weather|Roughly what percent of Earth's surface is covered by water?|71|percent|||Most of that water is salty ocean.
+closest|2|Earth and weather|In what year did Mount St. Helens erupt in Washington state?|1980||||The eruption blew about 400 meters off the top of the mountain.
+closest|3|Earth and weather|About how many degrees is Earth's axis tilted?|23.5|degrees|||This tilt gives us the seasons.
+closest|1|Inventions and units|How many feet are in a yard?|3|feet|||A yard is just under a meter long.
+closest|1|Inventions and units|How many ounces are in a pound?|16|ounces|||The word pound comes from the Latin pondus, meaning weight.
+closest|2|Inventions and units|How many centimeters are in one inch?|2.54|centimeters|||Since 1959, the inch has been officially defined as exactly 2.54 centimeters.
+closest|3|Inventions and units|How many seconds are in one day?|86400|seconds|||That is 24 hours times 60 minutes times 60 seconds.
+closest|3|Inventions and units|How many meters are in one mile?|1609|meters|||A mile is just over one and a half kilometers.
+first|1|Space|Which is bigger: the Sun or the Moon?|the Sun|the Moon|||The Sun is about four hundred times wider than the Moon.
+first|2|Space|Which is bigger: the Moon or Pluto?|the Moon|Pluto|||The Moon is about 3,474 kilometers wide, while Pluto is about 2,377.
+first|2|Space|Which came first: the Moon landing or the first Space Shuttle launch?|the Moon landing|the first Space Shuttle launch|||Apollo 11 landed in 1969, while the first shuttle flew in 1981.
+first|3|Space|Which came first: the Hubble Space Telescope or the first piece of the International Space Station?|the Hubble Space Telescope|the first piece of the International Space Station|||Hubble launched in 1990, and the station's first module followed in 1998.
+first|1|Human body|Which is bigger: the liver or the heart?|the liver|the heart|||An adult liver weighs about 1.5 kilograms, several times more than the heart.
+first|2|Human body|Which is bigger: the brain or the heart?|the brain|the heart|||A brain weighs about 1.4 kilograms, while a heart weighs around 300 grams.
+first|2|Human body|Which came first: the discovery of penicillin or the first heart transplant?|the discovery of penicillin|the first heart transplant|||Fleming found penicillin in 1928, and the first human heart transplant was in 1967.
+first|3|Human body|Which is longer: the small intestine or the large intestine?|the small intestine|the large intestine|||Stretched out, the small intestine is about six meters, several times longer than the large.
+first|1|Animals|Which came first: dinosaurs or humans?|dinosaurs|humans|||The last non-bird dinosaurs died out about 66 million years ago, long before people appeared.
+first|2|Animals|Which is bigger: an African elephant or an Asian elephant?|an African elephant|an Asian elephant|||African elephants are the largest land animals alive.
+first|3|Animals|Which is older: Stegosaurus or Tyrannosaurus rex?|Stegosaurus|Tyrannosaurus rex|||Stegosaurus lived about 150 million years ago, while Tyrannosaurus rex lived around 68 million years ago.
+first|1|Plants|Which is bigger: a pumpkin or a pea?|a pumpkin|a pea|||Giant pumpkins can weigh hundreds of kilograms.
+first|1|Plants|Which is taller: a sunflower or a daisy?|a sunflower|a daisy|||Sunflowers can grow taller than two meters, while common daisies stay under 30 centimeters.
+first|2|Plants|Which is taller: a coast redwood or an oak tree?|a coast redwood|an oak tree|||Coast redwoods can top 100 meters, taller than a 30-story building.
+first|3|Plants|Which is older: ferns or flowering plants?|ferns|flowering plants|||Ferns appeared about 360 million years ago, while flowering plants came about 130 million years ago.
+first|1|Chemistry|Which is bigger: an atom or a proton?|an atom|a proton|||A proton sits inside an atom's nucleus, which is tiny compared with the whole atom.
+first|2|Chemistry|Which is older: the Bronze Age or the Iron Age?|the Bronze Age|the Iron Age|||Bronze is copper mixed with tin, and people made it thousands of years before iron tools.
+first|3|Chemistry|Which came first: the periodic table or the discovery of the electron?|the periodic table|the discovery of the electron|||Mendeleev published his table in 1869, and Thomson found the electron in 1897.
+first|3|Chemistry|Which came first: Bakelite plastic or nylon?|Bakelite plastic|nylon|||Bakelite, the first fully synthetic plastic, appeared in 1907, and nylon followed in 1935.
+first|1|Physics|Which came first: Newton's laws of motion or Einstein's theory of relativity?|Newton's laws of motion|Einstein's theory of relativity|||Newton published his laws in 1687, while Einstein's special relativity arrived in 1905.
+first|2|Physics|Which came first: Galileo's telescope or Newton's law of gravity?|Galileo's telescope|Newton's law of gravity|||Galileo turned a telescope to the sky in 1609, and Newton published gravity's law in 1687.
+first|3|Physics|Which came first: the discovery of the electron or the discovery of the neutron?|the discovery of the electron|the discovery of the neutron|||The electron was found in 1897, but the neutron was not found until 1932.
+first|3|Physics|Which came first: Democritus's idea of atoms or Dalton's atomic theory?|Democritus's idea of atoms|Dalton's atomic theory|||The Greek thinker Democritus proposed atoms around 400 BC, and Dalton's theory came in the early 1800s.
+first|2|Earth and weather|Which is bigger: the Sahara or the Gobi?|the Sahara|the Gobi|||The Sahara covers about nine million square kilometers, close to the size of the United States.
+first|2|Earth and weather|Which is longer: the Nile or the Thames?|the Nile|the Thames|||The Nile flows about 6,650 kilometers, while the Thames is only about 350.
+first|3|Earth and weather|Which is older: the Appalachian Mountains or the Himalayas?|the Appalachian Mountains|the Himalayas|||The Appalachians are hundreds of millions of years old, while the Himalayas are still rising.
+first|1|Inventions and units|Which came first: the printing press or the telephone?|the printing press|the telephone|||Gutenberg's press appeared around 1450, over four hundred years before the telephone.
+first|1|Inventions and units|Which came first: the light bulb or the airplane?|the light bulb|the airplane|||Edison's practical bulb arrived in 1879, and the Wright brothers flew in 1903.
+first|2|Inventions and units|Which came first: the steam engine or the electric light bulb?|the steam engine|the electric light bulb|||Thomas Newcomen built a working steam engine in 1712, over 150 years before Edison's bulb.
+first|3|Inventions and units|Which came first: the safety pin or the zipper?|the safety pin|the zipper|||Walter Hunt patented the safety pin in 1849, while early zippers did not appear until the 1890s.
+odd|1|Space|Odd one out: which doesn't belong?|The Moon|Mars|Saturn|Neptune|Mars, Saturn and Neptune are planets orbiting the Sun, while the Moon orbits Earth.
+odd|2|Space|Odd one out: which doesn't belong?|Venus|Sirius|Betelgeuse|Rigel|Sirius, Betelgeuse and Rigel are stars, but Venus is a planet that only reflects sunlight.
+odd|3|Space|Odd one out: which doesn't belong?|Ceres|Halley|Hale-Bopp|Swift-Tuttle|Halley, Hale-Bopp and Swift-Tuttle are comets, while Ceres is a dwarf planet in the asteroid belt.
+odd|1|Human body|Odd one out: which doesn't belong?|Elbow|Heart|Lungs|Liver|The heart, lungs and liver are organs, while an elbow is a joint.
+odd|2|Human body|Odd one out: which doesn't belong?|Biceps|Femur|Tibia|Radius|The femur, tibia and radius are bones, while the biceps is a muscle.
+odd|3|Human body|Odd one out: which doesn't belong?|Cochlea|Cornea|Retina|Iris|The cornea, retina and iris are parts of the eye, while the cochlea is in the ear.
+odd|1|Animals|Odd one out: which doesn't belong?|Dog|Lion|Tiger|Leopard|Lions, tigers and leopards are big cats, while dogs belong to a different family.
+odd|2|Animals|Odd one out: which doesn't belong?|Shark|Dolphin|Whale|Seal|Dolphins, whales and seals are mammals, while a shark is a fish.
+odd|2|Animals|Odd one out: which doesn't belong?|Beetle|Spider|Scorpion|Tick|Spiders, scorpions and ticks are arachnids with eight legs, while a beetle is an insect.
+odd|3|Animals|Odd one out: which doesn't belong?|Lizard|Frog|Newt|Toad|Frogs, newts and toads are amphibians, while a lizard is a scaly reptile.
+odd|1|Plants|Odd one out: which doesn't belong?|Oak|Rose|Tulip|Daisy|Roses, tulips and daisies are garden flowers, while an oak is a tall tree.
+odd|2|Plants|Odd one out: which doesn't belong?|Spinach|Carrot|Radish|Turnip|Carrots, radishes and turnips are roots we eat, while spinach is a leafy vegetable.
+odd|3|Plants|Odd one out: which doesn't belong?|Soybean|Wheat|Rice|Barley|Wheat, rice and barley are grasses grown for grain, while soybeans are legumes.
+odd|1|Chemistry|Odd one out: which doesn't belong?|Iron|Oxygen|Nitrogen|Helium|Oxygen, nitrogen and helium are gases, while iron is a solid metal at room temperature.
+odd|2|Chemistry|Odd one out: which doesn't belong?|Sulfur|Gold|Silver|Copper|Gold, silver and copper are shiny metals, while sulfur is a yellow non-metal.
+odd|3|Chemistry|Odd one out: which doesn't belong?|Chlorine|Neon|Argon|Krypton|Neon, argon and krypton are noble gases, while chlorine is a very reactive gas.
+odd|3|Chemistry|Odd one out: which doesn't belong?|Quartz|Diamond|Graphite|Charcoal|Diamond, graphite and charcoal are made of carbon, while quartz is silicon and oxygen.
+odd|1|Physics|Odd one out: which doesn't belong?|Mirror|Torch|Candle|Lamp|Torches, candles and lamps make their own light, while a mirror only reflects it.
+odd|2|Physics|Odd one out: which doesn't belong?|Sunlight|Gravity|Magnetism|Friction|Gravity, magnetism and friction are forces, while sunlight is a form of energy.
+odd|3|Physics|Odd one out: which doesn't belong?|Molecule|Electron|Proton|Neutron|Electrons, protons and neutrons are particles inside an atom, while a molecule is built from atoms.
+odd|3|Physics|Odd one out: which doesn't belong?|Sound waves|Radio waves|X-rays|Microwaves|Radio waves, X-rays and microwaves are electromagnetic waves, while sound is a vibration in matter.
+odd|1|Earth and weather|Odd one out: which doesn't belong?|Sunshine|Rain|Snow|Hail|Rain, snow and hail are all precipitation that falls from clouds.
+odd|1|Earth and weather|Odd one out: which doesn't belong?|Lake Superior|Pacific Ocean|Atlantic Ocean|Indian Ocean|The Pacific, Atlantic and Indian are oceans, while Lake Superior is a freshwater lake in North America.
+odd|3|Earth and weather|Odd one out: which doesn't belong?|Limestone|Granite|Basalt|Obsidian|Granite, basalt and obsidian are igneous rocks, while limestone is sedimentary.
+odd|1|Inventions and units|Odd one out: which doesn't belong?|Bicycle|Telephone|Radio|Television|The telephone, radio and television carry sound or pictures, while a bicycle carries people.
+odd|2|Inventions and units|Odd one out: which doesn't belong?|Mile|Meter|Liter|Gram|Meters, liters and grams are metric units, while the mile is an imperial unit.
+odd|2|Inventions and units|Odd one out: which doesn't belong?|Darwin|Edison|Bell|Marconi|Edison, Bell and Marconi were inventors, while Charles Darwin was a naturalist.
+odd|3|Inventions and units|Odd one out: which doesn't belong?|Pascal|Volt|Ohm|Ampere|Volt, ohm and ampere measure electricity, while the pascal measures pressure.
+list|1|Space|Name as many planets in our solar system as you can in 20 seconds.|Mercury, Venus, Earth, Mars, Jupiter, Saturn, Uranus, Neptune||||The inner four planets are rocky, while the outer four are giants of gas and ice.
+list|3|Space|Name as many of Jupiter's four big Galilean moons as you can in 20 seconds.|Io, Europa, Ganymede, Callisto||||Galileo spotted all four in January 1610 with his homemade telescope.
+list|1|Human body|Name as many fingers on your hand as you can in 20 seconds.|Thumb, index finger, middle finger, ring finger, little finger||||Your thumb has only two bones, while each of the other fingers has three.
+list|2|Human body|Name as many of the four human blood types as you can in 20 seconds.|A, B, AB, O||||Each blood type is further split into Rh positive or Rh negative.
+list|2|Animals|Name as many of the five main groups of vertebrate animals as you can in 20 seconds.|Mammals, birds, reptiles, amphibians, fish||||Animals without a backbone make up about ninety-five percent of all animal species.
+list|2|Animals|Name as many stages in a butterfly's life as you can in 20 seconds.|Egg, caterpillar, chrysalis, butterfly||||Inside the chrysalis, the caterpillar's body completely rebuilds itself into a butterfly.
+list|1|Plants|Name as many parts of a plant as you can in 20 seconds.|Roots, stem, leaves, flower, fruit, seeds||||Roots drink, leaves make food, and flowers make the seeds for new plants.
+list|1|Chemistry|Name as many of the three main states of matter as you can in 20 seconds.|Solid, liquid, gas||||Plasma is often called the fourth state of matter.
+list|2|Chemistry|Name as many of the three particles inside an atom as you can in 20 seconds.|Proton, neutron, electron||||Protons and neutrons sit in the nucleus, while electrons whiz around it.
+list|3|Chemistry|Name as many of the six natural noble gases as you can in 20 seconds.|Helium, neon, argon, krypton, xenon, radon||||Helium was spotted in the Sun's light before anyone found it on Earth.
+list|1|Physics|Name as many colors of the rainbow as you can in 20 seconds.|Red, orange, yellow, green, blue, indigo, violet||||Isaac Newton chose seven colors to match the seven notes of a musical scale.
+list|3|Physics|Name as many of the three primary colors of light as you can in 20 seconds.|Red, green, blue||||Mixing all three colors of light together makes white, unlike mixing paints.
+list|3|Physics|Name as many of the six simple machines as you can in 20 seconds.|Lever, pulley, wheel and axle, inclined plane, wedge, screw||||Simple machines make work easier by changing the size or direction of a force.
+list|1|Earth and weather|Name as many of the seven continents as you can in 20 seconds.|Africa, Antarctica, Asia, Australia, Europe, North America, South America||||Antarctica is the only continent with no permanent human residents.
+list|2|Earth and weather|Name as many of Earth's layers as you can in 20 seconds.|Crust, mantle, outer core, inner core||||Humans have only drilled through a tiny fraction of the crust.
+list|2|Earth and weather|Name as many of the three main types of rock as you can in 20 seconds.|Igneous, sedimentary, metamorphic||||Rocks slowly change from one type to another in a never-ending rock cycle.
+list|1|Inventions and units|Name as many units of time, from seconds up to years, as you can in 20 seconds.|Second, minute, hour, day, week, month, year||||Our 60-second minute comes from the ancient Babylonians, who counted in sixties.
+list|2|Inventions and units|Name as many of the three common temperature scales as you can in 20 seconds.|Celsius, Fahrenheit, Kelvin||||Kelvin starts at absolute zero, the coldest possible temperature.
+list|3|Inventions and units|Name as many of the seven SI base units as you can in 20 seconds.|Meter, kilogram, second, ampere, kelvin, mole, candela||||Four of the seven base units were redefined in 2019.

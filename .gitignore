@@ -1,0 +1,22 @@
+# Kept out of the public repo (stay on disk). docs/ stays tracked; dev notes live in docs/dev/.
+shots/
+pages/
+kit.zip
+kit.html
+host-lines-before.js
+build/0
+.claude/
+sweep/
+studio/*
+!studio/sim.js
+audio/voices/
+__pycache__/
+node_modules/
+*.mp3
+*.wav
+*.pt
+*.onnx
+.venv/
+laptop/audio*/
+laptop/review*/
+studio/sim-*.html

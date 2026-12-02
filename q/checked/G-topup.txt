@@ -1,0 +1,32 @@
+tf|1|Cities and nicknames|Las Vegas is nicknamed Sin City.|True||||Las Vegas, Nevada is famous worldwide for its casinos and bright neon lights.
+tf|1|Capitals and countries|Edinburgh is the capital city of England.|False||||Edinburgh is the capital of Scotland, while London is the capital of England.
+tf|2|Rivers, mountains, oceans|The Amazon River empties into the Atlantic Ocean.|True||||The Amazon pours more fresh water into the sea than any other river on Earth.
+tf|1|Rivers, mountains, oceans|The Alps are the tallest mountain range in the world.|False||||The Himalayas are the tallest range; the Alps' highest peak, Mont Blanc, is under 4900 metres.
+tf|2|Landmarks and wonders|You can easily see the Great Wall of China from the Moon with the naked eye.|False||||Astronauts say the wall is far too narrow to pick out from that distance.
+tf|2|Landmarks and wonders|Machu Picchu, the mountaintop city in Peru, was built by the Inca.|True||||Machu Picchu was built around 1450 and abandoned about a century later.
+tf|1|Landmarks and wonders|Stonehenge, the prehistoric ring of standing stones, is in Scotland.|False||||Stonehenge stands on Salisbury Plain in southern England and is over 4000 years old.
+tf|1|Languages|Most people in Egypt speak Hindi.|False||||Egypt's main language is Arabic, while Hindi is mostly spoken in India.
+tf|3|Languages|Finnish and Estonian are closely related languages.|True||||Both belong to the Finnic family, so Estonians and Finns can partly understand each other.
+tf|1|Food and drink origins|Spaghetti originally comes from Japan.|False||||Spaghetti is Italian, and its name comes from the Italian word for little strings.
+tf|3|Food and drink origins|The word ketchup probably comes from a Chinese word.|True||||Ketchup likely comes from kê-tsiap, a Chinese fish sauce that travellers took to Europe.
+tf|2|Islands and borders|Cuba is the largest island in the Caribbean.|True||||Cuba is roughly the size of Pennsylvania and far bigger than any other Caribbean island.
+closest|1|Flags and symbols|How many stars are on the flag of China?|5|stars|||China's flag has one large yellow star and four small ones arranged in an arc.
+closest|1|Flags and symbols|How many stripes are on the flag of Germany?|3|stripes|||Germany's black, red and gold stripes run horizontally.
+closest|1|Landmarks and wonders|How many presidents' faces are carved into Mount Rushmore?|4|faces|||Washington, Jefferson, Theodore Roosevelt and Lincoln were carved there between 1927 and 1941.
+closest|2|Landmarks and wonders|In what year was the Statue of Liberty dedicated in New York Harbor?|1886|year|||The statue arrived from France in 350 pieces packed into more than 200 crates.
+closest|2|Rivers, mountains, oceans|In what year did the Suez Canal open?|1869|year|||The canal links the Mediterranean and Red Seas, saving ships a trip around Africa.
+closest|3|Languages|How many letters are in the Hebrew alphabet?|22|letters|||Hebrew letters are all consonants and the alphabet is read from right to left.
+closest|3|Cities and nicknames|How many districts, called arrondissements, is the city of Paris divided into?|20|districts|||The districts spiral outward like a snail shell, starting from the centre of the city.
+odd|1|Capitals and countries|Odd one out: which is not a national capital?|Sydney|Madrid|Lisbon|Rome|Madrid, Lisbon and Rome are the capitals of Spain, Portugal and Italy, but Sydney is not a national capital.
+odd|1|Rivers, mountains, oceans|Odd one out: which doesn't belong?|Ganges|Matterhorn|Mont Blanc|Everest|The Matterhorn, Mont Blanc and Everest are mountains, while the Ganges is a great river in India.
+odd|2|Landmarks and wonders|Odd one out: which doesn't belong?|Parthenon|Colosseum|Pantheon|Trevi Fountain|The Colosseum, Pantheon and Trevi Fountain all stand in Rome, while the Parthenon is in Greece.
+odd|2|Languages|Odd one out: which doesn't belong?|Hungarian|French|Spanish|Italian|French, Spanish and Italian grew from Latin, while Hungarian belongs to a completely different language family.
+odd|2|Islands and borders|Odd one out: which isn't a Mediterranean island?|Java|Sicily|Crete|Cyprus|Sicily, Crete and Cyprus lie in the Mediterranean, while Java belongs to Indonesia in Southeast Asia.
+mc|2|Cities and nicknames|Which U.S. city is nicknamed Space City because of its space centre?|Houston|Dallas|Orlando|Phoenix|Mission Control for NASA's human spaceflights is based in Houston, Texas.
+mc|1|Food and drink origins|Pad thai, a famous stir-fried noodle dish, comes from which country?|Thailand|Vietnam|Malaysia|China|Pad thai became a national dish in Thailand in the 1930s and 1940s.
+mc|2|Flags and symbols|Which bird appears on the flag of Mexico?|Eagle|Condor|Hawk|Parrot|The eagle stands on a cactus and holds a snake, based on an Aztec legend.
+mc|3|Rivers, mountains, oceans|Which river flows through the city of Rome?|Tiber|Arno|Po|Seine|According to legend, the twins Romulus and Remus were found beside the Tiber.
+mc|2|Capitals and countries|What is the capital of Sweden?|Stockholm|Gothenburg|Oslo|Malmo|Stockholm is built across 14 islands where Lake Mälaren meets the Baltic Sea.
+mc|1|Landmarks and wonders|The Brandenburg Gate is a famous landmark in which city?|Berlin|Vienna|Munich|Warsaw|The gate, finished in 1791, stood close to the Berlin Wall during the Cold War.
+mc|2|Languages|The English word kindergarten comes from which language?|German|Dutch|Swedish|French|Kindergarten literally means children's garden in German.
+mc|1|Islands and borders|Which island is nicknamed the Emerald Isle?|Ireland|Iceland|Sicily|Jamaica|Ireland's mild, wet weather keeps its countryside a rich green all year.

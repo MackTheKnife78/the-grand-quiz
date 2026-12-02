@@ -1,0 +1,49 @@
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<defs>
+<symbol id="globe" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><path d="M3.5 9h17M3.5 15h17"/></symbol>
+<symbol id="play" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="currentColor"/></symbol>
+<symbol id="glass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12M6 21h12M7.5 3c0 5 9 5.5 9 9s-9 4-9 9M16.5 3c0 5-9 5.5-9 9s9 4 9 9"/></symbol>
+<symbol id="quill" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 3C11 4 6 10 5 21"/><path d="M20 3c-1 6-5 11-12 12"/><path d="M9 11h5"/></symbol>
+<symbol id="atom" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><ellipse cx="12" cy="12" rx="10" ry="4"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4" transform="rotate(120 12 12)"/><circle cx="12" cy="12" r="1.8" fill="currentColor"/></symbol>
+<symbol id="ball" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M5.6 5.6c3.4 3.4 3.4 9.4 0 12.8M18.4 5.6c-3.4 3.4-3.4 9.4 0 12.8"/></symbol>
+<symbol id="again" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><circle cx="9" cy="9" r="1.3" fill="currentColor"/><circle cx="15" cy="15" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></symbol>
+<symbol id="star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.5l2.9 6 6.6.8-4.9 4.5 1.3 6.5L12 17l-5.9 3.3 1.3-6.5L2.5 9.3l6.6-.8z"/></symbol>
+<symbol id="mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></symbol>
+</defs></svg>
+<header class="top"><h1>The Grand Quiz<small>A narrated trivia show across six subjects</small></h1>
+<div class="row"><button class="btn lite" id="muteBtn">Host: on</button><button class="btn lite" id="newBtn">New game</button></div></header>
+<main class="wrap">
+<div class="board" id="board"><div class="hub" id="hub"></div></div>
+<aside class="side">
+<section class="panel"><h2>Players</h2><div id="players"></div></section>
+<section class="panel"><h2>Subjects</h2><div class="legend" id="legend"></div></section>
+<section class="panel"><h2>How to play</h2><ul class="quick">
+<li>Roll the die and move either way around the board.</li>
+<li>Answer a question in the color you land on. Right: roll again. Wrong: next player.</li>
+<li>Answer right on a star square to win that subject's seal.</li>
+<li>Collect seals in different subjects. First to reach the goal wins.</li>
+<li>Space or Esc skips the host, R repeats the question, M mutes the host.</li>
+</ul>
+<details class="rules-full"><summary>Full rules</summary><ol class="rules">
+<li>Roll the die, then move that many squares in either direction.</li>
+<li>Answer a question in the color you land on. Right answer: roll again. Wrong: next player.</li>
+<li>Star squares are seal squares. Answer right there to win that subject's seal.</li>
+<li>Grey squares give a free roll. Microphone squares are Host's Choice: a special question from any subject.</li>
+<li>Extras (on unless you pick Classic rules): pick your level on normal squares. Easy: roll again. Medium: roll again, plus a nudge (your next roll may move one extra square). Hard: roll again, plus a lifeline token.</li>
+<li>Miss a question and the rival with the fewest seals (ties: whoever is next) can steal it for a token. Four right in a row also earns a free token. Spend tokens on 50:50, a swap, or Ask the table.</li>
+<li>Closest-number questions: the closest guess wins. The closest guess that didn't go over also earns a token. With Extras on, winning a seal ends your turn.</li>
+<li>Ask the table (once per player per game, costs a token): on three, everyone else points at an answer. Tap each answer once per person pointing at it, then see the votes as a chart. The final answer is still yours.</li>
+<li>Catch-up: if you have the fewest seals and the leader is 2 or more ahead, you get a free lifeline token at the start of your turn (once each time the leader's count goes up; 3 tokens max).</li>
+<li>The winning seal (Extras): when you land on the seal that would win you the game, first the other players pick which of your missing subjects the question comes from (you win that subject's seal). Then comes the final wager: play it safe, or bet one of your seals on one more question. Miss the wager and you lose one of your seals.</li>
+<li>Kid players always get easy questions, and rivals never pick their final subject or make them wager.</li>
+<li>Each game opens with a roll call of tonight's contestants (press Let's play to skip it) and ends with awards and a stats table. The host reads everything aloud. Space or Esc skips a line (Space never picks an answer); R repeats the question; M mutes the host.</li>
+<li id="goal">First to collect all six seals wins.</li>
+</ol></details><p class="note gqver" style="margin:10px 0 0;font-size:11px;opacity:.65">The Grand Quiz <span id="gqVersion"></span></p></section>
+</aside>
+</main>
+<div class="ov" id="qov"><div class="card" id="qcard" role="dialog" aria-modal="true" aria-label="Question"></div></div>
+<div class="ov" id="sov"><div class="card setup" role="dialog" aria-modal="true" aria-label="Game setup"><div class="qb" id="setup"></div></div></div>
+<div class="ov" id="iov"><div class="card intro" role="dialog" aria-modal="true" aria-label="Tonight's contestants"><div class="rollcall" id="intro"></div></div></div>
+<div class="ov" id="wov"><div class="card" role="dialog" aria-modal="true" aria-label="Winner"><div class="winner" id="win"></div></div></div>
+<div class="cap" id="cap" role="status"><span class="host"><svg class="ic" aria-hidden="true"><use href="#mic"/></svg></span><p id="capt"></p><button id="capRep">Repeat</button><button id="capSkip">Skip</button></div>
+<div id="sr" class="sr-only" role="status" aria-live="polite" aria-atomic="true"></div>

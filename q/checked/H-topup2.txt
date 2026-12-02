@@ -1,0 +1,13 @@
+mc|1|Ancient world|Ancient Egyptians made paper-like sheets from which plant?|Papyrus|Cotton|Bamboo|Seaweed|The English word paper comes from the Greek name for this plant.
+mc|2|Revolutions|Which U.S. document begins with the words We the People?|The Constitution|The Declaration of Independence|The Bill of Rights|The Mayflower Compact|Delegates wrote it in Philadelphia in the summer of 1787.
+mc|3|Inventions|Who invented the cotton gin in 1793?|Eli Whitney|Samuel Morse|Robert Fulton|Cyrus McCormick|His machine pulled seeds from cotton far faster than people could by hand.
+mc|2|Everyday life in the past|What was the main public square of an ancient Roman city called?|The Forum|The Agora|The Acropolis|The Colosseum|Romans gathered in the Forum for markets, speeches and law courts.
+mc|1|Medieval|What were medieval contests called where two knights charged at each other with lances?|Jousting|Fencing|Archery|Wrestling|Jousts were a favorite sport at medieval fairs and royal festivals.
+mc|2|20th century|Which American scientist developed the first successful polio vaccine in the 1950s?|Jonas Salk|Louis Pasteur|Alexander Fleming|Edward Jenner|A huge 1954 trial of the vaccine involved more than a million children.
+mc|2|Inventions|What did Louis Braille invent as a teenager in France?|A raised-dot reading system|A hearing aid|A pair of spectacles|A walking cane|He lost his sight after a childhood accident and created his system at about fifteen.
+mc|3|Exploration|Which Dutch explorer gave his name to an island south of Australia?|Abel Tasman|Willem Barentsz|Henry Hudson|Jan van Riebeeck|He sighted Tasmania in 1642 and later reached New Zealand.
+tf|2|Ancient world|The Great Wall of China can be seen from space with the naked eye.|False||||Astronauts say it is far too narrow to pick out from orbit without help.
+tf|3|Everyday life in the past|Most people in medieval Europe ate their meals with forks.|False||||Forks only became common in Europe in the 1600s and 1700s, and before that people used knives, spoons and fingers.
+closest|2|Inventions|In what year did the Wright brothers make their first powered flight?|1903||||The flight at Kitty Hawk, North Carolina, lasted only twelve seconds.
+first|1|Leaders and empires|Which came first: the Roman Empire or the Inca Empire?|the Roman Empire|the Inca Empire|||Rome's empire began in 27 BC, while the Inca Empire rose in the 1400s.
+odd|3|Exploration|Odd one out: which doesn't belong?|David Livingstone|Hernan Cortes|Francisco Pizarro|Vasco Nunez de Balboa|Cortes, Pizarro and Balboa were Spanish explorers in the Americas, while Livingstone was a Scottish explorer of Africa.

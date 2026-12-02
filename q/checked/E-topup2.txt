@@ -1,0 +1,4 @@
+mc|1|Animation|In Disney's The Jungle Book, what is the name of the boy raised by wolves?|Mowgli|Tarzan|Simba|Aladdin|The story is based on tales by the writer Rudyard Kipling.
+mc|2|Animation|In the Pixar film Wall-E, what is the little robot's job?|Cleaning up rubbish|Delivering mail|Watering plants|Flying spaceships|The name stands for Waste Allocation Load Lifter, Earth-Class.
+mc|2|Video games|In the first Super Mario Bros. game, what do you jump onto at the end of a level?|A flagpole|A castle door|A warp pipe|A giant mushroom|Grabbing the flagpole near the top earns the most points.
+ladder|2|Instruments and genres|I have metal reeds inside a small box ~ You make notes by blowing and sucking air through me ~ I am also known as a mouth organ ~ I am small enough to fit in a pocket|Harmonica|Accordion|Kazoo|Recorder|Blues players often call the harmonica a harp.

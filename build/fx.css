@@ -1,0 +1,410 @@
+
+/* ===== FX layer (fx.css + fx.js) =====
+   Look: "game-show tabletop" - deep jewel-toned stage behind a bright printed board.
+   Motion rules: everything is transform/opacity; one particle canvas (#fx-canvas);
+   big moments get a short anticipation -> hit -> settle; reading moments stay calm.
+   prefers-reduced-motion: the base reset in head.html kills CSS animation; fx.js also
+   cuts particles to a token amount and skips shakes, sweeps and fireworks loops. */
+:root{--fx-gold:#ffc83a;--fx-hot:#ff3d7f;--fx-stage1:light-dark(#4a1f6e,#120a1c);--fx-stage2:light-dark(#7a2a63,#24112b);--fx-stage3:light-dark(#1d2f7a,#0d1430)}
+body{background:var(--fx-stage1);background-image:radial-gradient(120% 80% at 15% -10%,var(--fx-stage2),transparent 60%),radial-gradient(90% 70% at 100% 100%,var(--fx-stage3),transparent 65%)}
+/* drifting colour lights behind everything (slow, low contrast, never behind text directly) */
+body::before{content:"";position:fixed;inset:-20vmax;z-index:-1;pointer-events:none;opacity:.42;
+  background:radial-gradient(22vmax 22vmax at 20% 30%,#1b8ac2,transparent 70%),radial-gradient(20vmax 20vmax at 80% 20%,#df3f78,transparent 70%),radial-gradient(24vmax 24vmax at 70% 80%,#8752cf,transparent 70%),radial-gradient(18vmax 18vmax at 25% 85%,#e8701d,transparent 70%),radial-gradient(16vmax 16vmax at 50% 50%,#24944f,transparent 70%);
+  animation:fxDrift 46s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.10;
+  opacity:.05;background:repeating-conic-gradient(from 0deg at 50% 120%,#fff 0 4deg,transparent 4deg 12deg)}
+@keyframes fxDrift{0%{transform:translate3d(0,0,0) rotate(0)}50%{transform:translate3d(3vmax,-2vmax,0) rotate(8deg)}100%{transform:translate3d(-3vmax,2vmax,0) rotate(-6deg)}}
+@keyframes fxRays{to{transform:rotate(360deg)}}
+
+/* title: chunky sticker type with a colour drop and a travelling shine */
+h1{color:#fff8ec;text-shadow:0 3px 0 var(--fx-hot),0 6px 0 #5b2bb0,0 10px 18px rgba(0,0,0,.45);letter-spacing:1px}
+h1 small{text-shadow:none;color:#ffe3b0}
+.top .btn.lite{background:rgba(255,255,255,.16);box-shadow:inset 0 0 0 2px rgba(255,255,255,.25)}
+.top .btn.lite:hover{background:rgba(255,255,255,.26)}
+
+/* board: thicker printed frame with a multi-colour rim */
+.board{box-shadow:0 0 0 5px #fff8ec,0 0 0 9px var(--fx-hot),0 0 0 13px #5b2bb0,0 26px 60px rgba(0,0,0,.55),0 0 80px rgba(255,61,127,.25)}
+.tile{transition:transform .18s cubic-bezier(.3,1.6,.5,1),filter .18s}
+.tile .ic{filter:drop-shadow(0 2px 0 rgba(0,0,0,.25))}
+.tile.target{outline:3px solid #fff;box-shadow:0 0 0 3px var(--ink),0 0 22px 6px color-mix(in srgb,var(--c,#fff) 70%,#fff),inset 0 -3px 0 rgba(0,0,0,.18);animation:fxTarget .7s ease-in-out infinite alternate}
+@keyframes fxTarget{from{transform:scale(1.02)}to{transform:scale(1.14);filter:brightness(1.15)}}
+.tile.target:hover{filter:brightness(1.25)}
+.tile.seal .ic{animation:fxTwinkle 3.2s ease-in-out infinite}
+.tile.seal:nth-child(2n) .ic{animation-delay:-1.6s}
+@keyframes fxTwinkle{0%,80%,100%{transform:scale(1) rotate(0)}88%{transform:scale(1.18) rotate(12deg)}}
+/* Host's Choice: rotating rainbow + light sweep */
+.tile.hc{overflow:hidden}
+.tile.hc::after{content:"";position:absolute;inset:-40%;background:linear-gradient(105deg,transparent 40%,rgba(255,255,255,.75) 50%,transparent 60%);transform:translateX(-120%);animation:fxShine 2.8s ease-in-out infinite;pointer-events:none}
+@keyframes fxShine{0%,55%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+/* landing glow */
+.tile.fx-land{z-index:3;animation:fxLand .8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes fxLand{0%{transform:scale(1);box-shadow:0 0 0 0 #fff}30%{transform:scale(1.28);box-shadow:0 0 0 6px #fff,0 0 30px 12px var(--c,#fff)}100%{transform:scale(1);box-shadow:0 0 0 0 transparent}}
+.tile.cur{outline:3px solid #fff;outline-offset:0;box-shadow:0 0 0 5px var(--ink),inset 0 -3px 0 rgba(0,0,0,.18)}
+/* pawns: chunkier, glossy; hop on each step */
+.pawn{background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.7),transparent 40%),var(--pc);border-width:2.5px;box-shadow:0 3px 0 rgba(0,0,0,.35),0 4px 6px rgba(0,0,0,.35)}
+.pawn.fx-hop{animation:fxHop .26s cubic-bezier(.3,.7,.4,1)}
+@keyframes fxHop{0%{transform:translateY(0) scale(1.15,.8)}45%{transform:translateY(-70%) scale(.9,1.12)}80%{transform:translateY(0) scale(1.18,.82)}100%{transform:none}}
+
+/* hub */
+.hub{background:radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--fx-gold) 22%,transparent),transparent 65%)}
+.who{font-size:clamp(19px,3.4vw,30px)}
+.who .dot{width:22px;height:22px;box-shadow:0 0 0 3px color-mix(in srgb,var(--pc) 35%,transparent),0 2px 4px rgba(0,0,0,.4)}
+.die{position:relative;background:linear-gradient(160deg,#fff,#fff3dc);box-shadow:0 7px 0 #d8b98f,0 12px 22px rgba(0,0,0,.3),inset 0 -4px 0 rgba(0,0,0,.06)}
+.die i.on{background:radial-gradient(circle at 40% 35%,#6b3a5e,#1d0f19)}
+.die:not(:disabled){animation:fxBob 1.4s ease-in-out infinite}
+.die:not(:disabled):hover{transform:translateY(-3px) rotate(-4deg)}
+@keyframes fxBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-6px) rotate(-3deg)}}
+.die.spin{animation:fxTumble .42s linear infinite}
+@keyframes fxTumble{0%{transform:translate(0,0) rotate(0) scale(1)}25%{transform:translate(-8px,-14px) rotate(95deg) scale(1.08)}50%{transform:translate(0,-4px) rotate(185deg) scale(.96)}75%{transform:translate(8px,-14px) rotate(275deg) scale(1.08)}100%{transform:translate(0,0) rotate(360deg) scale(1)}}
+.die.fx-settle{animation:fxSettle .5s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fxSettle{0%{transform:translateY(-16px) rotate(-25deg) scale(1.15)}55%{transform:translateY(2px) rotate(6deg) scale(.95,1.05)}100%{transform:none}}
+.fx-rollnum{position:absolute;left:50%;top:-8px;transform:translate(-50%,-50%);font:700 34px/1 Fredoka,sans-serif;color:var(--fx-gold);-webkit-text-stroke:2px #2b1b27;paint-order:stroke;pointer-events:none;animation:fxNum 1.1s ease-out forwards}
+@keyframes fxNum{0%{opacity:0;transform:translate(-50%,0) scale(.4)}25%{opacity:1;transform:translate(-50%,-60%) scale(1.3)}70%{opacity:1;transform:translate(-50%,-80%) scale(1)}100%{opacity:0;transform:translate(-50%,-120%) scale(1)}}
+.hub .btn{box-shadow:0 4px 0 rgba(0,0,0,.25);transition:transform .12s}
+.hub .btn:hover{transform:translateY(-2px)}.hub .btn:active{transform:translateY(2px);box-shadow:0 1px 0 rgba(0,0,0,.25)}
+#rollBtn{background:linear-gradient(180deg,#ff5c8f,#e2306c);color:#fff;font-size:17px;min-height:50px;padding:0 26px}
+
+/* players panel */
+.panel h2{display:flex;align-items:center;gap:8px}
+.panel h2::before{content:"";width:10px;height:22px;border-radius:4px;background:linear-gradient(var(--fx-hot),#5b2bb0)}
+.pl{position:relative;transition:transform .25s}
+.pl.now{border-color:var(--pc,var(--ink));background:color-mix(in srgb,var(--pc,#888) 16%,transparent);box-shadow:0 0 0 3px color-mix(in srgb,var(--pc,#888) 25%,transparent);transform:scale(1.02)}
+.pl.now::before{content:"";position:absolute;left:-6px;top:50%;width:0;height:0;border:8px solid transparent;border-left-color:var(--pc,var(--ink));transform:translateY(-50%);animation:fxPoint .8s ease-in-out infinite alternate}
+@keyframes fxPoint{to{transform:translate(4px,-50%)}}
+.sl.got{box-shadow:0 2px 0 rgba(0,0,0,.2),0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
+.sl.fx-new{animation:fxStampSm .7s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fxStampSm{0%{transform:scale(2.6) rotate(-30deg);opacity:0}60%{transform:scale(.9) rotate(4deg);opacity:1}100%{transform:none}}
+/* streak flame: pure CSS teardrop */
+.fx-flame{display:inline-flex;align-items:center;gap:2px;margin-left:6px;font:800 13px Nunito,system-ui,"Segoe UI",Arial,sans-serif;color:#ff7a1a;vertical-align:middle}
+.fx-flame i{display:inline-block;width:12px;height:16px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 75%,#fff6a0 0 20%,#ffb703 35%,#ff5a1a 70%,#d81e2c);transform-origin:50% 100%;animation:fxFlick .35s ease-in-out infinite alternate;box-shadow:0 0 8px #ff7a1a}
+.fx-flame.big i{width:15px;height:20px}
+.fx-flame.pop{animation:fxStampSm .6s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fxFlick{from{transform:scale(1,1) rotate(-4deg)}to{transform:scale(.92,1.12) rotate(4deg)}}
+
+/* question card */
+#qov{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--fx-c,#5b2bb0) 35%,rgba(18,8,18,.55)),rgba(10,4,14,.78))}
+#qcard{box-shadow:0 0 0 4px #fff8ec,0 0 0 8px var(--c,#888),0 30px 80px rgba(0,0,0,.6),0 0 60px color-mix(in srgb,var(--c,#888) 55%,transparent);transform-origin:50% 0}
+.qh{position:relative;overflow:hidden;font-size:20px;padding:16px 20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 14px,transparent 14px 28px),var(--c);text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.qh .ic{width:30px;height:30px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
+.qh::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
+#qcard.fx-in{animation:fxCardIn .55s cubic-bezier(.2,1.3,.4,1)}
+#qcard.fx-in .qh::after{animation:fxShine 1s .25s ease-out 1 both}
+@keyframes fxCardIn{0%{opacity:0;transform:perspective(900px) rotateX(-75deg) scale(.7) translateY(-30px)}60%{opacity:1;transform:perspective(900px) rotateX(8deg) scale(1.02)}100%{transform:perspective(900px) rotateX(0) scale(1)}}
+#qcard.fx-hc .qh{background:repeating-linear-gradient(135deg,rgba(255,255,255,.14) 0 14px,transparent 14px 28px),linear-gradient(90deg,#1b8ac2,#df3f78,#c88a07,#8752cf,#24944f,#e8701d);background-size:auto,300% 100%;animation:fxHue 4s linear infinite}
+@keyframes fxHue{to{background-position:0 0,300% 0}}
+.qt{font-size:clamp(21px,3.2vw,26px);line-height:1.28}
+.opt{position:relative;font-size:18px;min-height:56px;border-width:3px;background:color-mix(in srgb,var(--paper) 92%,var(--c,#888));box-shadow:0 4px 0 color-mix(in srgb,var(--line) 85%,#000 10%);transition:transform .14s cubic-bezier(.3,1.6,.5,1),box-shadow .14s,border-color .14s,background .2s,opacity .3s}
+.opt kbd{width:30px;height:30px;font-size:15px;background:var(--c,#888);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.opt:hover:not(:disabled){border-color:var(--c,var(--ink));transform:translateY(-2px);box-shadow:0 6px 0 color-mix(in srgb,var(--c,#888) 55%,#000 10%)}
+.opt:active:not(:disabled){transform:translateY(3px) scale(.985);box-shadow:0 1px 0 color-mix(in srgb,var(--c,#888) 55%,#000 10%)}
+#qcard.fx-fresh .opt{animation:fxOptIn .42s cubic-bezier(.2,1.4,.4,1) both}
+#qcard.fx-fresh .opt:nth-child(2){animation-delay:.07s}#qcard.fx-fresh .opt:nth-child(3){animation-delay:.14s}#qcard.fx-fresh .opt:nth-child(4){animation-delay:.21s}
+@keyframes fxOptIn{from{opacity:0;transform:translateX(-24px) scale(.96)}}
+.opt.right{box-shadow:0 0 0 4px color-mix(in srgb,var(--ok) 35%,transparent),0 0 24px color-mix(in srgb,var(--ok) 60%,transparent);animation:fxRight .5s cubic-bezier(.2,1.6,.4,1)}
+.opt.right kbd,.opt.wrong kbd{background:rgba(255,255,255,.25)}
+@keyframes fxRight{0%{transform:scale(.96)}50%{transform:scale(1.05)}100%{transform:none}}
+.opt.wrong,.opt.tried{animation:fxShake .45s ease-in-out}
+#qcard.fx-bad .opt:not(.right):not(.wrong){opacity:.45}
+#qcard.fx-shake{animation:fxShake .45s ease-in-out}
+@keyframes fxShake{0%,100%{transform:none}20%{transform:translateX(-9px) rotate(-.6deg)}40%{transform:translateX(8px) rotate(.5deg)}60%{transform:translateX(-5px)}80%{transform:translateX(3px)}}
+#qcard.fx-good{animation:fxGood .7s ease-out}
+@keyframes fxGood{0%{filter:brightness(1)}25%{filter:brightness(1.12)}100%{filter:none}}
+.verdict{font-size:22px}
+.verdict:not(:empty){animation:fxVerdict .45s cubic-bezier(.2,1.6,.4,1)}
+@keyframes fxVerdict{from{opacity:0;transform:scale(.6)}}
+.ans{font-size:22px;animation:fxVerdict .4s cubic-bezier(.2,1.6,.4,1)}
+.qb .btn:not(.alt){background:linear-gradient(180deg,color-mix(in srgb,var(--c,#2b1b27) 80%,#fff),var(--c,#2b1b27));color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c,#2b1b27) 60%,#000)}
+.qb .btn{transition:transform .12s}.qb .btn:active{transform:translateY(3px)}
+.pick .btn{transition:transform .15s cubic-bezier(.3,1.6,.5,1)}.pick .btn:hover{transform:translateY(-3px) scale(1.03)}
+/* list timer urgency */
+.timer{height:14px;box-shadow:inset 0 2px 3px rgba(0,0,0,.15)}
+.timer i{background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff))}
+.timer.fx-urgent{animation:fxThrob .5s ease-in-out infinite alternate}
+.timer.fx-urgent i{background:linear-gradient(90deg,#ff2a3d,#ff9a3d)}
+.timer.fx-urgent+.note{color:var(--bad);font-weight:800}
+@keyframes fxThrob{to{transform:scaleY(1.5);box-shadow:0 0 14px #ff2a3d}}
+
+/* caption bar */
+.cap{background:linear-gradient(135deg,#2a1433,#1a0f24);box-shadow:0 0 0 2px rgba(255,200,58,.35),0 14px 40px rgba(0,0,0,.55)}
+.cap p{font-size:18px}
+.cap .host{box-shadow:0 0 0 3px rgba(255,200,58,.3)}
+
+/* turn banner sweep + toast */
+#fx-banner{position:fixed;left:0;right:0;top:34%;z-index:45;pointer-events:none;display:flex;justify-content:center;opacity:0}
+#fx-banner .bn{background:linear-gradient(90deg,transparent,var(--pc,#ff3d7f) 12%,var(--pc,#ff3d7f) 88%,transparent);width:100%;padding:16px 0;text-align:center;font:700 clamp(30px,6vw,56px)/1 Fredoka,sans-serif;color:#fff;text-shadow:0 3px 0 rgba(0,0,0,.35),0 0 20px rgba(0,0,0,.25);-webkit-text-stroke:1.5px rgba(0,0,0,.25);box-shadow:0 10px 30px rgba(0,0,0,.35)}
+#fx-banner .bn small{display:block;font:800 15px Nunito,system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:3px;opacity:.9;margin-bottom:4px;-webkit-text-stroke:0}
+#fx-banner.go{animation:fxBanFade 1.2s ease-in-out}
+#fx-banner.go .bn{animation:fxBanSweep 1.2s cubic-bezier(.6,0,.4,1)}
+@keyframes fxBanFade{0%,100%{opacity:0}12%,85%{opacity:1}}
+@keyframes fxBanSweep{0%{transform:translateX(-100%) skewX(-12deg)}22%{transform:translateX(0) skewX(0)}78%{transform:translateX(0)}100%{transform:translateX(100%) skewX(12deg)}}
+#fx-toast{position:fixed;left:50%;top:16px;z-index:46;pointer-events:none;transform:translateX(-50%);opacity:0;padding:10px 22px;border-radius:999px;background:linear-gradient(90deg,#ff3d7f,#ff9a1a);color:#fff;font:700 22px Fredoka,sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.4),0 0 0 3px #fff8ec;white-space:nowrap}
+#fx-toast.go{animation:fxToast 1.8s cubic-bezier(.2,1.4,.4,1)}
+@keyframes fxToast{0%{opacity:0;transform:translate(-50%,-30px) scale(.6)}15%{opacity:1;transform:translate(-50%,0) scale(1.08)}25%{transform:translate(-50%,0) scale(1)}85%{opacity:1}100%{opacity:0;transform:translate(-50%,-10px)}}
+
+/* seal celebration */
+#fx-seal{position:fixed;inset:0;z-index:47;pointer-events:none;display:none;place-items:center;align-content:center;gap:14px}
+#fx-seal.go{display:grid;animation:fxBanFade 2.2s ease-in-out}
+#fx-seal::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,color-mix(in srgb,var(--c) 55%,rgba(10,4,14,.7)),rgba(10,4,14,.88) 65%)}
+#fx-seal .rays{position:absolute;width:min(80vmin,560px);aspect-ratio:1;border-radius:50%;background:repeating-conic-gradient(color-mix(in srgb,var(--c) 70%,#fff) 0 9deg,transparent 9deg 22deg);-webkit-mask:radial-gradient(circle,#000 20%,transparent 70%);mask:radial-gradient(circle,#000 20%,transparent 70%);animation:fxRays 9s linear infinite;opacity:.8}
+#fx-seal .badge{position:relative;width:min(40vmin,220px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;color:#fff;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.5),transparent 45%),var(--c);box-shadow:0 0 0 8px #fff8ec,0 0 0 14px var(--fx-gold),0 0 0 18px #fff8ec,0 20px 50px rgba(0,0,0,.5);animation:fxStamp .7s cubic-bezier(.2,1.5,.4,1) both}
+#fx-seal .badge svg{width:52%;height:52%;filter:drop-shadow(0 4px 0 rgba(0,0,0,.25))}
+#fx-seal .lbl{position:relative;font:700 clamp(28px,6vw,52px)/1.05 Fredoka,sans-serif;color:#fff;text-align:center;text-shadow:0 3px 0 var(--c),0 6px 0 rgba(0,0,0,.35);animation:fxVerdict .5s .25s cubic-bezier(.2,1.6,.4,1) both;padding:0 12px}
+#fx-seal .lbl small{display:block;font:800 16px Nunito,system-ui,"Segoe UI",Arial,sans-serif;letter-spacing:3px;text-shadow:0 2px 0 rgba(0,0,0,.4)}
+@keyframes fxStamp{0%{transform:scale(3.2) rotate(-35deg);opacity:0}55%{transform:scale(.88) rotate(6deg);opacity:1}75%{transform:scale(1.06) rotate(-2deg)}100%{transform:none}}
+body.fx-thud .wrap{animation:fxThud .35s ease-out}
+@keyframes fxThud{30%{transform:translateY(5px)}}
+
+/* winner */
+#wov{background:radial-gradient(circle at 50% 40%,rgba(91,43,176,.7),rgba(10,4,14,.9))}
+#wov::before{content:"";position:fixed;left:50%;top:45%;width:170vmax;height:170vmax;margin:-85vmax 0 0 -85vmax;background:repeating-conic-gradient(rgba(255,200,58,.12) 0 8deg,transparent 8deg 20deg);animation:fxRays 30s linear infinite;pointer-events:none}
+#wov .card{position:relative;box-shadow:0 0 0 5px #fff8ec,0 0 0 10px var(--fx-gold),0 0 90px rgba(255,200,58,.55),0 30px 80px rgba(0,0,0,.6)}
+#wov.on .card{animation:fxCardIn .7s cubic-bezier(.2,1.3,.4,1)}
+.winner>.ic{animation:fxSpinStar 2.4s ease-in-out infinite;filter:drop-shadow(0 0 12px #ffb703)}
+@keyframes fxSpinStar{0%,100%{transform:rotate(-10deg) scale(1)}50%{transform:rotate(10deg) scale(1.2)}}
+.winner .big{font-size:clamp(36px,7vw,58px);text-shadow:0 3px 0 rgba(0,0,0,.18);animation:fxWinTxt 1.2s .2s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes fxWinTxt{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.12);opacity:1}100%{transform:none}}
+.winner .sl{width:36px;height:36px;border-radius:10px}.winner .sl .ic{width:22px;height:22px}
+#wov.on .winner .sl.got{animation:fxStampSm .6s cubic-bezier(.2,1.6,.4,1) both}
+#wov.on .winner .sl:nth-child(2){animation-delay:.5s}#wov.on .winner .sl:nth-child(3){animation-delay:.6s}#wov.on .winner .sl:nth-child(4){animation-delay:.7s}#wov.on .winner .sl:nth-child(5){animation-delay:.8s}#wov.on .winner .sl:nth-child(6){animation-delay:.9s}
+#wov.on .winner .sl:nth-child(1){animation-delay:.4s}
+
+/* setup card */
+.setup h2{background:linear-gradient(90deg,var(--fx-hot),#5b2bb0);-webkit-background-clip:text;background-clip:text;color:transparent}
+#sov .card{box-shadow:0 0 0 4px #fff8ec,0 0 0 8px var(--fx-hot),0 30px 70px rgba(0,0,0,.5)}
+#startBtn{background:linear-gradient(180deg,#ff5c8f,#e2306c);color:#fff;min-height:52px;font-size:18px;padding:0 28px;box-shadow:0 4px 0 #a51d4c}
+
+#fx-canvas{position:fixed;inset:0;width:100vw;height:100vh;z-index:60;pointer-events:none}
+@media(prefers-reduced-motion:reduce){body::before,body::after{animation:none}#fx-banner.go,#fx-seal.go,#fx-toast.go{animation:none!important;opacity:1}}
+
+/* ===== round 2 ===== */
+/* overlays taller than the screen: keep the top reachable (centred-overflow clipped it) */
+.ov.on{align-items:start}
+.ov>.card{margin-block:auto}
+
+/* settings gear (bottom-left; lifts above the caption bar while it is showing) */
+#fx-gear{position:fixed;left:12px;bottom:12px;z-index:55;font:15px/1.35 Nunito,system-ui,sans-serif;transition:bottom .25s}
+body:has(#cap.on) #fx-gear{bottom:86px}
+.fx-gbtn{width:46px;height:46px;border-radius:50%;border:0;display:grid;place-items:center;cursor:pointer;color:#fff8ec;background:linear-gradient(160deg,#5b2bb0,#2a1433);box-shadow:0 0 0 2px rgba(255,200,58,.55),0 6px 16px rgba(0,0,0,.45);transition:transform .25s cubic-bezier(.3,1.6,.5,1)}
+.fx-gbtn svg{width:26px;height:26px}
+.fx-gbtn:hover{transform:rotate(45deg) scale(1.06)}
+#fx-gear.open .fx-gbtn{transform:rotate(90deg)}
+.fx-gbtn:focus-visible,.fx-gpanel :focus-visible{outline:3px solid #ffb703;outline-offset:2px}
+.fx-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fx-gpanel{position:absolute;left:0;bottom:56px;width:min(300px,calc(100vw - 24px));box-sizing:border-box;padding:14px 16px 16px;border-radius:18px;background:#fff8ec;color:#2b1b27;box-shadow:0 0 0 3px #ffc83a,0 18px 40px rgba(0,0,0,.5);animation:fxVerdict .25s cubic-bezier(.2,1.5,.4,1);transform-origin:0 100%}
+.fx-gpanel[hidden]{display:none}
+.fx-gpanel h3{margin:0 0 8px;font:700 18px Fredoka,Nunito,sans-serif}
+.fx-seg{display:flex;gap:6px;margin-bottom:12px}
+.fx-seg button{flex:1;min-height:40px;border-radius:999px;border:2px solid #e6d3bf;background:#fff;color:#2b1b27;font:800 14px Nunito,sans-serif;cursor:pointer}
+.fx-seg button[aria-checked="true"]{background:#2b1b27;border-color:#2b1b27;color:#fff}
+.fx-row{display:flex;justify-content:space-between;font-weight:800;font-size:14px}
+#fx-vol{width:100%;accent-color:#e2306c;margin:6px 0 4px;height:28px}
+.fx-note{margin:2px 0 6px;font-size:13px;color:#a51d4c;font-weight:700}
+.fx-test{min-height:36px;border-radius:999px;border:2px solid #e6d3bf;background:#fff;color:#2b1b27;font:800 13px Nunito,sans-serif;padding:0 14px;cursor:pointer;margin-bottom:12px}
+.fx-chk{display:flex;gap:10px;align-items:flex-start;font-weight:800;font-size:14px;cursor:pointer}
+.fx-chk input{width:22px;height:22px;accent-color:#e2306c;flex:none;margin:1px 0 0}
+.fx-chk small{display:block;font-weight:600;color:#6b5866;font-size:12.5px}
+
+/* effects intensity: Calm keeps entrances but drops loops/drift; Off stops fx motion entirely */
+body.fx-calm::before,body.fx-off::before{animation:none}
+body.fx-calm .tile.target,body.fx-calm .die:not(:disabled),body.fx-calm .tile.seal .ic,body.fx-calm .tile.hc::after,body.fx-calm #fx-seal .rays,body.fx-calm #wov::before,body.fx-calm .pl.now::before,body.fx-calm .fx-flame i,body.fx-calm .winner>.ic,body.fx-calm #qcard.fx-hc .qh{animation:none}
+body.fx-off *,body.fx-off *::before,body.fx-off *::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+body.fx-off #fx-banner.go,body.fx-off #fx-toast.go{opacity:1}
+body.fx-off #fx-seal .rays{display:none}
+
+/* colour-blind helper: patterns per subject, icons in empty seal slots, initials on pawns, tick/cross on answers */
+body.fx-cb .tile::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:var(--fx-pat,none);opacity:.32}
+body.fx-cb .tile>.ic{position:relative}
+body.fx-cb [style*="#1b8ac2"]{--fx-pat:radial-gradient(circle,#fff 1.4px,transparent 1.8px) 0 0/7px 7px}
+body.fx-cb [style*="#df3f78"]{--fx-pat:repeating-linear-gradient(45deg,#fff 0 2px,transparent 2px 7px)}
+body.fx-cb [style*="#c88a07"]{--fx-pat:repeating-linear-gradient(0deg,#fff 0 2px,transparent 2px 7px)}
+body.fx-cb [style*="#8752cf"]{--fx-pat:repeating-linear-gradient(-45deg,#fff 0 2px,transparent 2px 7px)}
+body.fx-cb [style*="#24944f"]{--fx-pat:linear-gradient(#fff 0 2px,transparent 2px) 0 0/8px 8px,linear-gradient(90deg,#fff 0 2px,transparent 2px) 0 0/8px 8px}
+body.fx-cb [style*="#e8701d"]{--fx-pat:repeating-linear-gradient(90deg,#fff 0 2px,transparent 2px 7px)}
+body.fx-cb .dir .sw{position:relative;overflow:hidden}
+body.fx-cb .dir .sw::before{content:"";position:absolute;inset:0;background:var(--fx-pat,none);opacity:.55}
+body.fx-cb .dir .sw[style*="#1b8ac2"]{--fx-pat:radial-gradient(circle,#fff 1.2px,transparent 1.6px) 0 0/5px 5px}
+.fx-cbi{display:none}
+body.fx-cb .sl:not(.got) .fx-cbi{display:block;color:var(--c);opacity:.75}
+body.fx-cb .pawn{display:grid;place-items:center;container-type:inline-size}
+body.fx-cb .pawn[data-n]:empty::after{content:attr(data-n);font:900 55cqi/1 Nunito,sans-serif;color:#fff;text-shadow:0 0 2px #000,0 0 2px #000}
+body.fx-cb .opt.right::after,body.fx-cb .opt.wrong::after,body.fx-cb .opt.tried::after{position:absolute;right:14px;top:50%;transform:translateY(-50%);font:900 22px/1 Nunito,sans-serif}
+body.fx-cb .opt.right::after{content:"\2713"}
+body.fx-cb .opt.wrong::after,body.fx-cb .opt.tried::after{content:"\2717"}
+body.fx-cb .fx-bar-win::after{content:"\2605";margin-left:6px}
+
+/* ===== new screens: show-style entrances ===== */
+.fx-show-in{animation:fxCardIn .65s cubic-bezier(.2,1.3,.4,1)}
+.fx-roll{animation:fxRollIn .5s calc(var(--fx-i,0)*var(--fx-step,.25s) + .2s) cubic-bezier(.2,1.5,.4,1) both}
+@keyframes fxRollIn{0%{opacity:0;transform:translateX(-40px) scale(.8)}60%{opacity:1;transform:translateX(6px) scale(1.04)}100%{transform:none}}
+.fx-called{animation:fxCalled .7s cubic-bezier(.2,1.6,.4,1);box-shadow:0 0 0 3px #ffc83a,0 0 24px rgba(255,200,58,.6)!important;border-radius:12px}
+@keyframes fxCalled{0%{transform:scale(1)}40%{transform:scale(1.08)}100%{transform:none}}
+/* roll call: spotlight beams behind the card */
+#iov.on::before{content:"";position:fixed;inset:0;pointer-events:none;background:conic-gradient(from 200deg at 20% -10%,transparent 0 8deg,rgba(255,240,200,.16) 10deg 16deg,transparent 18deg),conic-gradient(from 140deg at 80% -10%,transparent 0 8deg,rgba(255,240,200,.16) 10deg 16deg,transparent 18deg);animation:fxBeams 6s ease-in-out infinite alternate}
+@keyframes fxBeams{from{opacity:.6;transform:rotate(-2deg)}to{opacity:1;transform:rotate(2deg)}}
+/* awards: each card stamps in after a drum roll */
+.fx-award{animation:fxAward .7s calc(var(--fx-lead,1s) + var(--fx-i,0)*var(--fx-step,.5s)) cubic-bezier(.2,1.5,.4,1) both}
+@keyframes fxAward{0%{opacity:0;transform:scale(2.2) rotate(-8deg)}55%{opacity:1;transform:scale(.92) rotate(2deg)}75%{transform:scale(1.04)}100%{transform:none}}
+#wov .awards.fx-scr-awards .aw{box-shadow:0 0 0 2px #fff8ec,0 0 16px color-mix(in srgb,var(--pc,#ffc83a) 50%,transparent)}
+.fx-scr-awards .card{box-shadow:0 0 0 5px #fff8ec,0 0 0 10px var(--fx-gold),0 0 90px rgba(255,200,58,.5),0 30px 80px rgba(0,0,0,.6)}
+/* ask the table: bars grow in; tension shimmer before the reveal; winner bar glows */
+.fx-bar{transform-origin:0 50%;animation:fxBar .7s calc(var(--fx-i,0)*var(--fx-step,.08s)) cubic-bezier(.2,1.2,.4,1) both}
+@keyframes fxBar{from{transform:scaleX(0)}}
+.fx-table-tense{animation:fxTense .3s ease-in-out infinite alternate}
+@keyframes fxTense{to{filter:brightness(1.08) saturate(1.2)}}
+.fx-bar-win{background:linear-gradient(90deg,var(--c,#ffc83a),#ffc83a)!important;box-shadow:inset 0 0 0 2px rgba(255,255,255,.7)}
+.tbar:has(.fx-bar-win) b{color:#c88a07;transform:scale(1.25)}
+.fx-row-win{animation:fxCalled .7s cubic-bezier(.2,1.6,.4,1)}
+
+/* ===== responsive ===== */
+@media(max-width:600px){
+  #fx-gear{left:8px;bottom:8px}.fx-gbtn{width:42px;height:42px}
+  body:has(#cap.on) #fx-gear{bottom:auto;top:8px}
+  body:has(#cap.on) #fx-gear .fx-gpanel{bottom:auto;top:52px}
+  #fx-toast{font-size:17px;padding:8px 16px;max-width:calc(100vw - 24px);white-space:normal;text-align:center}
+  #fx-banner .bn{font-size:clamp(26px,8vw,40px);padding:12px 0}
+  .qh{font-size:17px;padding:12px 14px}.qt{font-size:20px}
+  .opt{font-size:16px;min-height:50px}
+  .cap p{font-size:16px}
+  .fx-rollnum{font-size:28px}
+}
+/* TV / big screen: read from across the room */
+@media(min-width:1600px) and (min-height:900px){
+  body{font-size:20px}
+  .top,.wrap{max-width:1840px}
+  .wrap{grid-template-columns:minmax(0,1fr) 500px;gap:32px}
+  .board{max-width:min(1100px,calc(100vh - 130px))}
+  h1{font-size:64px}
+  .top .btn{zoom:1.3}
+  .panel{zoom:1.4}
+  .hub{zoom:1.5}
+  #qcard{zoom:1.45}
+  #sov .card{zoom:1.2}
+  #wov .card,#iov .card{zoom:1.4}
+  .cap{zoom:1.4}
+  #fx-gear{zoom:1.35}
+  #fx-toast{font-size:34px;padding:14px 34px}
+  #fx-banner .bn{font-size:80px}
+  #fx-banner .bn small{font-size:22px}
+  #fx-seal .lbl{font-size:72px}#fx-seal .lbl small{font-size:24px}
+}
+
+.fx-bar-wait{transform:scaleX(0)!important;animation:none!important}
+#iov.on .card{position:relative}
+
+/* ===== ART layer (art.js): stage backdrop, marquee, emblem, podiums ===== */
+#art-stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:-2;pointer-events:none;display:block}
+body.art-on{background:#170a2a}
+body.art-on::before{opacity:.16}
+body.art-on::after{display:none}
+.art-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+/* light wall: four phase groups pulse (opacity only) */
+.art-w0,.art-w1,.art-w2,.art-w3{opacity:.35;animation:artWall 4s ease-in-out infinite}
+.art-w1{animation-delay:-1s}.art-w2{animation-delay:-2s}.art-w3{animation-delay:-3s}
+@keyframes artWall{0%,100%{opacity:.25}50%{opacity:.85}}
+.art-cone{transform-box:view-box;opacity:.55}
+.art-cone1{transform-origin:315px 0;animation:artSwing 9s ease-in-out infinite alternate}
+.art-cone2{transform-origin:1285px 0;animation:artSwing 11s ease-in-out infinite alternate-reverse}
+.art-cone3{transform-origin:800px 0;animation:artSwing 13s ease-in-out infinite alternate;opacity:.35}
+@keyframes artSwing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
+/* bulbs: three-phase chase */
+.art-b{opacity:.3;animation:artChase 1.2s steps(1,end) infinite}
+.art-b1{animation-delay:-.4s}.art-b2{animation-delay:-.8s}
+@keyframes artChase{0%{opacity:1}33.3%{opacity:.3}100%{opacity:.3}}
+/* marquee title */
+.art-marq{display:block;height:auto;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.art-marq text{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif}
+h1.art-h1{text-shadow:none;line-height:1}
+.art-marq-h{width:clamp(230px,30vw,440px)}
+h1.art-h1 small{margin-top:6px;padding-left:12px;font-size:14px}
+.art-marq-s{width:min(100%,560px);margin:16px auto 0;padding:0 12px;box-sizing:border-box}
+.art-glint{transform:translateX(-80px);animation:artGlint 5s ease-in-out infinite}
+@keyframes artGlint{0%,70%{transform:translateX(-80px);opacity:0}72%{opacity:.35}92%{transform:translateX(700px);opacity:.35}93%,100%{opacity:0;transform:translateX(700px)}}
+/* seal / win: gold jackpot chase */
+body.art-gold .art-b{animation-duration:.36s}
+body.art-gold .art-w0,body.art-gold .art-w1,body.art-gold .art-w2,body.art-gold .art-w3{animation:artWallGold .36s steps(2,end) infinite}
+@keyframes artWallGold{0%{opacity:1}50%{opacity:.2}}
+body.art-gold .art-wall rect:not([height="440"]){fill:#ffc83a}
+body.art-gold .art-cone{opacity:.9;animation-duration:1.6s}
+body.art-gold .art-marq{animation:artPulse .36s ease-in-out 6 alternate}
+@keyframes artPulse{to{transform:scale(1.04)}}
+/* spotlight sweep across the question card on entrance */
+.art-spot{position:fixed;inset:0;pointer-events:none;opacity:0;z-index:1;
+  background:radial-gradient(28vmax 60vmax at 50% 40%,rgba(255,246,216,.34),rgba(255,246,216,.08) 55%,transparent 72%)}
+.art-spot.go{animation:artSweep 1s cubic-bezier(.3,.7,.3,1) both}
+@keyframes artSweep{0%{opacity:0;transform:translateX(-55vw) skewX(-12deg)}25%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:translateX(0) skewX(0)}}
+#qov .card{position:relative;z-index:2}
+/* Curator emblem */
+.cap .host.art-host{background:none;width:46px;height:46px;box-shadow:0 0 0 2px rgba(255,200,58,.25),0 0 18px rgba(255,200,58,.35);border-radius:50%}
+.cap .host .art-emblem{width:46px;height:46px;display:block}
+/* glossy podiums for players */
+.pl{--pl-hi:light-dark(rgba(255,255,255,.75),rgba(255,255,255,.07));--pl-a:light-dark(#fff6e6,#3a2e47);--pl-b:light-dark(#f1e2cc,#2c2238);background:linear-gradient(180deg,var(--pl-hi),rgba(255,255,255,0) 46%),linear-gradient(180deg,var(--pl-a),var(--pl-b));box-shadow:inset 0 -4px 0 rgba(0,0,0,.08),0 3px 0 rgba(60,20,60,.12);margin-bottom:8px;border-left:6px solid var(--pc,#888)}
+.pl.now{background:linear-gradient(180deg,var(--pl-hi),rgba(255,255,255,0) 46%),linear-gradient(180deg,color-mix(in srgb,var(--pc,#888) 22%,var(--pl-a)),color-mix(in srgb,var(--pc,#888) 38%,var(--pl-b)));border-left-color:var(--pc,var(--ink))}
+/* token legibility on any category colour: thin dark ring outside the white rim */
+.pawn{box-shadow:0 0 0 1px rgba(30,10,30,.55),0 3px 0 rgba(0,0,0,.35),0 4px 6px rgba(0,0,0,.35)}
+/* board centre: six-wedge category pinwheel (the six seals to win), faint, behind die and buttons */
+.hub{background:
+ url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg fill-opacity='.2'%3E%3Cpath fill='%231b8ac2' d='M50 4A46 46 0 0 1 89.84 27L69.05 39A22 22 0 0 0 50 28Z'/%3E%3Cpath fill='%23df3f78' d='M89.84 27A46 46 0 0 1 89.84 73L69.05 61A22 22 0 0 0 69.05 39Z'/%3E%3Cpath fill='%23c88a07' d='M89.84 73A46 46 0 0 1 50 96L50 72A22 22 0 0 0 69.05 61Z'/%3E%3Cpath fill='%238752cf' d='M50 96A46 46 0 0 1 10.16 73L30.95 61A22 22 0 0 0 50 72Z'/%3E%3Cpath fill='%2324944f' d='M10.16 73A46 46 0 0 1 10.16 27L30.95 39A22 22 0 0 0 30.95 61Z'/%3E%3Cpath fill='%23e8701d' d='M10.16 27A46 46 0 0 1 50 4L50 28A22 22 0 0 0 30.95 39Z'/%3E%3C/g%3E%3Ccircle cx='50' cy='50' r='47' fill='none' stroke='%23ffc83a' stroke-opacity='.35' stroke-width='1.2'/%3E%3C/svg%3E") center/92% 92% no-repeat,
+ radial-gradient(circle at 50% 40%,color-mix(in srgb,var(--fx-gold) 22%,transparent),transparent 65%)}
+/* intensity settings */
+body.fx-calm .art-b{animation:none;opacity:.85}
+body.fx-calm .art-w0,body.fx-calm .art-w1,body.fx-calm .art-w2,body.fx-calm .art-w3,body.fx-calm .art-cone,body.fx-calm .art-glint{animation:none}
+body.fx-calm .art-marq,body.fx-calm .art-spot{animation:none!important}body.fx-calm .art-spot{opacity:0}
+/* calm: no seal rays, no flash or slam on big moments (the word still shows) */
+body.fx-calm #fx-seal .rays{display:none}
+body.fx-calm #fx-moment .fl{display:none}body.fx-calm #fx-moment.go .mw{animation:none;opacity:1}
+body.fx-off .art-b,body.fx-off .art-w0,body.fx-off .art-w1,body.fx-off .art-w2,body.fx-off .art-w3,body.fx-off .art-cone,body.fx-off .art-glint,body.fx-off .art-marq,body.fx-off .art-spot{animation:none!important}
+body.fx-off .art-b{opacity:.85}
+@media (prefers-reduced-motion:reduce){.art-b,.art-w0,.art-w1,.art-w2,.art-w3,.art-cone,.art-glint,.art-marq,.art-spot{animation:none!important}.art-b{opacity:.85}.art-spot{opacity:0}}
+@media(min-width:1600px) and (min-height:900px){.art-marq-h{width:340px}h1.art-h1 small{font-size:16px;margin-top:2px}.board{max-width:min(1100px,calc(100vh - 150px))}}
+@media(max-width:600px){.art-marq-h{width:min(62vw,260px)}h1.art-h1 small{display:none}}
+
+/* QA round: slim turn banner along the top edge (no longer over the board centre) */
+#fx-banner{top:6px;left:50%;right:auto;width:min(760px,calc(100vw - 24px));transform:translateX(-50%)}
+#fx-banner .bn{padding:6px 0 8px;font-size:clamp(22px,3vw,34px);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+#fx-banner .bn small{font-size:11px;letter-spacing:3px;margin-bottom:2px;display:inline;margin-right:12px;vertical-align:middle}
+@media(min-width:1600px) and (min-height:900px){#fx-banner .bn{font-size:44px}#fx-banner .bn small{font-size:15px}}
+/* Ask the table: counts stay hidden until the bars grow */
+.tbar b{transition:opacity .3s .25s}
+.fx-table-tense .tbar b,.tbar:has(.fx-bar-wait) b{opacity:0;transition:none}
+/* phone: keep the gear clear of the question card */
+@media(max-width:600px){body:has(#qov.on) #fx-gear:not(.open){opacity:0;pointer-events:none}}
+
+/* ===== technical-artist pass: big-moment slam (streak / steal) ===== */
+#fx-moment{position:fixed;inset:0;z-index:48;pointer-events:none;display:none;--mc:#ffc83a}
+#fx-moment.go{display:block;opacity:1}
+#fx-moment .fl{position:absolute;inset:0;background:radial-gradient(70% 50% at 50% 30%,color-mix(in srgb,var(--mc) 45%,transparent),transparent 70%);animation:fxFlash 1.2s ease-out both}
+#fx-moment .mw{position:absolute;left:0;right:0;top:20%;text-align:center;color:#fff;animation:fxSlam 1.25s cubic-bezier(.2,1.5,.4,1) both}
+#fx-moment .mw b{display:block;font:700 clamp(38px,9vw,96px)/1 Fredoka,sans-serif;letter-spacing:1px;-webkit-text-stroke:2px rgba(0,0,0,.3);text-shadow:0 4px 0 var(--mc),0 8px 0 rgba(0,0,0,.4),0 0 30px var(--mc)}
+#fx-moment.hot .mw b{background:linear-gradient(180deg,#fff6a0,#ffb703 45%,#ff5a1a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(0,0,0,.45)) drop-shadow(0 0 18px #ff7a1a)}
+#fx-moment .mw small{display:block;font:800 clamp(14px,2.4vw,22px) Nunito,sans-serif;letter-spacing:3px;margin-bottom:6px;text-shadow:0 2px 0 rgba(0,0,0,.5)}
+@keyframes fxSlam{0%{opacity:0;transform:scale(2.4)}14%{opacity:1;transform:scale(.92)}24%{transform:scale(1.04)}34%{transform:scale(1)}82%{opacity:1}100%{opacity:0;transform:translateY(-14px) scale(1)}}
+@keyframes fxFlash{0%{opacity:0}10%{opacity:1}100%{opacity:0}}
+body.fx-punch .wrap{animation:fxPunch .4s ease-out}
+@keyframes fxPunch{0%{transform:scale(1)}25%{transform:scale(1.012)}100%{transform:none}}
+@media(prefers-reduced-motion:reduce){#fx-moment.go .fl,#fx-moment.go .mw{animation:none!important;opacity:1}#fx-moment .fl{opacity:.5!important}}
+body.fx-off #fx-moment.go .mw{opacity:1}body.fx-off #fx-moment .fl{display:none}
+/* ux r3: gear Sound section (host / music / effects rows) and flagged-questions list; the panel scrolls when taller than the screen */
+.fx-gpanel{max-height:calc(100dvh - 80px);overflow-y:auto}
+.fx-snd{padding:8px 0 2px;border-top:1px solid #ecdcc8}.fx-snd:first-of-type{border-top:0}
+.fx-snd input[type=range]:disabled{opacity:.4}
+.fx-flags{margin:0 0 8px;padding-left:18px;font-size:12.5px;max-height:140px;overflow-y:auto}.fx-flags li{margin:2px 0}
+.fx-flagbtns[hidden]{display:none}
+/* ux r3 (R2): Display: TV in setup applies the big-screen layout at any size (the media queries above still cover Auto) */
+body.gq-tv{font-size:20px}
+body.gq-tv .top,body.gq-tv .wrap{max-width:1840px}
+body.gq-tv .wrap{grid-template-columns:minmax(0,1fr) 500px;gap:32px}
+body.gq-tv .board{max-width:min(1100px,calc(100vh - 130px))}
+body.gq-tv h1{font-size:64px}
+body.gq-tv .top .btn{zoom:1.3}
+body.gq-tv .panel{zoom:1.4}
+body.gq-tv .hub{zoom:1.5}
+body.gq-tv #qcard{zoom:1.45}
+body.gq-tv #sov .card{zoom:1.2}
+body.gq-tv #wov .card,body.gq-tv #iov .card{zoom:1.4}
+body.gq-tv .cap{zoom:1.4}
+body.gq-tv #fx-gear{zoom:1.35}
+body.gq-tv #fx-toast{font-size:34px;padding:14px 34px}
+body.gq-tv #fx-banner .bn{font-size:44px}body.gq-tv #fx-banner .bn small{font-size:15px} /* the slim-banner sizes, as at line ~362 */
+body.gq-tv #fx-seal .lbl{font-size:72px}body.gq-tv #fx-seal .lbl small{font-size:24px}
+body.gq-tv .art-marq-h{width:340px}body.gq-tv h1.art-h1 small{font-size:16px;margin-top:2px}body.gq-tv .board{max-width:min(1100px,calc(100vh - 150px))}
+.opt.lockin{outline:3px solid #ffc83a;outline-offset:2px}
