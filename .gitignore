@@ -21,3 +21,6 @@ node_modules/
 laptop/audio*/
 laptop/review*/
 studio/sim-*.html
+# music: raw instrument samples and decode cache are downloaded/regenerated (tools/music/fetch_samples.py)
+assets-src/
+!build/music/*.mp3

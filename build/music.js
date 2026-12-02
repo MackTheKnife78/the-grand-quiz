@@ -1,5 +1,7 @@
-/* The Grand Quiz - original procedural score (WebAudio). Every melody, progression and groove here is
-   written for this game. Cues: menu (title / roll call), bed (board play), think (question open),
+/* The Grand Quiz - original score. Default: recorded-instrument tracks (window.GQ_MUSIC_TRACKS, rendered offline
+   from CC0 instrument samples by tools/music/, embedded by build.py) played as seamless AudioBuffer loops.
+   Fallback (no tracks, a decode failure, ?music=synth or settings mode:'synth'): the procedural WebAudio score below.
+   Every melody, progression and groove here is written for this game. Cues: menu (title / roll call), bed (board play), think (question open),
    finale (winning-seal attempt / wager), winner (fanfare then victory vamp).
    Own AudioContext; fx.js's beep classifier is removed from it so music is never mistaken for game tones.
    Starts on the first user gesture. Ducks under the host (#cap.talk). Settings in localStorage 'grandquiz-music'. */
@@ -7,10 +9,15 @@
 const K='grandquiz-music';
 const safe=f=>function(...a){try{return f.apply(this,a)}catch(e){}};
 const ST=Object.assign({on:true,vol:.35},(()=>{try{return JSON.parse(localStorage.getItem(K)||'{}')||{}}catch(e){return{}}})());
-const save=()=>{try{localStorage.setItem(K,JSON.stringify({on:!!ST.on,vol:+ST.vol,user:!!ST.user}))}catch(e){}};
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(Object.assign({on:!!ST.on,vol:+ST.vol,user:!!ST.user},ST.mode?{mode:ST.mode}:{})))}catch(e){}};
 /* music on/off is only the Music toggle (gear > Sound); it no longer follows the Sound effects setting */
 const MU=window.__music={cue:'none',on:!!ST.on,vol:+ST.vol,started:false,playing:null};
-let C=null,OUT=null,DK=null,DIP=null,LP=null,NB=null,cur=null;
+let C=null,OUT=null,DK=null,DIP=null,LP=null,NB=null,cur=null,COMP=null,AN=null;
+/* recorded tracks: cue -> {src, loopStart, loopEnd, intro?:{src,length}} */
+const TR=(()=>{try{const t=window.GQ_MUSIC_TRACKS;return t&&typeof t==='object'?t:null}catch(e){return null}})();
+const QM=(()=>{try{return new URLSearchParams(location.search).get('music')}catch(e){return null}})();
+let MODE=TR&&ST.mode!=='synth'&&QM!=='synth'?'tracks':'synth';
+MU.mode=()=>MODE;MU.trackErrors=0;
 const $=id=>document.getElementById(id);
 const mf=n=>440*Math.pow(2,(n-69)/12);
 const Q={maj:[0,4,7],m:[0,3,7],maj7:[0,4,7,11],m7:[0,3,7,10],'7':[0,4,7,10],sus:[0,5,7,10],add9:[0,4,7,14],maj9:[0,4,7,11,14]};
@@ -21,12 +28,17 @@ function ctx(){if(C)return C;const A=window.AudioContext||window.webkitAudioCont
   C=new A();
   /* fx.js patches createOscillator on every context to classify game beeps; take ours back */
   try{if(Object.prototype.hasOwnProperty.call(C,'createOscillator'))delete C.createOscillator}catch(e){}
-  const comp=C.createDynamicsCompressor();comp.threshold.value=-18;comp.knee.value=10;comp.ratio.value=3;comp.attack.value=.005;comp.release.value=.25;
-  OUT=C.createGain();DK=C.createGain();DIP=C.createGain();LP=C.createBiquadFilter();LP.type='lowpass';LP.frequency.value=20000;LP.Q.value=.5;DK.connect(DIP).connect(LP).connect(OUT).connect(comp).connect(C.destination);const an=C.createAnalyser();an.fftSize=2048;comp.connect(an);
-  MU.rms=()=>{const a=new Float32Array(an.fftSize);an.getFloatTimeDomainData(a);let q=0;for(const v of a)q+=v*v;return Math.sqrt(q/a.length)};MU.patched=Object.prototype.hasOwnProperty.call(C,'createOscillator');
+  /* the compressor only glues the synth fallback; recorded tracks are mastered already and go straight out */
+  COMP=C.createDynamicsCompressor();COMP.threshold.value=-18;COMP.knee.value=10;COMP.ratio.value=3;COMP.attack.value=.005;COMP.release.value=.25;
+  OUT=C.createGain();DK=C.createGain();DIP=C.createGain();LP=C.createBiquadFilter();LP.type='lowpass';LP.frequency.value=20000;LP.Q.value=.5;DK.connect(DIP).connect(LP).connect(OUT);
+  AN=C.createAnalyser();AN.fftSize=2048;COMP.connect(C.destination);COMP.connect(AN);route();
+  MU.rms=()=>{const a=new Float32Array(AN.fftSize);AN.getFloatTimeDomainData(a);let q=0;for(const v of a)q+=v*v;return Math.sqrt(q/a.length)};MU.patched=Object.prototype.hasOwnProperty.call(C,'createOscillator');
   const b=C.createBuffer(1,C.sampleRate|0,C.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;NB=b;
   setVol();duck();return C}
-const setVol=safe(()=>{if(OUT)OUT.gain.setTargetAtTime(Math.max(0,Math.min(1,+ST.vol||0))*.75,C.currentTime,.05)});
+function route(){if(!OUT)return;try{OUT.disconnect()}catch(e){}if(MODE==='synth')OUT.connect(COMP);else{OUT.connect(C.destination);OUT.connect(AN)}setVol()}
+/* tracks are mastered to about -19 dBFS RMS with peaks under -1 dBFS: a square-root volume curve keeps the slider even
+   to the ear and full volume never goes over 0 dBFS (no limiter needed) */
+const setVol=safe(()=>{if(!OUT)return;const v=Math.max(0,Math.min(1,+ST.vol||0));OUT.gain.setTargetAtTime(MODE==='tracks'?Math.sqrt(v):v*.75,C.currentTime,.05)});
 /* duck under the host: level drops and the music is also low-passed so it leaves the speech band clear.
    Release is held 650 ms so back-to-back host lines (talk flickers off between them) do not make the bed pump. */
 let dkT=0,dkF=0;
@@ -130,6 +142,33 @@ const CUES={menu:{bpm:120,gain:.85,len:16,step:(b,s,t,sd,D)=>menuStep([58,60],b,
   bed:{bpm:96,gain:.6,len:8,step:bedStep},think:{bpm:112,gain:.6,len:4,step:thinkStep},
   finale:{bpm:126,gain:.75,len:4,step:finaleStep},winner:{bpm:132,gain:.9,intro:2,len:16,step:winnerStep}};
 
+/* ---------- recorded tracks: decode once, loop sample-accurately (AudioBuffer loopStart/loopEnd) ---------- */
+const READY={},FAILED={},LOADING={};
+const bytes=src=>{if(/^data:/.test(src)){const b=atob(src.slice(src.indexOf(',')+1)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return Promise.resolve(u.buffer)}
+  return fetch(src).then(r=>{if(!r.ok)throw new Error('music '+r.status);return r.arrayBuffer()})};
+const decode=ab=>new Promise((res,rej)=>{try{const p=C.decodeAudioData(ab,res,rej);if(p&&p.then)p.then(res,rej)}catch(e){rej(e)}});
+function loadCue(name){if(LOADING[name])return LOADING[name];const t=TR&&TR[name];if(!t||!C)return Promise.reject(new Error('no track'));
+  const p=Promise.all([bytes(t.src).then(decode),t.intro?bytes(t.intro.src).then(decode):null]).then(([loop,intro])=>{
+    if(!loop||loop.duration<t.loopEnd-.01)throw new Error('short track');READY[name]={loop,intro};return READY[name]});
+  LOADING[name]=p;p.catch(()=>{FAILED[name]=true;MU.trackErrors++;
+    /* a track that will not decode: the whole score goes back to the synth so it never mixes two styles */
+    if(MODE==='tracks'){MODE='synth';route();if(cur&&cur.track){cur.fade();cur=null}play(want())}});return p}
+/* current cue first, then the rest in the background */
+const preload=safe(()=>{if(MODE!=='tracks'||!C)return;const order=[MU.cue].concat(Object.keys(TR)).filter((c,i,a)=>TR[c]&&a.indexOf(c)===i);
+  order.reduce((p,c)=>p.then(()=>loadCue(c)).catch(()=>{}),Promise.resolve())});
+MU.tracks=()=>({mode:MODE,ready:Object.keys(READY),failed:Object.keys(FAILED)});
+const TGAIN=1;
+function TPlayer(name,b){const t=TR[name],now=C.currentTime+.03,fade=name==='winner'?.03:.6;this.name=name;this.track=true;this.end=0;this.u=0;
+  this.g=C.createGain();this.ug=C.createGain();this.lp=C.createBiquadFilter();this.lp.type='lowpass';this.lp.frequency.value=20000;this.lp.connect(this.ug).connect(this.g).connect(DK);
+  this.g.gain.setValueAtTime(0,now);this.g.gain.linearRampToValueAtTime(TGAIN,now+fade);this.src=[];let at=now;
+  if(b.intro&&t.intro){const s=C.createBufferSource();s.buffer=b.intro;s.connect(this.lp);s.start(now);this.src.push(s);at=now+t.intro.length}
+  const s=C.createBufferSource();s.buffer=b.loop;s.loop=true;s.loopStart=t.loopStart;s.loopEnd=t.loopEnd;s.connect(this.lp);s.start(at,t.loopStart);this.src.push(s)}
+TPlayer.prototype.fade=function(){const t=C.currentTime,g=this.g.gain;g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(0,t+.6);this.end=t+.65;
+  this.src.forEach(s=>{try{s.stop(this.end+.05)}catch(e){}})};
+/* last 5 s of a list timer: the game's own clock takes over; the think track steps back (quieter, darker) */
+TPlayer.prototype.run=function(){const u=this.name==='think'&&!this.end&&urg()?1:0;if(u===this.u)return;this.u=u;const t=C.currentTime;
+  this.ug.gain.setTargetAtTime(u?.3:1,t,.15);this.lp.frequency.setTargetAtTime(u?700:20000,t,.15)};
+
 /* ---------- lookahead scheduler with crossfades ---------- */
 const dip=safe(ms=>{if(!DIP)return;const t=C.currentTime,h=Math.max(.3,Math.min(6,(+ms||2000)/1000)),g=DIP.gain;
   g.cancelScheduledValues(t);g.setValueAtTime(g.value,t);g.linearRampToValueAtTime(.05,t+.15);g.setValueAtTime(.05,t+h);g.linearRampToValueAtTime(1,t+h+1.2);MU.dipUntil=Date.now()+h*1000});
@@ -153,8 +192,10 @@ const play=safe(name=>{MU.cue=name;if(!C||!ST.on||!MU.started){MU.playing=null;r
   /* hold the winner fanfare until the host's win line is done (max ~6 s) */
   if(name==='winner'&&talking()&&(play.wait=(play.wait||0)+1)<30){if(cur)cur.fade();cur=null;MU.playing=null;setTimeout(()=>{if(MU.cue==='winner')play('winner')},200);return}
   play.wait=0;if(cur)cur.fade();cur=null;if(!CUES[name]){MU.playing=null;return}
+  if(MODE==='tracks'&&TR&&TR[name]&&!FAILED[name]&&!READY[name]){MU.playing=null;
+    loadCue(name).then(()=>{if(MU.cue===name&&!(cur&&cur.name===name&&!cur.end))play(name)},()=>{});return}
   if(name==='winner')undip();
-  cur=new Player(name);players.push(cur);cur.run();sched();MU.playing=name});
+  cur=MODE==='tracks'&&READY[name]?new TPlayer(name,READY[name]):new Player(name);players.push(cur);cur.run();sched();MU.playing=name});
 const stopAll=safe(()=>{players.forEach(p=>{if(!p.end)p.fade()});cur=null;MU.playing=null});
 /* music off: let the fade finish, then suspend our context so it costs no CPU (resumed by start()) */
 let offT=0;const sleepCtx=safe(()=>{clearTimeout(offT);offT=setTimeout(safe(()=>{if(ST.on||!C)return;players.forEach(p=>{try{p.g.disconnect()}catch(e){}});players.length=0;cur=null;if(C.state==='running')C.suspend().catch(()=>{})}),800)});
@@ -181,17 +222,20 @@ watch();
 
 /* ---------- start on first gesture ---------- */
 const start=safe(()=>{if(!ST.on)return;if(!ctx())return;if(C.state==='suspended')C.resume().catch(()=>{});
-  if(!MU.started){MU.started=true;evalCue()}});
+  if(!MU.started){MU.started=true;evalCue();setTimeout(preload,60)}});
 ['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,start,{capture:true,passive:true}));
 /* audio recovery (sleep, tab switch, output device change, 'interrupted'): resume while music is on; rebuild if closed */
 const wake=safe(()=>{if(!C||!ST.on||!MU.started||document.hidden)return;
-  if(C.state==='closed'){players.length=0;cur=null;C=null;if(ctx()){C.resume().catch(()=>{});MU.playing=null;play(want())}return}
+  if(C.state==='closed'){players.length=0;cur=null;C=null;if(ctx()){C.resume().catch(()=>{});MU.playing=null;play(want())}return} /* decoded tracks are reused */
   if(C.state!=='running')C.resume().catch(()=>{})});
 let hooked=null;const hook=safe(()=>{if(C&&hooked!==C){hooked=C;C.addEventListener('statechange',safe(()=>{if(C&&C.state!=='running')setTimeout(wake,50)}))}});
 document.addEventListener('visibilitychange',safe(()=>{if(!document.hidden)wake()}));addEventListener('focus',safe(()=>wake()));
 try{if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener('devicechange',safe(()=>setTimeout(wake,300)))}catch(e){}
 setInterval(safe(()=>{hook();if(C&&C.state!=='running')wake()}),2000);
 MU.state=()=>C?C.state:'none';MU.wake=wake;MU.ctx=()=>C;
+/* switch engines at runtime (tests, sound checks): 'tracks' | 'synth'; remembered in settings */
+MU.setMode=safe(m=>{m=m==='synth'||!TR?'synth':'tracks';ST.mode=m==='synth'?'synth':undefined;save();if(m===MODE)return;MODE=m;route();
+  if(cur){cur.fade();cur=null}MU.playing=null;if(m==='tracks')preload();play(want())});
 
 /* ---------- controls ---------- */
 const setOn=safe(v=>{ST.user=true;ST.on=!!v;MU.on=ST.on;save();if(ST.on){clearTimeout(offT);start();play(want())}else{stopAll();sleepCtx()}sync()});
@@ -199,7 +243,8 @@ const setV=safe(v=>{ST.vol=Math.max(0,Math.min(1,v));MU.vol=ST.vol;save();setVol
 let sync=()=>{};
 const ui=safe(()=>{const row=$('fx-snd-music'),p=row||$('fx-gpanel'); /* row: the Music row of the gear's Sound section */
   if(p){const w=document.createElement('div');w.className='mu-ctl';
-    w.innerHTML=(row?'':'<h3 style="margin-top:12px">Music</h3>')+'<label class="fx-chk"><input type="checkbox" id="mu-on"> <span>Background music<small>Original game-show score; ducks under the host</small></span></label>'+
+    w.innerHTML=(row?'':'<h3 style="margin-top:12px">Music</h3>')+'<label class="fx-chk"><input type="checkbox" id="mu-on"> <span>Background music<small>Original game-show score played on recorded instruments; ducks under the host</small></span></label>'+
+      (TR?'<p class="mu-credit" style="font-size:11px;opacity:.7;margin:4px 0 8px">Instrument samples: VS Chamber Orchestra CE and Versilian Community Sample Library (Versilian Studios), D. Smolken double bass, jRhodes3d by Jeff Learman.</p>':'')+
       '<label class="fx-row" for="mu-vol"><span>Music volume</span><output id="mu-volo"></output></label><input type="range" id="mu-vol" min="0" max="100" step="5">';
     p.appendChild(w);const cb=w.querySelector('#mu-on'),r=w.querySelector('#mu-vol'),o=w.querySelector('#mu-volo');
     cb.addEventListener('change',safe(()=>setOn(cb.checked)));r.addEventListener('input',safe(()=>setV((+r.value||0)/100)));
