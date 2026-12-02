@@ -41,7 +41,7 @@ if (-not $listener) {
   Start-Process (Join-Path $Root 'index.html'); Start-Sleep 5; exit 1
 }
 
-$ips = Get-LanIPs
+$ips = @(Get-LanIPs)
 $joinUrl = $null; if ($ips.Count -gt 0) { $joinUrl = "http://$($ips[0]):$Port/phone" }
 Write-Host ''
 Write-Host '  THE GRAND QUIZ  -  phone play is on' -ForegroundColor Yellow
@@ -107,7 +107,7 @@ function Handle-Client($client) {
   $isLocal = [System.Net.IPAddress]::IsLoopback($remote)
 
   if ($path -eq '/api/info') {
-    $ipsNow = Get-LanIPs; $u = 'null'; if ($ipsNow.Count -gt 0) { $u = '"http://' + $ipsNow[0] + ':' + $Port + '/phone"' }
+    $ipsNow = @(Get-LanIPs); $u = 'null'; if ($ipsNow.Count -gt 0) { $u = '"http://' + $ipsNow[0] + ':' + $Port + '/phone"' }
     $list = ($ipsNow | ForEach-Object { '"' + $_ + '"' }) -join ','
     Send-Text $stream 200 ('{"ok":1,"port":' + $Port + ',"ips":[' + $list + '],"url":' + $u + '}'); return
   }
