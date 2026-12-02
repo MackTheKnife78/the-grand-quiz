@@ -43,8 +43,25 @@ for k in 'GEHASP':
         p=[x.replace('<','‹') for x in p]
         out.append(f"{k}-{n:04d}|"+'|'.join(p))
         stats[(k,p[0])]=stats.get((k,p[0]),0)+1
+# Recorded-instrument score (build/music/, made by tools/music/). Embedded as base64 data URLs so the single file
+# works offline, from file:// and in Safari. MUSIC=synth leaves it out (the WebAudio synth score plays instead);
+# MUSIC_EXTERNAL=1 writes it to data/music.js next to index.html instead of inline (smaller index.html).
+def music_tracks():
+    import json,base64
+    md=S('music'); mf=os.path.join(md,'tracks.json')
+    if os.environ.get('MUSIC')=='synth' or not os.path.exists(mf): return ''
+    T=json.load(open(mf))
+    url=lambda f:'data:audio/mpeg;base64,'+base64.b64encode(open(os.path.join(md,f),'rb').read()).decode()
+    for c in T.values():
+        c['src']=url(c.pop('file'))
+        if 'intro' in c: c['intro']['src']=url(c['intro'].pop('file'))
+    js='window.GQ_MUSIC_TRACKS='+json.dumps(T,separators=(',',':'))+';'
+    if os.environ.get('MUSIC_EXTERNAL'):
+        d=os.path.join(os.path.dirname(outp),'data');os.makedirs(d,exist_ok=True);open(os.path.join(d,'music.js'),'w').write(js+'\n')
+        return '<script src="data/music.js"></script>\n'
+    return '<script>'+js+'</script>\n'
 html=open(S('head.html')).read()+open(S('extra.css')).read()+(open(S('fx.css')).read() if os.path.exists(S('fx.css')) else '')+'</style></head><body>\n'+open(S('body.html')).read()
-html+=('<script src="data/manifest.js"></script>\n' if os.environ.get('LAPTOP') else '')+'<script type="text/plain" id="qs">\n'+'\n'.join(out)+'\n</script>\n'+f"<script>window.GQ_VERSION='{GQ_VERSION}';window.GQ_BUILD='{GQ_BUILD}';</script>\n"+'<script>\n'+open(S('game.js')).read()+'\n</script>\n'+''.join('<script>\n'+open(S(f)).read()+'\n</script>\n' for f in ('fx.js','art.js','music.js') if os.path.exists(S(f)))+'</body></html>\n'
+html+=('<script src="data/manifest.js"></script>\n' if os.environ.get('LAPTOP') else '')+'<script type="text/plain" id="qs">\n'+'\n'.join(out)+'\n</script>\n'+f"<script>window.GQ_VERSION='{GQ_VERSION}';window.GQ_BUILD='{GQ_BUILD}';</script>\n"+'<script>\n'+open(S('game.js')).read()+'\n</script>\n'+''.join((music_tracks() if f=='music.js' else '')+'<script>\n'+open(S(f)).read()+'\n</script>\n' for f in ('fx.js','art.js','music.js') if os.path.exists(S(f)))+'</body></html>\n'
 os.makedirs(f'{B}/dist',exist_ok=True)
 outp=f'{B}/laptop/index.html' if os.environ.get('LAPTOP') else f'{B}/dist/index.html'
 os.makedirs(os.path.dirname(outp),exist_ok=True)
