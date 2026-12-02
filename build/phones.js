@@ -142,10 +142,17 @@ function mount(){
   const box=document.createElement('div');box.id='gqPhones';box.setAttribute('role','dialog');box.setAttribute('aria-modal','true');box.setAttribute('aria-label','Play on phones');box.innerHTML='<div class="pp"></div>';document.body.appendChild(box);
   box.addEventListener('click',e=>{if(e.target===box||e.target.id==='gqPhClose')box.classList.remove('on')});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&box.classList.contains('on')){box.classList.remove('on');e.stopPropagation()}},true);
-  const row=document.querySelector('header.top .row');if(row){const b=document.createElement('button');b.className='btn lite';b.id='phonesBtn';b.type='button';b.textContent='Phones';b.addEventListener('click',e=>{e.stopPropagation();openPanel()});row.insertBefore(b,row.firstChild)}
+  const row=document.querySelector('header.top .row');if(row){const b=document.createElement('button');b.className='btn lite';b.id='phonesBtn';b.type='button';b.textContent='Phones';b.addEventListener('click',e=>{e.stopPropagation();openPanel()});row.insertBefore(b,row.firstChild);
+    /* the other mode: everyone answers the same question on their phone (quickfire.html, served by the same server) */
+    const q=document.createElement('button');q.className='btn lite';q.id='quickBtn';q.type='button';q.textContent='Quick-Fire';q.title='Quick-Fire Round: everyone answers the same question on their phone';
+    q.addEventListener('click',e=>{e.stopPropagation();location.href='/quickfire.html'});row.insertBefore(q,b.nextSibling)}
+  const sov=$('sov');if(sov&&window.MutationObserver)new MutationObserver(quickSetup).observe(sov,{childList:true,subtree:true});quickSetup();
   const j=document.createElement('div');j.id='gqJoin';j.title='Play on phones';j.addEventListener('click',openPanel);document.body.appendChild(j)}
 
-function sideUpdate(){
+/* setup screen: offer the Quick-Fire Round beside Start game (the setup dialog re-renders, so re-add it when it does) */
+function quickSetup(){const sb=$('startBtn');if(!sb||$('quickSetup')||!on('sov'))return;const q=document.createElement('button');q.className='btn alt';q.id='quickSetup';q.type='button';
+  q.textContent='Quick-Fire Round';q.title='Everyone answers the same question on their phone';q.addEventListener('click',e=>{e.stopPropagation();location.href='/quickfire.html'});sb.parentNode.insertBefore(q,sb)}
+function sideUpdate(){quickSetup();
   /* while players are being set up or introduced, a QR card sits in the corner so phones can join */
   const j=$('gqJoin');if(!j)return;const show=!!(info&&info.url)&&(on('sov')||on('iov'));
   if(show&&!joinShown){j.innerHTML=`${qrSvg(info.url)}Play on your phone<small>${esc(info.url.replace(/^http:\/\//,''))}</small>`;joinShown=true}

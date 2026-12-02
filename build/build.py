@@ -51,5 +51,16 @@ os.makedirs(os.path.dirname(outp),exist_ok=True)
 open(outp,'w').write(html)
 # phone controller page (phone play, served by tools/server.ps1 or tools/phone-server.js)
 if os.path.exists(S('phone.html')): open(os.path.join(os.path.dirname(outp),'phone.html'),'w').write(open(S('phone.html')).read().replace('__GQ_VERSION__',GQ_VERSION))
+# Quick-Fire Round (everyone answers the same question on their phone): big-screen page + phone page, served by the phone server
+if os.path.exists(S('quickfire.html')):
+    import json
+    qf=[l for l in out if l[0]!='#' and l.split('|')[1] in ('mc','tf','odd','first')]
+    page=open(S('quickfire.html')).read()
+    page=page.replace('__QS__',json.dumps(qf,ensure_ascii=False).replace('</','<\\/'))
+    page=page.replace('__QRCODE__',open(S('qrcode.js')).read()).replace('__GQ_VERSION__',GQ_VERSION)
+    page=page.replace('__MANIFEST__','<script src="data/manifest.js"></script>' if os.environ.get('LAPTOP') else '')
+    open(os.path.join(os.path.dirname(outp),'quickfire.html'),'w').write(page)
+    open(os.path.join(os.path.dirname(outp),'quickfire-phone.html'),'w').write(open(S('quickfire-phone.html')).read().replace('__GQ_VERSION__',GQ_VERSION))
+    print('quickfire questions',len(qf))
 tot=sum(stats.values());print('total',tot,'version',GQ_VERSION,'->',outp)
 for k in 'GEHASP': print(k,{t:stats.get((k,t),0) for t in ['mc','tf','ladder','closest','first','odd','list']})
