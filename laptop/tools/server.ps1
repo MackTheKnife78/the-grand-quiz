@@ -12,9 +12,15 @@ $Types = @{ '.html'='text/html; charset=utf-8'; '.js'='text/javascript; charset=
 
 function Get-LanIPs {
   $ips = @()
+  # best: adapters with a default gateway (the real Wi-Fi/Ethernet), which skips VirtualBox/Hyper-V/VPN host-only adapters
+  try {
+    $gw = @(Get-NetIPConfiguration -ErrorAction Stop | Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' -and $_.InterfaceDescription -notmatch 'Virtual|VMware|Hyper-V|TAP|VPN|Tailscale|ZeroTier' } |
+      ForEach-Object { $_.IPv4Address | ForEach-Object { $_.IPAddress } } | Where-Object { $_ -and $_ -notlike '169.254.*' })
+    if ($gw.Count -gt 0) { return $gw }
+  } catch { }
   try {
     $ips = @(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop | Where-Object {
-      $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' -and $_.PrefixOrigin -ne 'WellKnown' -and
+      $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' -and $_.IPAddress -notlike '192.168.56.*' -and $_.PrefixOrigin -ne 'WellKnown' -and
       $_.InterfaceAlias -notmatch 'vEthernet|VirtualBox|VMware|Hyper-V|Loopback|WSL|Bluetooth|Tailscale|ZeroTier' } |
       ForEach-Object { $_.IPAddress })
   } catch {
