@@ -292,38 +292,51 @@ body.fx-cb .fx-bar-win::after{content:"\2605";margin-left:6px}
 #iov.on .card{position:relative}
 
 /* ===== ART layer (art.js): stage backdrop, marquee, emblem, podiums ===== */
-#art-stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:-2;pointer-events:none;display:block}
+#art-stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:-2;pointer-events:none;display:block;overflow:hidden;contain:strict}
+#art-stage .art-l{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* animated layers get their own GPU layer so the compositor runs them without repainting */
+.art-w0,.art-w1,.art-w2,.art-w3,.art-cone,.art-b,.art-glint{will-change:opacity,transform}
 body.art-on{background:#170a2a}
 body.art-on::before{opacity:.16}
+/* the stage art already moves; the huge drifting wash behind it cost more than any other effect (12 fps on a slow 1080p screen) for a change nobody could see at 16% opacity */
+body.art-on::before{animation:none}
+/* art-lite: set by art.js when this screen can't keep up (under ~30 fps), so slow laptops/TVs keep a smooth board: the backdrop holds still, everything else still plays */
+body.art-lite #art-stage *,body.art-lite #wov::before{animation-play-state:paused!important}body.art-lite .art-l{will-change:auto}
 body.art-on::after{display:none}
 .art-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* light wall: four phase groups pulse (opacity only) */
 .art-w0,.art-w1,.art-w2,.art-w3{opacity:.35;animation:artWall 4s ease-in-out infinite}
 .art-w1{animation-delay:-1s}.art-w2{animation-delay:-2s}.art-w3{animation-delay:-3s}
 @keyframes artWall{0%,100%{opacity:.25}50%{opacity:.85}}
-.art-cone{transform-box:view-box;opacity:.55}
-.art-cone1{transform-origin:315px 0;animation:artSwing 9s ease-in-out infinite alternate}
-.art-cone2{transform-origin:1285px 0;animation:artSwing 11s ease-in-out infinite alternate-reverse}
-.art-cone3{transform-origin:800px 0;animation:artSwing 13s ease-in-out infinite alternate;opacity:.35}
+/* --s: px per viewBox unit (preserveAspectRatio slice), so the swing pivots on each lamp at any screen size */
+#art-stage{--s:max(100vw / 1600,100vh / 900)}
+.art-cone{opacity:.55}
+.art-cone1{transform-origin:calc(50% - 485 * var(--s)) calc(50% - 450 * var(--s));animation:artSwing 9s ease-in-out infinite alternate}
+.art-cone2{transform-origin:calc(50% + 485 * var(--s)) calc(50% - 450 * var(--s));animation:artSwing 11s ease-in-out infinite alternate-reverse}
+.art-cone3{transform-origin:50% calc(50% - 450 * var(--s));animation:artSwing 13s ease-in-out infinite alternate;opacity:.35}
 @keyframes artSwing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 /* bulbs: three-phase chase */
 .art-b{opacity:.3;animation:artChase 1.2s steps(1,end) infinite}
 .art-b1{animation-delay:-.4s}.art-b2{animation-delay:-.8s}
 @keyframes artChase{0%{opacity:1}33.3%{opacity:.3}100%{opacity:.3}}
 /* marquee title */
-.art-marq{display:block;height:auto;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.art-marq{display:block;position:relative;height:auto;overflow:visible}
+.art-marq svg{display:block;width:100%;height:auto}
+.art-mbase{filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.art-marq .art-mo{position:absolute;inset:0;height:100%}
+.art-gclip{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .art-marq text{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif}
 h1.art-h1{text-shadow:none;line-height:1}
 .art-marq-h{width:clamp(230px,30vw,440px)}
 h1.art-h1 small{margin-top:6px;padding-left:12px;font-size:14px}
 .art-marq-s{width:min(100%,560px);margin:16px auto 0;padding:0 12px;box-sizing:border-box}
-.art-glint{transform:translateX(-80px);animation:artGlint 5s ease-in-out infinite}
-@keyframes artGlint{0%,70%{transform:translateX(-80px);opacity:0}72%{opacity:.35}92%{transform:translateX(700px);opacity:.35}93%,100%{opacity:0;transform:translateX(700px)}}
+.art-glint{opacity:0;transform:translateX(-15%);animation:artGlint 5s ease-in-out infinite}
+@keyframes artGlint{0%,70%{transform:translateX(-15%);opacity:0}72%{opacity:.35}92%{transform:translateX(125%);opacity:.35}93%,100%{opacity:0;transform:translateX(125%)}}
 /* seal / win: gold jackpot chase */
 body.art-gold .art-b{animation-duration:.36s}
 body.art-gold .art-w0,body.art-gold .art-w1,body.art-gold .art-w2,body.art-gold .art-w3{animation:artWallGold .36s steps(2,end) infinite}
 @keyframes artWallGold{0%{opacity:1}50%{opacity:.2}}
-body.art-gold .art-wall rect:not([height="440"]){fill:#ffc83a}
+body.art-gold .art-wall rect{fill:#ffc83a}
 body.art-gold .art-cone{opacity:.9;animation-duration:1.6s}
 body.art-gold .art-marq{animation:artPulse .36s ease-in-out 6 alternate}
 @keyframes artPulse{to{transform:scale(1.04)}}
