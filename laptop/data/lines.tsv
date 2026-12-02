@@ -1,8 +1,8 @@
-h-test	Good evening. I'm the Curator, and I'll be your host tonight.
+h-test	Good evening. I'm Jackpot Jack, and I'll be your host tonight.
 h-time	Time! Here's the full list.
-h-intro-0	Good evening, and welcome to The Grand Quiz! I'm the Curator, and the board is wide open. Let's play!
-h-intro-1	Welcome, contestants! Dust off those brains, because tonight, everything is on the table!
-h-intro-2	Hello, contestants! Welcome to The Grand Quiz. Lights up, brains on, speak up loud, and let's have some fun!
+h-intro-0	Hello, hello, and welcome to The Grand Quiz! I'm Jackpot Jack, the lights are on, and the band is ready. Let's play!
+h-intro-1	Welcome, contestants! Lights up, band ready, brains on. It's showtime!
+h-intro-2	Hit the lights and cue the band! It's time for The Grand Quiz, and tonight, you are the stars!
 h-up-0-0	Red! You're up!
 h-up-0-1	Blue! You're up!
 h-up-0-2	Yellow! You're up!
@@ -15,24 +15,24 @@ h-up-1-2	Over to you, Yellow!
 h-up-1-3	Over to you, Green!
 h-up-1-4	Over to you, Purple!
 h-up-1-5	Over to you, Orange!
-h-up-2-0	Red, time to roll!
-h-up-2-1	Blue, time to roll!
-h-up-2-2	Yellow, time to roll!
-h-up-2-3	Green, time to roll!
-h-up-2-4	Purple, time to roll!
-h-up-2-5	Orange, time to roll!
+h-up-2-0	Red, step right up and roll!
+h-up-2-1	Blue, step right up and roll!
+h-up-2-2	Yellow, step right up and roll!
+h-up-2-3	Green, step right up and roll!
+h-up-2-4	Purple, step right up and roll!
+h-up-2-5	Orange, step right up and roll!
 h-up-3-0	It's your turn, Red! Let's see it!
 h-up-3-1	It's your turn, Blue! Let's see it!
 h-up-3-2	It's your turn, Yellow! Let's see it!
 h-up-3-3	It's your turn, Green! Let's see it!
 h-up-3-4	It's your turn, Purple! Let's see it!
 h-up-3-5	It's your turn, Orange! Let's see it!
-h-up-4-0	Red, the board is yours!
-h-up-4-1	Blue, the board is yours!
-h-up-4-2	Yellow, the board is yours!
-h-up-4-3	Green, the board is yours!
-h-up-4-4	Purple, the board is yours!
-h-up-4-5	Orange, the board is yours!
+h-up-4-0	Red, the spotlight is all yours!
+h-up-4-1	Blue, the spotlight is all yours!
+h-up-4-2	Yellow, the spotlight is all yours!
+h-up-4-3	Green, the spotlight is all yours!
+h-up-4-4	Purple, the spotlight is all yours!
+h-up-4-5	Orange, the spotlight is all yours!
 h-up-5-0	Here we go, Red. Roll when you're ready!
 h-up-5-1	Here we go, Blue. Roll when you're ready!
 h-up-5-2	Here we go, Yellow. Roll when you're ready!
@@ -43,25 +43,25 @@ h-again-0	A free roll! I'm feeling generous tonight!
 h-again-1	Free roll! Don't spend it all in one place!
 h-again-2	Bonus roll! Off you go, roll it again!
 h-hc-0	Host's Choice! I picked this one myself, just for you.
-h-hc-1	Host's Choice! Let's shake things up a little.
+h-hc-1	Host's Choice! Straight out of my lucky envelope!
 h-hc-2	Ooh, Host's Choice! That's my favorite square on the whole board.
 h-right-0	Spot on!
 h-right-1	Correct! Give that brain a round of applause!
-h-right-2	Yes! Absolutely right!
+h-right-2	Ding, ding, ding! That's right!
 h-right-3	Yes! Beautifully done!
 h-right-4	That's the one!
-h-right-5	Correct! Put that one on the highlight reel!
+h-right-5	Correct! Roll the replay, folks!
 h-right-6	Right answer! Big brain!
 h-right-7	Exactly right! Well played!
-h-right-8	Yes indeed! Splendid!
+h-right-8	Yes indeed! Hit it, band!
 h-right-9	Nailed it!
 h-right-10	Correct! Somebody did their homework!
-h-right-11	Yes! Hear that? The whole room is cheering!
-h-right-12	That's right! Brains, fully switched on!
+h-right-11	Yes! Listen to that studio audience!
+h-right-12	Ding, ding, ding! Brains, fully switched on!
 h-right-13	Correct! Gold star, right here!
 h-wrong-0	Ooh, not quite. But what a confident guess!
 h-wrong-1	Ooh! Not this time.
-h-wrong-2	So close! But no medal on this one.
+h-wrong-2	So close! But no prize on this one.
 h-wrong-3	Not quite. Next time!
 h-wrong-4	Ah, no! Good try though!
 h-wrong-5	A brave answer! Not the right one, but brave!
@@ -72,37 +72,37 @@ h-wrong-9	Not this time. But I still believe in you!
 h-wrong-10	Wrong! But with real style!
 h-wrong-11	Not quite! So nearly, though!
 h-wrong-12	Ooh, no. But a lovely guess!
-h-wrong-13	Not this one. But the whole room is rooting for you!
+h-wrong-13	Not this one. But the whole studio is rooting for you!
 h-wrong-14	No! But that enthusiasm gets full marks!
 h-wrong-15	Not the one. Shake it off, you've got this!
 h-wrong-16	That's a no. A friendly, gentle, smiling no!
 h-wrong-17	Wrong answer! Right idea, though!
 h-wrong-18	Nope! But honestly, that was a very good wrong answer.
 h-wrong-19	Not quite! That answer was a sneaky one.
-h-streak-0-0-3	That's 3 in a row, Red! Somebody get this player a trophy!
-h-streak-0-0-4	That's 4 in a row, Red! Somebody get this player a trophy!
-h-streak-0-0-5	That's 5 in a row, Red! Somebody get this player a trophy!
-h-streak-0-0-6	That's 6 in a row, Red! Somebody get this player a trophy!
-h-streak-0-1-3	That's 3 in a row, Blue! Somebody get this player a trophy!
-h-streak-0-1-4	That's 4 in a row, Blue! Somebody get this player a trophy!
-h-streak-0-1-5	That's 5 in a row, Blue! Somebody get this player a trophy!
-h-streak-0-1-6	That's 6 in a row, Blue! Somebody get this player a trophy!
-h-streak-0-2-3	That's 3 in a row, Yellow! Somebody get this player a trophy!
-h-streak-0-2-4	That's 4 in a row, Yellow! Somebody get this player a trophy!
-h-streak-0-2-5	That's 5 in a row, Yellow! Somebody get this player a trophy!
-h-streak-0-2-6	That's 6 in a row, Yellow! Somebody get this player a trophy!
-h-streak-0-3-3	That's 3 in a row, Green! Somebody get this player a trophy!
-h-streak-0-3-4	That's 4 in a row, Green! Somebody get this player a trophy!
-h-streak-0-3-5	That's 5 in a row, Green! Somebody get this player a trophy!
-h-streak-0-3-6	That's 6 in a row, Green! Somebody get this player a trophy!
-h-streak-0-4-3	That's 3 in a row, Purple! Somebody get this player a trophy!
-h-streak-0-4-4	That's 4 in a row, Purple! Somebody get this player a trophy!
-h-streak-0-4-5	That's 5 in a row, Purple! Somebody get this player a trophy!
-h-streak-0-4-6	That's 6 in a row, Purple! Somebody get this player a trophy!
-h-streak-0-5-3	That's 3 in a row, Orange! Somebody get this player a trophy!
-h-streak-0-5-4	That's 4 in a row, Orange! Somebody get this player a trophy!
-h-streak-0-5-5	That's 5 in a row, Orange! Somebody get this player a trophy!
-h-streak-0-5-6	That's 6 in a row, Orange! Somebody get this player a trophy!
+h-streak-0-0-3	That's 3 in a row, Red! Ding, ding, ding!
+h-streak-0-0-4	That's 4 in a row, Red! Ding, ding, ding!
+h-streak-0-0-5	That's 5 in a row, Red! Ding, ding, ding!
+h-streak-0-0-6	That's 6 in a row, Red! Ding, ding, ding!
+h-streak-0-1-3	That's 3 in a row, Blue! Ding, ding, ding!
+h-streak-0-1-4	That's 4 in a row, Blue! Ding, ding, ding!
+h-streak-0-1-5	That's 5 in a row, Blue! Ding, ding, ding!
+h-streak-0-1-6	That's 6 in a row, Blue! Ding, ding, ding!
+h-streak-0-2-3	That's 3 in a row, Yellow! Ding, ding, ding!
+h-streak-0-2-4	That's 4 in a row, Yellow! Ding, ding, ding!
+h-streak-0-2-5	That's 5 in a row, Yellow! Ding, ding, ding!
+h-streak-0-2-6	That's 6 in a row, Yellow! Ding, ding, ding!
+h-streak-0-3-3	That's 3 in a row, Green! Ding, ding, ding!
+h-streak-0-3-4	That's 4 in a row, Green! Ding, ding, ding!
+h-streak-0-3-5	That's 5 in a row, Green! Ding, ding, ding!
+h-streak-0-3-6	That's 6 in a row, Green! Ding, ding, ding!
+h-streak-0-4-3	That's 3 in a row, Purple! Ding, ding, ding!
+h-streak-0-4-4	That's 4 in a row, Purple! Ding, ding, ding!
+h-streak-0-4-5	That's 5 in a row, Purple! Ding, ding, ding!
+h-streak-0-4-6	That's 6 in a row, Purple! Ding, ding, ding!
+h-streak-0-5-3	That's 3 in a row, Orange! Ding, ding, ding!
+h-streak-0-5-4	That's 4 in a row, Orange! Ding, ding, ding!
+h-streak-0-5-5	That's 5 in a row, Orange! Ding, ding, ding!
+h-streak-0-5-6	That's 6 in a row, Orange! Ding, ding, ding!
 h-streak-1-0-3	3 straight! Red is on fire!
 h-streak-1-0-4	4 straight! Red is on fire!
 h-streak-1-0-5	5 straight! Red is on fire!
@@ -127,117 +127,117 @@ h-streak-1-5-3	3 straight! Orange is on fire!
 h-streak-1-5-4	4 straight! Orange is on fire!
 h-streak-1-5-5	5 straight! Orange is on fire!
 h-streak-1-5-6	6 straight! Orange is on fire!
-h-streak-2-0-3	Red just keeps going! 3 in a row!
-h-streak-2-0-4	Red just keeps going! 4 in a row!
-h-streak-2-0-5	Red just keeps going! 5 in a row!
-h-streak-2-0-6	Red just keeps going! 6 in a row!
-h-streak-2-1-3	Blue just keeps going! 3 in a row!
-h-streak-2-1-4	Blue just keeps going! 4 in a row!
-h-streak-2-1-5	Blue just keeps going! 5 in a row!
-h-streak-2-1-6	Blue just keeps going! 6 in a row!
-h-streak-2-2-3	Yellow just keeps going! 3 in a row!
-h-streak-2-2-4	Yellow just keeps going! 4 in a row!
-h-streak-2-2-5	Yellow just keeps going! 5 in a row!
-h-streak-2-2-6	Yellow just keeps going! 6 in a row!
-h-streak-2-3-3	Green just keeps going! 3 in a row!
-h-streak-2-3-4	Green just keeps going! 4 in a row!
-h-streak-2-3-5	Green just keeps going! 5 in a row!
-h-streak-2-3-6	Green just keeps going! 6 in a row!
-h-streak-2-4-3	Purple just keeps going! 3 in a row!
-h-streak-2-4-4	Purple just keeps going! 4 in a row!
-h-streak-2-4-5	Purple just keeps going! 5 in a row!
-h-streak-2-4-6	Purple just keeps going! 6 in a row!
-h-streak-2-5-3	Orange just keeps going! 3 in a row!
-h-streak-2-5-4	Orange just keeps going! 4 in a row!
-h-streak-2-5-5	Orange just keeps going! 5 in a row!
-h-streak-2-5-6	Orange just keeps going! 6 in a row!
-h-seal-0	A seal, fresh out of the vault! Polish it and show it off!
-h-seal-1-0-0	Red wins the Places seal! Magnificent!
-h-seal-1-0-1	Red wins the Screen and Sound seal! Magnificent!
-h-seal-1-0-2	Red wins the History seal! Magnificent!
-h-seal-1-0-3	Red wins the Arts and Letters seal! Magnificent!
-h-seal-1-0-4	Red wins the Science and Nature seal! Magnificent!
-h-seal-1-0-5	Red wins the Sports and Games seal! Magnificent!
-h-seal-1-1-0	Blue wins the Places seal! Magnificent!
-h-seal-1-1-1	Blue wins the Screen and Sound seal! Magnificent!
-h-seal-1-1-2	Blue wins the History seal! Magnificent!
-h-seal-1-1-3	Blue wins the Arts and Letters seal! Magnificent!
-h-seal-1-1-4	Blue wins the Science and Nature seal! Magnificent!
-h-seal-1-1-5	Blue wins the Sports and Games seal! Magnificent!
-h-seal-1-2-0	Yellow wins the Places seal! Magnificent!
-h-seal-1-2-1	Yellow wins the Screen and Sound seal! Magnificent!
-h-seal-1-2-2	Yellow wins the History seal! Magnificent!
-h-seal-1-2-3	Yellow wins the Arts and Letters seal! Magnificent!
-h-seal-1-2-4	Yellow wins the Science and Nature seal! Magnificent!
-h-seal-1-2-5	Yellow wins the Sports and Games seal! Magnificent!
-h-seal-1-3-0	Green wins the Places seal! Magnificent!
-h-seal-1-3-1	Green wins the Screen and Sound seal! Magnificent!
-h-seal-1-3-2	Green wins the History seal! Magnificent!
-h-seal-1-3-3	Green wins the Arts and Letters seal! Magnificent!
-h-seal-1-3-4	Green wins the Science and Nature seal! Magnificent!
-h-seal-1-3-5	Green wins the Sports and Games seal! Magnificent!
-h-seal-1-4-0	Purple wins the Places seal! Magnificent!
-h-seal-1-4-1	Purple wins the Screen and Sound seal! Magnificent!
-h-seal-1-4-2	Purple wins the History seal! Magnificent!
-h-seal-1-4-3	Purple wins the Arts and Letters seal! Magnificent!
-h-seal-1-4-4	Purple wins the Science and Nature seal! Magnificent!
-h-seal-1-4-5	Purple wins the Sports and Games seal! Magnificent!
-h-seal-1-5-0	Orange wins the Places seal! Magnificent!
-h-seal-1-5-1	Orange wins the Screen and Sound seal! Magnificent!
-h-seal-1-5-2	Orange wins the History seal! Magnificent!
-h-seal-1-5-3	Orange wins the Arts and Letters seal! Magnificent!
-h-seal-1-5-4	Orange wins the Science and Nature seal! Magnificent!
-h-seal-1-5-5	Orange wins the Sports and Games seal! Magnificent!
-h-seal-2-0-0	The Places seal goes to Red! Oh, that was earned!
-h-seal-2-0-1	The Screen and Sound seal goes to Red! Oh, that was earned!
-h-seal-2-0-2	The History seal goes to Red! Oh, that was earned!
-h-seal-2-0-3	The Arts and Letters seal goes to Red! Oh, that was earned!
-h-seal-2-0-4	The Science and Nature seal goes to Red! Oh, that was earned!
-h-seal-2-0-5	The Sports and Games seal goes to Red! Oh, that was earned!
-h-seal-2-1-0	The Places seal goes to Blue! Oh, that was earned!
-h-seal-2-1-1	The Screen and Sound seal goes to Blue! Oh, that was earned!
-h-seal-2-1-2	The History seal goes to Blue! Oh, that was earned!
-h-seal-2-1-3	The Arts and Letters seal goes to Blue! Oh, that was earned!
-h-seal-2-1-4	The Science and Nature seal goes to Blue! Oh, that was earned!
-h-seal-2-1-5	The Sports and Games seal goes to Blue! Oh, that was earned!
-h-seal-2-2-0	The Places seal goes to Yellow! Oh, that was earned!
-h-seal-2-2-1	The Screen and Sound seal goes to Yellow! Oh, that was earned!
-h-seal-2-2-2	The History seal goes to Yellow! Oh, that was earned!
-h-seal-2-2-3	The Arts and Letters seal goes to Yellow! Oh, that was earned!
-h-seal-2-2-4	The Science and Nature seal goes to Yellow! Oh, that was earned!
-h-seal-2-2-5	The Sports and Games seal goes to Yellow! Oh, that was earned!
-h-seal-2-3-0	The Places seal goes to Green! Oh, that was earned!
-h-seal-2-3-1	The Screen and Sound seal goes to Green! Oh, that was earned!
-h-seal-2-3-2	The History seal goes to Green! Oh, that was earned!
-h-seal-2-3-3	The Arts and Letters seal goes to Green! Oh, that was earned!
-h-seal-2-3-4	The Science and Nature seal goes to Green! Oh, that was earned!
-h-seal-2-3-5	The Sports and Games seal goes to Green! Oh, that was earned!
-h-seal-2-4-0	The Places seal goes to Purple! Oh, that was earned!
-h-seal-2-4-1	The Screen and Sound seal goes to Purple! Oh, that was earned!
-h-seal-2-4-2	The History seal goes to Purple! Oh, that was earned!
-h-seal-2-4-3	The Arts and Letters seal goes to Purple! Oh, that was earned!
-h-seal-2-4-4	The Science and Nature seal goes to Purple! Oh, that was earned!
-h-seal-2-4-5	The Sports and Games seal goes to Purple! Oh, that was earned!
-h-seal-2-5-0	The Places seal goes to Orange! Oh, that was earned!
-h-seal-2-5-1	The Screen and Sound seal goes to Orange! Oh, that was earned!
-h-seal-2-5-2	The History seal goes to Orange! Oh, that was earned!
-h-seal-2-5-3	The Arts and Letters seal goes to Orange! Oh, that was earned!
-h-seal-2-5-4	The Science and Nature seal goes to Orange! Oh, that was earned!
-h-seal-2-5-5	The Sports and Games seal goes to Orange! Oh, that was earned!
-h-sealmiss-0	Oh! The seal stays in the vault, for now.
-h-sealmiss-1	So close to that seal! You'll get it next time.
-h-final-0-0	Red is one seal from victory. Shh. The room goes quiet.
-h-final-0-1	Blue is one seal from victory. Shh. The room goes quiet.
-h-final-0-2	Yellow is one seal from victory. Shh. The room goes quiet.
-h-final-0-3	Green is one seal from victory. Shh. The room goes quiet.
-h-final-0-4	Purple is one seal from victory. Shh. The room goes quiet.
-h-final-0-5	Orange is one seal from victory. Shh. The room goes quiet.
-h-final-1-0	This could be it, everyone. One more seal, and Red takes the crown!
-h-final-1-1	This could be it, everyone. One more seal, and Blue takes the crown!
-h-final-1-2	This could be it, everyone. One more seal, and Yellow takes the crown!
-h-final-1-3	This could be it, everyone. One more seal, and Green takes the crown!
-h-final-1-4	This could be it, everyone. One more seal, and Purple takes the crown!
-h-final-1-5	This could be it, everyone. One more seal, and Orange takes the crown!
+h-streak-2-0-3	3 in a row! Somebody cue the band for Red!
+h-streak-2-0-4	4 in a row! Somebody cue the band for Red!
+h-streak-2-0-5	5 in a row! Somebody cue the band for Red!
+h-streak-2-0-6	6 in a row! Somebody cue the band for Red!
+h-streak-2-1-3	3 in a row! Somebody cue the band for Blue!
+h-streak-2-1-4	4 in a row! Somebody cue the band for Blue!
+h-streak-2-1-5	5 in a row! Somebody cue the band for Blue!
+h-streak-2-1-6	6 in a row! Somebody cue the band for Blue!
+h-streak-2-2-3	3 in a row! Somebody cue the band for Yellow!
+h-streak-2-2-4	4 in a row! Somebody cue the band for Yellow!
+h-streak-2-2-5	5 in a row! Somebody cue the band for Yellow!
+h-streak-2-2-6	6 in a row! Somebody cue the band for Yellow!
+h-streak-2-3-3	3 in a row! Somebody cue the band for Green!
+h-streak-2-3-4	4 in a row! Somebody cue the band for Green!
+h-streak-2-3-5	5 in a row! Somebody cue the band for Green!
+h-streak-2-3-6	6 in a row! Somebody cue the band for Green!
+h-streak-2-4-3	3 in a row! Somebody cue the band for Purple!
+h-streak-2-4-4	4 in a row! Somebody cue the band for Purple!
+h-streak-2-4-5	5 in a row! Somebody cue the band for Purple!
+h-streak-2-4-6	6 in a row! Somebody cue the band for Purple!
+h-streak-2-5-3	3 in a row! Somebody cue the band for Orange!
+h-streak-2-5-4	4 in a row! Somebody cue the band for Orange!
+h-streak-2-5-5	5 in a row! Somebody cue the band for Orange!
+h-streak-2-5-6	6 in a row! Somebody cue the band for Orange!
+h-seal-0	Ding, ding, ding! A shiny new badge! Pin it on and show it off!
+h-seal-1-0-0	Red wins the Places badge! Let's hear it, everybody!
+h-seal-1-0-1	Red wins the Screen and Sound badge! Let's hear it, everybody!
+h-seal-1-0-2	Red wins the History badge! Let's hear it, everybody!
+h-seal-1-0-3	Red wins the Arts and Letters badge! Let's hear it, everybody!
+h-seal-1-0-4	Red wins the Science and Nature badge! Let's hear it, everybody!
+h-seal-1-0-5	Red wins the Sports and Games badge! Let's hear it, everybody!
+h-seal-1-1-0	Blue wins the Places badge! Let's hear it, everybody!
+h-seal-1-1-1	Blue wins the Screen and Sound badge! Let's hear it, everybody!
+h-seal-1-1-2	Blue wins the History badge! Let's hear it, everybody!
+h-seal-1-1-3	Blue wins the Arts and Letters badge! Let's hear it, everybody!
+h-seal-1-1-4	Blue wins the Science and Nature badge! Let's hear it, everybody!
+h-seal-1-1-5	Blue wins the Sports and Games badge! Let's hear it, everybody!
+h-seal-1-2-0	Yellow wins the Places badge! Let's hear it, everybody!
+h-seal-1-2-1	Yellow wins the Screen and Sound badge! Let's hear it, everybody!
+h-seal-1-2-2	Yellow wins the History badge! Let's hear it, everybody!
+h-seal-1-2-3	Yellow wins the Arts and Letters badge! Let's hear it, everybody!
+h-seal-1-2-4	Yellow wins the Science and Nature badge! Let's hear it, everybody!
+h-seal-1-2-5	Yellow wins the Sports and Games badge! Let's hear it, everybody!
+h-seal-1-3-0	Green wins the Places badge! Let's hear it, everybody!
+h-seal-1-3-1	Green wins the Screen and Sound badge! Let's hear it, everybody!
+h-seal-1-3-2	Green wins the History badge! Let's hear it, everybody!
+h-seal-1-3-3	Green wins the Arts and Letters badge! Let's hear it, everybody!
+h-seal-1-3-4	Green wins the Science and Nature badge! Let's hear it, everybody!
+h-seal-1-3-5	Green wins the Sports and Games badge! Let's hear it, everybody!
+h-seal-1-4-0	Purple wins the Places badge! Let's hear it, everybody!
+h-seal-1-4-1	Purple wins the Screen and Sound badge! Let's hear it, everybody!
+h-seal-1-4-2	Purple wins the History badge! Let's hear it, everybody!
+h-seal-1-4-3	Purple wins the Arts and Letters badge! Let's hear it, everybody!
+h-seal-1-4-4	Purple wins the Science and Nature badge! Let's hear it, everybody!
+h-seal-1-4-5	Purple wins the Sports and Games badge! Let's hear it, everybody!
+h-seal-1-5-0	Orange wins the Places badge! Let's hear it, everybody!
+h-seal-1-5-1	Orange wins the Screen and Sound badge! Let's hear it, everybody!
+h-seal-1-5-2	Orange wins the History badge! Let's hear it, everybody!
+h-seal-1-5-3	Orange wins the Arts and Letters badge! Let's hear it, everybody!
+h-seal-1-5-4	Orange wins the Science and Nature badge! Let's hear it, everybody!
+h-seal-1-5-5	Orange wins the Sports and Games badge! Let's hear it, everybody!
+h-seal-2-0-0	The Places badge goes to Red! Oh, that was earned!
+h-seal-2-0-1	The Screen and Sound badge goes to Red! Oh, that was earned!
+h-seal-2-0-2	The History badge goes to Red! Oh, that was earned!
+h-seal-2-0-3	The Arts and Letters badge goes to Red! Oh, that was earned!
+h-seal-2-0-4	The Science and Nature badge goes to Red! Oh, that was earned!
+h-seal-2-0-5	The Sports and Games badge goes to Red! Oh, that was earned!
+h-seal-2-1-0	The Places badge goes to Blue! Oh, that was earned!
+h-seal-2-1-1	The Screen and Sound badge goes to Blue! Oh, that was earned!
+h-seal-2-1-2	The History badge goes to Blue! Oh, that was earned!
+h-seal-2-1-3	The Arts and Letters badge goes to Blue! Oh, that was earned!
+h-seal-2-1-4	The Science and Nature badge goes to Blue! Oh, that was earned!
+h-seal-2-1-5	The Sports and Games badge goes to Blue! Oh, that was earned!
+h-seal-2-2-0	The Places badge goes to Yellow! Oh, that was earned!
+h-seal-2-2-1	The Screen and Sound badge goes to Yellow! Oh, that was earned!
+h-seal-2-2-2	The History badge goes to Yellow! Oh, that was earned!
+h-seal-2-2-3	The Arts and Letters badge goes to Yellow! Oh, that was earned!
+h-seal-2-2-4	The Science and Nature badge goes to Yellow! Oh, that was earned!
+h-seal-2-2-5	The Sports and Games badge goes to Yellow! Oh, that was earned!
+h-seal-2-3-0	The Places badge goes to Green! Oh, that was earned!
+h-seal-2-3-1	The Screen and Sound badge goes to Green! Oh, that was earned!
+h-seal-2-3-2	The History badge goes to Green! Oh, that was earned!
+h-seal-2-3-3	The Arts and Letters badge goes to Green! Oh, that was earned!
+h-seal-2-3-4	The Science and Nature badge goes to Green! Oh, that was earned!
+h-seal-2-3-5	The Sports and Games badge goes to Green! Oh, that was earned!
+h-seal-2-4-0	The Places badge goes to Purple! Oh, that was earned!
+h-seal-2-4-1	The Screen and Sound badge goes to Purple! Oh, that was earned!
+h-seal-2-4-2	The History badge goes to Purple! Oh, that was earned!
+h-seal-2-4-3	The Arts and Letters badge goes to Purple! Oh, that was earned!
+h-seal-2-4-4	The Science and Nature badge goes to Purple! Oh, that was earned!
+h-seal-2-4-5	The Sports and Games badge goes to Purple! Oh, that was earned!
+h-seal-2-5-0	The Places badge goes to Orange! Oh, that was earned!
+h-seal-2-5-1	The Screen and Sound badge goes to Orange! Oh, that was earned!
+h-seal-2-5-2	The History badge goes to Orange! Oh, that was earned!
+h-seal-2-5-3	The Arts and Letters badge goes to Orange! Oh, that was earned!
+h-seal-2-5-4	The Science and Nature badge goes to Orange! Oh, that was earned!
+h-seal-2-5-5	The Sports and Games badge goes to Orange! Oh, that was earned!
+h-sealmiss-0	Oh! That badge will have to wait for another turn.
+h-sealmiss-1	So close to that badge! You'll get it next time.
+h-final-0-0	Red is one badge from victory. Shh. The room goes quiet.
+h-final-0-1	Blue is one badge from victory. Shh. The room goes quiet.
+h-final-0-2	Yellow is one badge from victory. Shh. The room goes quiet.
+h-final-0-3	Green is one badge from victory. Shh. The room goes quiet.
+h-final-0-4	Purple is one badge from victory. Shh. The room goes quiet.
+h-final-0-5	Orange is one badge from victory. Shh. The room goes quiet.
+h-final-1-0	This could be it, everyone. One more badge, and Red takes the crown!
+h-final-1-1	This could be it, everyone. One more badge, and Blue takes the crown!
+h-final-1-2	This could be it, everyone. One more badge, and Yellow takes the crown!
+h-final-1-3	This could be it, everyone. One more badge, and Green takes the crown!
+h-final-1-4	This could be it, everyone. One more badge, and Purple takes the crown!
+h-final-1-5	This could be it, everyone. One more badge, and Orange takes the crown!
 h-final-2-0	Steady hands, Red. This one... could win the game.
 h-final-2-1	Steady hands, Blue. This one... could win the game.
 h-final-2-2	Steady hands, Yellow. This one... could win the game.
@@ -268,18 +268,18 @@ h-steal-1-2	It's up for grabs! Yellow, want to steal it?
 h-steal-1-3	It's up for grabs! Green, want to steal it?
 h-steal-1-4	It's up for grabs! Purple, want to steal it?
 h-steal-1-5	It's up for grabs! Orange, want to steal it?
-h-stolen-0-0	Stolen! Smooth work, Red! Take a lifeline token.
-h-stolen-0-1	Stolen! Smooth work, Blue! Take a lifeline token.
-h-stolen-0-2	Stolen! Smooth work, Yellow! Take a lifeline token.
-h-stolen-0-3	Stolen! Smooth work, Green! Take a lifeline token.
-h-stolen-0-4	Stolen! Smooth work, Purple! Take a lifeline token.
-h-stolen-0-5	Stolen! Smooth work, Orange! Take a lifeline token.
-h-stolen-1-0	Red snatches it! What a lovely steal!
-h-stolen-1-1	Blue snatches it! What a lovely steal!
-h-stolen-1-2	Yellow snatches it! What a lovely steal!
-h-stolen-1-3	Green snatches it! What a lovely steal!
-h-stolen-1-4	Purple snatches it! What a lovely steal!
-h-stolen-1-5	Orange snatches it! What a lovely steal!
+h-stolen-0-0	Stolen! Smooth move, Red! Take a lifeline token.
+h-stolen-0-1	Stolen! Smooth move, Blue! Take a lifeline token.
+h-stolen-0-2	Stolen! Smooth move, Yellow! Take a lifeline token.
+h-stolen-0-3	Stolen! Smooth move, Green! Take a lifeline token.
+h-stolen-0-4	Stolen! Smooth move, Purple! Take a lifeline token.
+h-stolen-0-5	Stolen! Smooth move, Orange! Take a lifeline token.
+h-stolen-1-0	Red swoops in and grabs it! What a steal!
+h-stolen-1-1	Blue swoops in and grabs it! What a steal!
+h-stolen-1-2	Yellow swoops in and grabs it! What a steal!
+h-stolen-1-3	Green swoops in and grabs it! What a steal!
+h-stolen-1-4	Purple swoops in and grabs it! What a steal!
+h-stolen-1-5	Orange swoops in and grabs it! What a steal!
 h-life-0	A lifeline! Two wrong answers, politely shown the exit.
 h-life-1	Lifeline used! Now, choose wisely.
 h-swap-0	Swap! Let's get you a fresh question.
@@ -295,75 +295,75 @@ h-closestwin-0-2	And the closest guess was... Yellow!
 h-closestwin-0-3	And the closest guess was... Green!
 h-closestwin-0-4	And the closest guess was... Purple!
 h-closestwin-0-5	And the closest guess was... Orange!
-h-win-0-0	Our champion tonight... Red! What a moment!
-h-win-0-1	Our champion tonight... Blue! What a moment!
-h-win-0-2	Our champion tonight... Yellow! What a moment!
-h-win-0-3	Our champion tonight... Green! What a moment!
-h-win-0-4	Our champion tonight... Purple! What a moment!
-h-win-0-5	Our champion tonight... Orange! What a moment!
+h-win-0-0	Our big winner tonight... Red! Cue the confetti!
+h-win-0-1	Our big winner tonight... Blue! Cue the confetti!
+h-win-0-2	Our big winner tonight... Yellow! Cue the confetti!
+h-win-0-3	Our big winner tonight... Green! Cue the confetti!
+h-win-0-4	Our big winner tonight... Purple! Cue the confetti!
+h-win-0-5	Our big winner tonight... Orange! Cue the confetti!
 h-win-1-0	Red wins The Grand Quiz! Take a bow, champ!
 h-win-1-1	Blue wins The Grand Quiz! Take a bow, champ!
 h-win-1-2	Yellow wins The Grand Quiz! Take a bow, champ!
 h-win-1-3	Green wins The Grand Quiz! Take a bow, champ!
 h-win-1-4	Purple wins The Grand Quiz! Take a bow, champ!
 h-win-1-5	Orange wins The Grand Quiz! Take a bow, champ!
-h-win-2-0	And the winner is... Red! What a game, everyone. What a game!
-h-win-2-1	And the winner is... Blue! What a game, everyone. What a game!
-h-win-2-2	And the winner is... Yellow! What a game, everyone. What a game!
-h-win-2-3	And the winner is... Green! What a game, everyone. What a game!
-h-win-2-4	And the winner is... Purple! What a game, everyone. What a game!
-h-win-2-5	And the winner is... Orange! What a game, everyone. What a game!
-h-catchup-0-0	Red, you're catching up, so here's a free lifeline token!
-h-catchup-0-1	Blue, you're catching up, so here's a free lifeline token!
-h-catchup-0-2	Yellow, you're catching up, so here's a free lifeline token!
-h-catchup-0-3	Green, you're catching up, so here's a free lifeline token!
-h-catchup-0-4	Purple, you're catching up, so here's a free lifeline token!
-h-catchup-0-5	Orange, you're catching up, so here's a free lifeline token!
+h-win-2-0	And the winner is... Red! Ding, ding, ding! What a game, everyone!
+h-win-2-1	And the winner is... Blue! Ding, ding, ding! What a game, everyone!
+h-win-2-2	And the winner is... Yellow! Ding, ding, ding! What a game, everyone!
+h-win-2-3	And the winner is... Green! Ding, ding, ding! What a game, everyone!
+h-win-2-4	And the winner is... Purple! Ding, ding, ding! What a game, everyone!
+h-win-2-5	And the winner is... Orange! Ding, ding, ding! What a game, everyone!
+h-catchup-0-0	Red, this show is not over yet! Here's a free lifeline token to help you catch up!
+h-catchup-0-1	Blue, this show is not over yet! Here's a free lifeline token to help you catch up!
+h-catchup-0-2	Yellow, this show is not over yet! Here's a free lifeline token to help you catch up!
+h-catchup-0-3	Green, this show is not over yet! Here's a free lifeline token to help you catch up!
+h-catchup-0-4	Purple, this show is not over yet! Here's a free lifeline token to help you catch up!
+h-catchup-0-5	Orange, this show is not over yet! Here's a free lifeline token to help you catch up!
 h-catchup-1-0	A catch-up token for Red! Use it wisely.
 h-catchup-1-1	A catch-up token for Blue! Use it wisely.
 h-catchup-1-2	A catch-up token for Yellow! Use it wisely.
 h-catchup-1-3	A catch-up token for Green! Use it wisely.
 h-catchup-1-4	A catch-up token for Purple! Use it wisely.
 h-catchup-1-5	A catch-up token for Orange! Use it wisely.
-h-wager-0	The final wager! Play it safe, or bet one of your seals and answer one more question. Your call!
-h-wagerlost-0	Oh no! The wager is lost, and one seal goes back into the vault.
+h-wager-0	The final wager! Play it safe, or bet one of your badges and answer one more question. Your call!
+h-wagerlost-0	Oh no! The wager is lost, and so is one of your badges.
 h-nudge-0	A medium answer earns you a nudge! On your next roll, you can move one extra square.
 h-up_g-0	You're up!
 h-up_g-1	Over to you!
-h-up_g-2	Time to roll!
+h-up_g-2	Step right up and roll!
 h-up_g-3	It's your turn! Let's see it!
-h-up_g-4	Next contestant, the board is yours!
+h-up_g-4	Next contestant, the spotlight is all yours!
 h-up_g-5	Here we go. Roll when you're ready!
-h-streak_g-0	Another in a row! Somebody get this player a trophy!
+h-streak_g-0	Another in a row! Ding, ding, ding!
 h-streak_g-1	Still going! This player is on fire!
-h-streak_g-2	Another one! They just keep coming!
-h-seal_g-0	A seal, fresh out of the vault! Polish it and show it off!
-h-seal_g-1-0	The Places seal is claimed! Magnificent!
-h-seal_g-1-1	The Screen and Sound seal is claimed! Magnificent!
-h-seal_g-1-2	The History seal is claimed! Magnificent!
-h-seal_g-1-3	The Arts and Letters seal is claimed! Magnificent!
-h-seal_g-1-4	The Science and Nature seal is claimed! Magnificent!
-h-seal_g-1-5	The Sports and Games seal is claimed! Magnificent!
-h-seal_g-2-0	The Places seal! Oh, that was earned!
-h-seal_g-2-1	The Screen and Sound seal! Oh, that was earned!
-h-seal_g-2-2	The History seal! Oh, that was earned!
-h-seal_g-2-3	The Arts and Letters seal! Oh, that was earned!
-h-seal_g-2-4	The Science and Nature seal! Oh, that was earned!
-h-seal_g-2-5	The Sports and Games seal! Oh, that was earned!
-h-final_g-0	One seal from victory. Shh. The room goes quiet.
-h-final_g-1	This could be it, everyone. One more seal takes the crown!
+h-streak_g-2	Another one! Somebody cue the band!
+h-seal_g-0	Ding, ding, ding! A shiny new badge! Pin it on and show it off!
+h-seal_g-1-0	The Places badge is claimed! Let's hear it!
+h-seal_g-1-1	The Screen and Sound badge is claimed! Let's hear it!
+h-seal_g-1-2	The History badge is claimed! Let's hear it!
+h-seal_g-1-3	The Arts and Letters badge is claimed! Let's hear it!
+h-seal_g-1-4	The Science and Nature badge is claimed! Let's hear it!
+h-seal_g-1-5	The Sports and Games badge is claimed! Let's hear it!
+h-seal_g-2-0	The Places badge! Oh, that was earned!
+h-seal_g-2-1	The Screen and Sound badge! Oh, that was earned!
+h-seal_g-2-2	The History badge! Oh, that was earned!
+h-seal_g-2-3	The Arts and Letters badge! Oh, that was earned!
+h-seal_g-2-4	The Science and Nature badge! Oh, that was earned!
+h-seal_g-2-5	The Sports and Games badge! Oh, that was earned!
+h-final_g-0	One badge from victory. Shh. The room goes quiet.
+h-final_g-1	This could be it, everyone. One more badge takes the crown!
 h-final_g-2	Steady hands. This one... could win the game.
 h-comeback_g-0	And from the back of the pack... here comes a challenger!
 h-comeback_g-1	Oh, don't count this one out. Not yet!
 h-steal_g-0	The question is loose! Next player, can you steal it?
 h-steal_g-1	It's up for grabs! Want to steal it?
-h-stolen_g-0	Stolen! Smooth work! Take a lifeline token.
-h-stolen_g-1	Snatched! What a lovely steal!
+h-stolen_g-0	Stolen! Smooth move! Take a lifeline token.
+h-stolen_g-1	Swooped in and grabbed it! What a steal!
 h-closestwin_g-0	And the closest guess goes to... this player!
-h-win_g-0	Our champion tonight! What a moment!
+h-win_g-0	Our big winner tonight! Cue the confetti!
 h-win_g-1	We have a winner at The Grand Quiz! Take a bow, champ!
-h-win_g-2	And we have a winner! What a game, everyone. What a game!
-h-catchup_g-0	Time to catch up! Here's a free lifeline token!
+h-win_g-2	And we have a winner! Ding, ding, ding! What a game, everyone!
+h-catchup_g-0	This show is not over yet! Here's a free lifeline token to help you catch up!
 h-catchup_g-1	A catch-up token! Use it wisely.
 h-meet-0-0	Please welcome... Red!
 h-meet-0-1	Please welcome... Blue!
@@ -416,13 +416,13 @@ h-award_mind-1-4	Sharpest Mind of the evening... Purple!
 h-award_mind-1-5	Sharpest Mind of the evening... Orange!
 h-award_mind_g-0	And the Sharpest Mind award goes to... you! Take a bow!
 h-award_mind_g-1	Sharpest Mind of the evening! Take a bow!
-h-award_thief-0-0	Master Thief of the evening... Red! Quick, somebody lock up the vault!
-h-award_thief-0-1	Master Thief of the evening... Blue! Quick, somebody lock up the vault!
-h-award_thief-0-2	Master Thief of the evening... Yellow! Quick, somebody lock up the vault!
-h-award_thief-0-3	Master Thief of the evening... Green! Quick, somebody lock up the vault!
-h-award_thief-0-4	Master Thief of the evening... Purple! Quick, somebody lock up the vault!
-h-award_thief-0-5	Master Thief of the evening... Orange! Quick, somebody lock up the vault!
-h-award_thief_g-0	Master Thief of the evening! Quick, somebody lock up the vault!
+h-award_thief-0-0	Master Thief of the evening... Red! Nobody's question was safe tonight!
+h-award_thief-0-1	Master Thief of the evening... Blue! Nobody's question was safe tonight!
+h-award_thief-0-2	Master Thief of the evening... Yellow! Nobody's question was safe tonight!
+h-award_thief-0-3	Master Thief of the evening... Green! Nobody's question was safe tonight!
+h-award_thief-0-4	Master Thief of the evening... Purple! Nobody's question was safe tonight!
+h-award_thief-0-5	Master Thief of the evening... Orange! Nobody's question was safe tonight!
+h-award_thief_g-0	Master Thief of the evening! Nobody's question was safe tonight!
 h-award_streak-0-0	The Hot Streak award goes to... Red! What a run!
 h-award_streak-0-1	The Hot Streak award goes to... Blue! What a run!
 h-award_streak-0-2	The Hot Streak award goes to... Yellow! What a run!
@@ -444,19 +444,19 @@ h-award_brave-0-3	The Daredevil award goes to... Green! Never once afraid of a h
 h-award_brave-0-4	The Daredevil award goes to... Purple! Never once afraid of a hard question!
 h-award_brave-0-5	The Daredevil award goes to... Orange! Never once afraid of a hard question!
 h-award_brave_g-0	The Daredevil award! Never once afraid of a hard question!
-h-oppick-0-0	Red is one seal from victory! So everybody else, you pick the subject.
-h-oppick-0-1	Blue is one seal from victory! So everybody else, you pick the subject.
-h-oppick-0-2	Yellow is one seal from victory! So everybody else, you pick the subject.
-h-oppick-0-3	Green is one seal from victory! So everybody else, you pick the subject.
-h-oppick-0-4	Purple is one seal from victory! So everybody else, you pick the subject.
-h-oppick-0-5	Orange is one seal from victory! So everybody else, you pick the subject.
+h-oppick-0-0	Red is one badge from victory! So everybody else, you pick the subject.
+h-oppick-0-1	Blue is one badge from victory! So everybody else, you pick the subject.
+h-oppick-0-2	Yellow is one badge from victory! So everybody else, you pick the subject.
+h-oppick-0-3	Green is one badge from victory! So everybody else, you pick the subject.
+h-oppick-0-4	Purple is one badge from victory! So everybody else, you pick the subject.
+h-oppick-0-5	Orange is one badge from victory! So everybody else, you pick the subject.
 h-oppick-1-0	Hold on, Red! Your rivals get to choose this one.
 h-oppick-1-1	Hold on, Blue! Your rivals get to choose this one.
 h-oppick-1-2	Hold on, Yellow! Your rivals get to choose this one.
 h-oppick-1-3	Hold on, Green! Your rivals get to choose this one.
 h-oppick-1-4	Hold on, Purple! Your rivals get to choose this one.
 h-oppick-1-5	Hold on, Orange! Your rivals get to choose this one.
-h-oppick_g-0	One seal from victory! So everybody else, you pick the subject.
+h-oppick_g-0	One badge from victory! So everybody else, you pick the subject.
 h-oppick_g-1	Hold on! The rivals get to choose this one.
 h-under-0-0	And a bonus token for Red! Closest, without going over!
 h-under-0-1	And a bonus token for Blue! Closest, without going over!
@@ -625,22 +625,22 @@ h-cb_lifeline-1-4	Lifeline used, answer nailed! Smart play, Purple!
 h-cb_lifeline-1-5	Lifeline used, answer nailed! Smart play, Orange!
 h-cb_lifeline_g-0	The lifeline paid off! Worth every penny!
 h-cb_lifeline_g-1	Lifeline used, answer nailed! Smart play!
-h-cb_comeback-0-0	Remember when Red was two seals behind? Not any more!
-h-cb_comeback-0-1	Remember when Blue was two seals behind? Not any more!
-h-cb_comeback-0-2	Remember when Yellow was two seals behind? Not any more!
-h-cb_comeback-0-3	Remember when Green was two seals behind? Not any more!
-h-cb_comeback-0-4	Remember when Purple was two seals behind? Not any more!
-h-cb_comeback-0-5	Remember when Orange was two seals behind? Not any more!
+h-cb_comeback-0-0	Remember when Red was two badges behind? Not any more!
+h-cb_comeback-0-1	Remember when Blue was two badges behind? Not any more!
+h-cb_comeback-0-2	Remember when Yellow was two badges behind? Not any more!
+h-cb_comeback-0-3	Remember when Green was two badges behind? Not any more!
+h-cb_comeback-0-4	Remember when Purple was two badges behind? Not any more!
+h-cb_comeback-0-5	Remember when Orange was two badges behind? Not any more!
 h-cb_comeback-1-0	Red has climbed all the way back! What a comeback!
 h-cb_comeback-1-1	Blue has climbed all the way back! What a comeback!
 h-cb_comeback-1-2	Yellow has climbed all the way back! What a comeback!
 h-cb_comeback-1-3	Green has climbed all the way back! What a comeback!
 h-cb_comeback-1-4	Purple has climbed all the way back! What a comeback!
 h-cb_comeback-1-5	Orange has climbed all the way back! What a comeback!
-h-cb_comeback_g-0	Remember when this one was two seals behind? Not any more!
+h-cb_comeback_g-0	Remember when this one was two badges behind? Not any more!
 h-cb_comeback_g-1	All the way back from behind! What a comeback!
-h-opener-0	Good evening, everybody, and welcome to The Grand Quiz! I'm your host, the Curator. Six subjects. One champion. Let's meet our players!
-h-signoff-0	That's our show, everybody! The seals go back in the vault until next time. I'm the Curator. Goodnight!
+h-opener-0	Cue the band! Good evening, everybody, and welcome to The Grand Quiz! I'm your host, Jackpot Jack. Six subjects, one big winner. Let's meet tonight's players!
+h-signoff-0	That's our show, everybody! Wear those badges with pride, and keep on quizzing. I'm Jackpot Jack. Goodnight!
 h-streaktok-0-0	Four in a row! That's a free lifeline token, Red!
 h-streaktok-0-1	Four in a row! That's a free lifeline token, Blue!
 h-streaktok-0-2	Four in a row! That's a free lifeline token, Yellow!
@@ -649,32 +649,32 @@ h-streaktok-0-4	Four in a row! That's a free lifeline token, Purple!
 h-streaktok-0-5	Four in a row! That's a free lifeline token, Orange!
 h-streaktok_g-0	Four in a row! That's a free lifeline token!
 subj-0	Places.
-seal-0	Places seal question.
+seal-0	Places badge question.
 subj-0-1	Places, easy.
 subj-0-2	Places, medium.
 subj-0-3	Places, hard.
 subj-1	Screen and Sound.
-seal-1	Screen and Sound seal question.
+seal-1	Screen and Sound badge question.
 subj-1-1	Screen and Sound, easy.
 subj-1-2	Screen and Sound, medium.
 subj-1-3	Screen and Sound, hard.
 subj-2	History.
-seal-2	History seal question.
+seal-2	History badge question.
 subj-2-1	History, easy.
 subj-2-2	History, medium.
 subj-2-3	History, hard.
 subj-3	Arts and Letters.
-seal-3	Arts and Letters seal question.
+seal-3	Arts and Letters badge question.
 subj-3-1	Arts and Letters, easy.
 subj-3-2	Arts and Letters, medium.
 subj-3-3	Arts and Letters, hard.
 subj-4	Science and Nature.
-seal-4	Science and Nature seal question.
+seal-4	Science and Nature badge question.
 subj-4-1	Science and Nature, easy.
 subj-4-2	Science and Nature, medium.
 subj-4-3	Science and Nature, hard.
 subj-5	Sports and Games.
-seal-5	Sports and Games seal question.
+seal-5	Sports and Games badge question.
 subj-5-1	Sports and Games, easy.
 subj-5-2	Sports and Games, medium.
 subj-5-3	Sports and Games, hard.
@@ -4031,7 +4031,7 @@ G-0219-reveal	The answer is True.
 G-0220-reveal	The answer is False.
 G-0221-reveal	The answer is True.
 G-0222-reveal	The answer is Brazil.
-G-0223-reveal	The answer is Washington, D.C..
+G-0223-reveal	The answer is Washington, D.C.
 G-0224-reveal	The answer is Mount Fuji.
 G-0225-reveal	The answer is Amazon River.
 G-0226-reveal	The answer is Statue of Liberty.
@@ -4528,7 +4528,7 @@ E-0317-reveal	The answer is 45 feet.
 E-0318-reveal	The answer is Snow White.
 E-0319-reveal	The answer is Mickey Mouse.
 E-0320-reveal	The answer is Pac-Man.
-E-0321-reveal	The answer is Super Mario Bros..
+E-0321-reveal	The answer is Super Mario Bros.
 E-0322-reveal	The answer is Heartbreak Hotel.
 E-0323-reveal	The answer is The Beatles.
 E-0324-reveal	The answer is The Wizard of Oz.
@@ -4625,7 +4625,7 @@ H-0014-reveal	The answer is China.
 H-0015-reveal	The answer is Inca.
 H-0016-reveal	The answer is Sputnik 1.
 H-0017-reveal	The answer is France.
-H-0018-reveal	The answer is Martin Luther King Jr..
+H-0018-reveal	The answer is Martin Luther King Jr.
 H-0019-reveal	The answer is Scandinavia.
 H-0020-reveal	The answer is Amelia Earhart.
 H-0021-reveal	The answer is Magna Carta.

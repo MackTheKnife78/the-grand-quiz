@@ -8,7 +8,7 @@ await p.addInitScript(()=>{try{localStorage.setItem('grandquiz-v1-set',JSON.stri
 await p.goto('file://'+__dirname+'/dist/index.html');await p.waitForTimeout(700);
 await p.screenshot({path:SH+`r4-${nm}-setup.png`});
 await p.click('#startBtn');await p.waitForTimeout(600);if(await p.isVisible('#introGo'))await p.click('#introGo');await p.waitForTimeout(500);
-await p.evaluate(()=>{document.getElementById('capt').innerHTML='<b>THE CURATOR</b>Welcome to the stage, contestants!';document.getElementById('cap').classList.add('on')});
+await p.evaluate(()=>{document.getElementById('capt').innerHTML='<b>JACKPOT JACK</b>Welcome to the stage, contestants!';document.getElementById('cap').classList.add('on')});
 await p.screenshot({path:SH+`r4-${nm}-board.png`});
 await p.click('#rollBtn').catch(()=>{});await p.waitForTimeout(900);await p.click('[data-go]').catch(()=>{});
 for(let i=0;i<30;i++){await p.waitForTimeout(200);if(await p.isVisible('#qov.on')){const lv=await p.$('[data-lv="1"]');if(lv){await lv.click();continue}break}}

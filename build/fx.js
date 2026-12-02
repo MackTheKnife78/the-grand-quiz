@@ -7,6 +7,7 @@ try{
 const RMQ=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 /* fx settings (own key; never touches the game's settings) */
 const FXK='grandquiz-fx';
+const NM=window.GQ_NAMES; /* host name and prize words, set in game.js (HOST_NAME, PRIZE) */
 const SET=Object.assign({mode:'full',vol:.8,cb:false},(()=>{try{return JSON.parse(localStorage.getItem(FXK)||'{}')||{}}catch(e){return{}}})());
 const saveSet=()=>{try{localStorage.setItem(FXK,JSON.stringify(SET))}catch(e){}};
 const rm=()=>!!RMQ.matches||SET.mode!=='full';
@@ -224,7 +225,7 @@ const sealCelebrate=safe((pl,c)=>{c=catIdx(c);if(c==null||!gate('seal',1500))ret
   /* staging: 0ms stamp -> 550ms thud/shake/confetti -> ~1000ms gold light chase (art.js). Tell music to dip. */
   try{document.dispatchEvent(new CustomEvent('gq:fxbusy',{detail:{ms:2400,why:'seal'}}))}catch(e){}
   sealEl.style.setProperty('--c',cat.col);sealEl.querySelector('use').setAttribute('href','#'+cat.ic);
-  sealEl.querySelector('small').textContent=(pl&&pl.name?pl.name.toUpperCase()+' WINS THE':'SEAL WON');sealEl.querySelector('.lbl span').textContent=cat.name+' seal';
+  sealEl.querySelector('small').textContent=(pl&&pl.name?pl.name.toUpperCase()+' WINS THE':NM.ONE+' WON');sealEl.querySelector('.lbl span').textContent=cat.name+' '+NM.one;
   restart(sealEl,'go');clearTimeout(sealT);sealT=later(()=>sealEl.classList.remove('go'),2200);
   later(()=>{if(!rm()){AU.thud();restart(document.body,'fx-thud')}const cx=W/2,cy=H*.45;FX.sparks(cx,cy,[cat.col,GOLD,'#fff'],60,420);FX.confetti(cx,cy,[cat.col,GOLD,'#fff',cat.col],90,1.3)},rm()?0:550);
   later(()=>document.body.classList.remove('fx-thud'),1100)});
@@ -308,7 +309,7 @@ on('gq:token',d=>{cue('coin',0,.5);const p=player(d.player);if(gate('token',1200
 on('gq:wager',d=>{if(d.stage==='won'&&gate('wager',1500))later(()=>toast('Wager won!','linear-gradient(90deg,#24944f,#ffc83a)'),300)});
 on('gq:turn',d=>showBanner(player(d.player)));
 on('gq:win',()=>fireworks());
-on('gq:round',d=>{if(d.name)moment(String(d.name).toUpperCase()+'!',d.round===3?'ONE SEAL FROM VICTORY':'',GOLD,{punch:d.round===3,n:30,sp:320,wait:400})});
+on('gq:round',d=>{if(d.name)moment(String(d.name).toUpperCase()+'!',d.round===3?'ONE '+NM.ONE+' FROM VICTORY':'',GOLD,{punch:d.round===3,n:30,sp:320,wait:400})});
 
 /* ---------- duck SFX while the host talks ---------- */
 const capEl=$('cap');if(capEl)new MutationObserver(duck).observe(capEl,{attributes:true,attributeFilter:['class']});
@@ -333,7 +334,7 @@ gear.innerHTML=`<button type="button" class="fx-gbtn" aria-expanded="false" aria
   <div class="fx-snd" id="fx-snd-host"><label class="fx-chk"><input type="checkbox" id="fx-host"> <span>Host voice<small>The host reads questions and answers aloud (M key)</small></span></label>
   <label class="fx-row" for="fx-hvol"><span>Host volume</span><output id="fx-hvolo"></output></label><input type="range" id="fx-hvol" min="0" max="100" step="5"></div>
   <div class="fx-snd" id="fx-snd-music"></div>
-  <div class="fx-snd" id="fx-snd-sfx"><label class="fx-chk"><input type="checkbox" id="fx-sfx"> <span>Sound effects<small>Dice, answers, seals and fanfares</small></span></label>
+  <div class="fx-snd" id="fx-snd-sfx"><label class="fx-chk"><input type="checkbox" id="fx-sfx"> <span>Sound effects<small>Dice, answers, ${NM.many} and fanfares</small></span></label>
   <label class="fx-row" for="fx-vol"><span>Effects volume</span><output id="fx-volo"></output></label>
   <input type="range" id="fx-vol" min="0" max="100" step="5">
   <button type="button" class="fx-test" id="fx-test">Play a test sound</button></div>

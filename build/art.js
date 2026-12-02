@@ -2,7 +2,7 @@
    Original procedural vector art, all inline SVG (no remote images), crisp at any DPI:
    - stage backdrop: light wall + curtains + spotlight cones (fixed, behind everything)
    - marquee title with chasing bulbs (header + setup card), one shared <symbol> per bulb via <use>
-   - Curator emblem (mic + bow tie) for the caption bar
+   - Host emblem (mic + bow tie) for the caption bar
    - gold "jackpot" chase on seal wins, spotlight sweep on question entrance
    Motion is CSS transform/opacity only; honours body.fx-calm / body.fx-off and reduced motion.
    Never throws. */
@@ -85,7 +85,7 @@ if(h1){const t=h1.firstChild;if(t&&t.nodeType===3){title=t.textContent.trim()||t
 const card=document.querySelector('#sov .card.setup');
 if(card&&!card.querySelector('.art-marq')){const m=marquee(esc(title),640,140,'art-marq art-marq-s');card.insertBefore(m,card.firstChild)}
 
-/* ---------- Curator emblem ---------- */
+/* ---------- Host emblem ---------- */
 const host=document.querySelector('#cap .host');
 if(host){host.innerHTML='<svg class="art-emblem" viewBox="0 0 48 48" aria-hidden="true"><use href="#art-emblem"/></svg>';host.classList.add('art-host')}
 

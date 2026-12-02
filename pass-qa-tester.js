@@ -9,7 +9,7 @@ const CFGS=[
  {n:3,target:3,diff:3,mode:'open',extras:0,w:1280,h:800},
  {n:5,target:3,diff:'mix',mode:'mc',extras:1,w:390,h:844,kids:[0,1,2,3,4]},
 ];
-const MAXSTEPS=+process.env.STEPS||2500;
+const MAXSTEPS=+process.env.STEPS||6000; // random bot play with 6 players can need >2500 steps
 async function play(b,c){
   const p=await b.newPage({viewport:{width:c.w,height:c.h}});const errs=[];const tag=JSON.stringify(c);
   p.on('pageerror',e=>errs.push(tag+' PAGE '+e.message));p.on('console',m=>{if(m.type()==='error')errs.push(tag+' '+m.text())});

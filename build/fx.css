@@ -333,7 +333,7 @@ body.art-gold .art-marq{animation:artPulse .36s ease-in-out 6 alternate}
 .art-spot.go{animation:artSweep 1s cubic-bezier(.3,.7,.3,1) both}
 @keyframes artSweep{0%{opacity:0;transform:translateX(-55vw) skewX(-12deg)}25%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:translateX(0) skewX(0)}}
 #qov .card{position:relative;z-index:2}
-/* Curator emblem */
+/* Host emblem */
 .cap .host.art-host{background:none;width:46px;height:46px;box-shadow:0 0 0 2px rgba(255,200,58,.25),0 0 18px rgba(255,200,58,.35);border-radius:50%}
 .cap .host .art-emblem{width:46px;height:46px;display:block}
 /* glossy podiums for players */
