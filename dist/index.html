@@ -3164,7 +3164,7 @@ P-0398|list|1|Olympics|Name as many of the four swimming strokes used in Olympic
 P-0399|mc|1|Board games|In which game do players place hands and feet on colored circles on a mat?|Twister|Jenga|Connect Four|Hungry Hippos|A spinner tells players which color and body part to use next.
 P-0400|odd|2|Olympics|Odd one out: which doesn't belong?|Chess|Archery|Fencing|Rowing|Archery, fencing and rowing are Olympic sports, while chess has its own separate Olympiad.
 </script>
-<script>window.GQ_VERSION='1.3.0+3e9622d';window.GQ_BUILD='2026-12-02';</script>
+<script>window.GQ_VERSION='1.3.0+343ddb5';window.GQ_BUILD='2026-12-02';</script>
 <script>
 {
 const GAME='The Grand Quiz'; // game name lives here only
@@ -7123,7 +7123,7 @@ const txt=el=>el?el.textContent.replace(/\s+/g,' ').trim():'';
 const CLAIMK='grandquiz-phones';
 let claims={};try{claims=JSON.parse(localStorage.getItem(CLAIMK)||'{}')||{}}catch(e){claims={}}
 const saveClaims=()=>{try{localStorage.setItem(CLAIMK,JSON.stringify(claims))}catch(e){}};
-let info=null,ver=Date.now()%1e9,lastJson='',seen={},votes={},online=false,joinShown=false;
+let info=null,ver=Date.now()%1e9,lastJson='',lastPost=0,seen={},votes={},online=false,joinShown=false,autoLock=null;
 const on=id=>{const e=$(id);return !!(e&&e.classList.contains('on'))};
 
 /* who may press a button: turn = player whose turn it is, ans = player answering now (a stealer during a steal),
@@ -7156,22 +7156,42 @@ function actsNow(S){
       out.push(a)})}
   return out}
 
+/* display names (the retheme exposes window.GQ_NAMES; the game still calls Badges "seals" internally) */
+const names=()=>{const n=window.GQ_NAMES||{};return {host:n.host||'Jackpot Jack',one:n.one||'Badge',many:n.many||'Badges'}};
+/* subject name as shown in the card header, without the icon, difficulty glyph or tag line */
+const subjOf=c=>{const h=c&&c.querySelector('.qh');if(!h)return '';const k=h.cloneNode(true);k.querySelectorAll('.heat,.tag,svg').forEach(x=>x.remove());return txt(k)};
+/* context of the screen a phone tapped on: a tap is carried out only if the screen is still the same one
+   (stops a stale or doubled tap from landing on the next question) */
+function ctxNow(){const S=G();if(!S||!S.players)return '';const q=S.q;
+  return [S.phase,S.turn,on('qov')?1:0,on('iov')?1:0,q&&S.phase==='question'?[q.id||q.i,q.stealer,q.done?1:0,q.shown?1:0,q.clue,q.table?(q.table.open?'o':'c'):'',(q.gone||[]).length,(q.tried||[]).length].join('.'):''].join('|')}
+
 function snapshot(){
   const S=G();
-  const base={app:'grandquiz',info:info&&info.url,setup:on('sov'),over:on('wov')};
+  const base={app:'grandquiz',info:info&&info.url,setup:on('sov'),over:on('wov'),names:names()};
   if(!S||!S.players||!S.set){return {...base,game:0}}
   const P=S.players,sc=p=>p.seals.filter(Boolean).length,q=S.q,ans=q&&q.stealer!=null?q.stealer:S.turn;
-  const snap={...base,game:1,phase:S.phase,turn:S.turn,ans:S.phase==='question'?ans:S.turn,target:S.set.target,msg:S.msg||'',
-    players:P.map((p,i)=>({n:p.name,col:p.col,s:sc(p),seals:p.seals.map(x=>x?1:0),tok:p.tok||0,kid:p.kid?1:0,dev:claims[p.name]||null})),
+  const snap={...base,game:1,phase:S.phase,turn:S.turn,ans:S.phase==='question'?ans:S.turn,target:S.set.target,msg:S.msg||'',ctx:ctxNow(),
+    players:P.map((p,i)=>({n:p.name,col:p.col,s:sc(p),tok:p.tok||0,kid:p.kid?1:0,dev:claims[p.name]||null})),
     intro:on('iov'),acts:actsNow(S)};
-  if(on('qov')){const c=$('qcard');
-    snap.card={col:c.style.getPropertyValue('--c'),head:txt(c.querySelector('.qh')),q:txt(c.querySelector('.qt')),
-      clues:[...c.querySelectorAll('.clues li')].map(txt),note:txt(c.querySelector('.tnote'))||'',
-      verdict:txt(c.querySelector('.verdict')),ans:txt(c.querySelector('.ans')),fact:txt(c.querySelector('.fact')),done:!!(q&&q.done&&S.phase==='question')};
-    if(q&&S.phase==='question'){const Q=window.__poly.Q[q.i];snap.card.type=Q.t;snap.card.id=q.id||String(q.i);
+  if(on('qov')){const c=$('qcard'),tag=txt(c.querySelector('.qh .tag'));
+    /* only what is on the laptop screen right now: never the answer before the reveal */
+    snap.card={col:c.style.getPropertyValue('--c'),subj:subjOf(c),q:txt(c.querySelector('.qt')),
+      clues:[...c.querySelectorAll('.clues li')].map(txt),
+      verdict:txt(c.querySelector('.verdict')),ans:txt(c.querySelector('.ans')),fact:txt(c.querySelector('.fact')).replace(/^Did you know\?\s*/,''),done:!!(q&&q.done&&S.phase==='question')};
+    snap.card.head=[snap.card.subj,tag].filter(Boolean).join(' · ');
+    if(S.phase!=='question'){snap.card.kind=S.phase;snap.card.tag=tag;
+      if(S.phase==='wager'||S.phase==='oppick')snap.card.badge='final'}
+    if(q&&S.phase==='question'){const Q=window.__poly.Q[q.i],tp=P[S.turn];snap.card.kind='question';snap.card.type=Q.t;snap.card.id=q.id||String(q.i);
+      const heat=c.querySelector('.qh .heat');snap.card.lvl=(heat&&(heat.getAttribute('aria-label')||'').replace(/^Difficulty:\s*/i,''))||({1:'Easy',2:'Medium',3:'Hard'})[Q.d]||'';
+      if(q.hc)snap.card.hc=1;if(q.wager)snap.card.wager=1;
+      if(q.seal)snap.card.badge=tp.seals[q.c]?'won':sc(tp)===S.set.target-1?'final':'live';
+      if(q.stealer!=null)snap.card.stealer=q.stealer;
+      if(q.table&&q.table.open){const tot=q.table.v.reduce((x,y)=>x+y,0);snap.card.table={votes:tot,of:P.length-1}}
       if(Q.t==='closest'&&!q.done){snap.guess={unit:Q.w&&Q.w[0]||'',have:P.map((_,j)=>q.guesses[j]?1:0)}}
-      if(Q.t==='list'&&!q.shown){const tm=c.querySelector('.timer');snap.card.list={secs:q.timer||0,running:!!q.tgo}}
+      if(Q.t==='list'&&!q.shown)snap.card.list={secs:q.timer||0,max:q.tmax||0,running:!!q.tgo};
       if(q.done)snap.card.ok=q.ok?1:q.stole?2:0;
+      /* closest number after the reveal: everyone's guesses, as listed on the laptop */
+      if(Q.t==='closest'&&q.done)snap.card.guesses=[...c.querySelectorAll('.guess > span')].map(e=>{const d=e.querySelector('.dot');return {t:txt(e),col:d?d.style.getPropertyValue('--pc'):'',w:e.classList.contains('win')?1:0}});
       if(q.table&&q.table.open)snap.voted=(votes[q.id||q.i]||[])}}
   if(on('wov')){const w=$('win');snap.win={title:txt(w.querySelector('.big'))}}
   return snap}
@@ -7188,17 +7208,21 @@ function handle(m){
     for(const n in claims)if(claims[n]===m.dev)delete claims[n];claims[p.name]=m.dev;saveClaims();toast(`${p.name} joined on a phone`);return}
   if(m.k==='leave'){for(const n in claims)if(claims[n]===m.dev)delete claims[n];saveClaims();return}
   if(!S||!S.players)return;
-  if(+m.v!==ver)return; /* tapped on a screen that has since changed (someone else got there first) */
+  /* tapped on a screen that has since changed (someone else got there first, or a doubled tap): drop it.
+     Matched on the screen context rather than the snapshot version, so a countdown tick doesn't swallow a tap. */
+  if(+m.v!==ver&&m.ctx!==ctxNow())return;
   const seat=seatOf(m.dev);
   if(m.k==='guess'){const q=S.q;if(seat<0||!q||q.done||S.phase!=='question'||window.__poly.Q[q.i].t!=='closest')return;
     const el=$('g'+seat);if(!el)return;const val=String(m.val==null?'':m.val).slice(0,24);
     if(typeof cleanGuess==='function'&&cleanGuess(val)==null)return;
     el.value=val;el.dispatchEvent(new FocusEvent('focusout',{bubbles:true}));
     /* everyone has guessed: lock in, as if the Lock in button was pressed */
-    if(S.players.every((_,j)=>q.guesses[j])){const b=$('lockBtn');if(b)setTimeout(()=>{if(S.q===q&&!q.done)b.click()},250)}
+    if(S.players.every((_,j)=>q.guesses[j])){clearTimeout(autoLock);autoLock=setTimeout(()=>{const b=$('lockBtn'),S2=G();if(b&&S2&&S2.q===q&&!q.done&&S2.players.every((_,j)=>q.guesses[j]))b.click()},700)}
     return}
   if(m.k==='act'){const a=actsNow(S).find(x=>x.k===m.id);if(!a||!allowed(a,seat,S))return;
-    if(a.kind==='vote'){const q=S.q,id=q&&(q.id||q.i);const vs=votes[id]=votes[id]||[];if(vs.includes(seat))return;vs.push(seat)}
+    if(a.kind==='vote'){const q=S.q,id=q&&(q.id||q.i);
+      /* one vote per phone; the laptop's Reset votes clears the record too */
+      if(q&&q.table&&q.table.v.every(x=>!x))votes[id]=[];const vs=votes[id]=votes[id]||[];if(vs.includes(seat))return;vs.push(seat)}
     const sel=selOf(a.k);const scope=a.kind==='roll'||a.kind==='move'?document:a.kind==='intro'?$('intro'):$('qcard');
     const el=sel&&scope.querySelector(sel);if(el&&!el.disabled)el.click()}}
 
@@ -7241,7 +7265,9 @@ function sideUpdate(){
 async function tick(){
   try{
     const s=snapshot(),j=JSON.stringify(s);
-    if(j!==lastJson){lastJson=j;ver++;s.v=ver;await fetch('/api/state?v='+ver,{method:'POST',body:JSON.stringify(s),headers:{'Content-Type':'text/plain'}})}
+    /* re-send now and then even when nothing changed, so a restarted server (which starts empty) gets the game back */
+    if(j!==lastJson||!online||Date.now()-lastPost>3000){if(j!==lastJson)ver++;lastJson=j;s.v=ver;
+      const r=await fetch('/api/state?v='+ver,{method:'POST',body:JSON.stringify(s),headers:{'Content-Type':'text/plain'}});if(!r.ok)throw 0;lastPost=Date.now()}
     const r=await fetch('/api/inbox',{cache:'no-store'});if(r.ok){const d=await r.json();seen=d.seen||{};for(const raw of d.acts||[])try{handle(raw)}catch(e){console.error(e)}}
     online=true}catch(e){online=false}
   sideUpdate();setTimeout(tick,online?220:2000)}

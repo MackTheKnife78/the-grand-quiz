@@ -4,142 +4,305 @@
 <meta name="theme-color" content="#170f1d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>The Grand Quiz · phone</title>
 <style>
-:root{--bg:#170f1d;--card:#2a2034;--ink:#f5ece4;--muted:#b9a9b6;--line:#41354c;--gold:#ffc83a;--hot:#ff3d7f;--ok:#2fbf71;--bad:#e5484d;--pc:#ffc83a;--cc:#ffc83a;--tap:64px}
+:root{--bg:#170f1d;--card:#2a2034;--ink:#f5ece4;--muted:#c4b5c1;--line:#4a3d56;--gold:#ffc83a;--hot:#ff3d7f;--ok:#2fbf71;--bad:#e5484d;--pc:#ffc83a;--cc:#ffc83a;--tap:60px;
+  --sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.35 "Arial Rounded MT Bold",Fredoka,Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
-body{min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
-button{font:inherit;color:inherit;touch-action:manipulation}
-.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
-header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#24112b,#170f1d)}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.35 "Arial Rounded MT Bold",Fredoka,Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;overflow:hidden;touch-action:manipulation}
+body{height:100dvh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;touch-action:manipulation;
+  background:radial-gradient(120% 60% at 50% -10%,#3a1840 0%,transparent 60%),var(--bg)}
+button{font:inherit;color:inherit;touch-action:manipulation;cursor:pointer}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+header{flex:none;display:flex;align-items:center;gap:10px;padding:calc(6px + var(--st)) calc(10px + var(--sr)) 6px calc(12px + var(--sl));border-bottom:1px solid var(--line);background:linear-gradient(180deg,#2a1230,#170f1d)}
 header .me{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
-header .dot{width:28px;height:28px;border-radius:50%;background:var(--pc);flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.15);display:grid;place-items:center;color:#1b1020;font-weight:800;font-size:15px}
-header b{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-header .stars{font-size:15px;color:var(--gold);white-space:nowrap}
-header .swap{background:none;border:2px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;color:var(--muted);font-size:14px}
-.brand{font-weight:800;letter-spacing:.04em;color:var(--gold);font-size:18px}
-main{flex:1;display:flex;flex-direction:column;padding:14px;gap:12px;overflow:auto}
-.status{font-size:16px;color:var(--muted);text-align:center;min-height:1.3em}
+.dot{width:30px;height:30px;border-radius:50%;background:var(--pc);flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.15);display:inline-grid;place-items:center;color:#1b1020;font-weight:800;font-size:15px}
+.dot.sm{width:14px;height:14px;box-shadow:none;font-size:0}
+header b{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+header .bdg{font-size:15px;color:var(--gold);white-space:nowrap;font-weight:700}
+header .swap{flex:none;background:none;border:2px solid var(--line);border-radius:999px;padding:0 14px;min-height:56px;min-width:56px;color:var(--muted);font-size:14px;font-weight:700}
+.brand{font-weight:800;letter-spacing:.06em;color:var(--gold);font-size:18px;text-shadow:0 0 12px rgba(255,200,58,.35)}
+#banner{flex:none}
+.banner{margin:0;padding:10px calc(14px + var(--sr)) 10px calc(14px + var(--sl));background:var(--pc);color:#1b1020;font-weight:900;font-size:21px;letter-spacing:.03em;text-transform:uppercase;text-align:center;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.18) 0 10px,transparent 10px 20px)}
+.banner small{display:block;font-size:14px;font-weight:700;text-transform:none;letter-spacing:0}
+.banner.flash{animation:fl .5s ease-out 2}
+@keyframes fl{0%{filter:brightness(1.6)}100%{filter:none}}
+#wrap,#left{flex:1;min-height:0;display:flex;flex-direction:column}
+main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px calc(12px + var(--sr)) 12px calc(12px + var(--sl));display:flex;flex-direction:column;gap:12px}
+#dock{flex:none;padding:8px calc(12px + var(--sr)) calc(10px + var(--sb)) calc(12px + var(--sl));display:flex;flex-direction:column;gap:10px;background:linear-gradient(0deg,#170f1d 70%,rgba(23,15,29,0))}
+#dock:empty{display:none}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.status{font-size:16px;color:var(--muted);text-align:center}
 .big{font-size:26px;font-weight:800;text-align:center;margin:6px 0}
-.card{background:var(--card);border-radius:20px;padding:14px 16px;border-top:6px solid var(--cc)}
-.card .hd{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
-.card .qt{font-size:20px;font-weight:700;margin:0}
-.card ol{margin:6px 0 0;padding-left:22px}.card li{margin:4px 0}
+.card{background:var(--card);border-radius:20px;padding:12px 14px 14px;border-top:6px solid var(--cc);box-shadow:0 6px 24px rgba(0,0,0,.3)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;background:rgba(255,255,255,.1);font-size:13px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.chip.subj{background:var(--cc);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+.chip.gold{background:var(--gold);color:#2b1b27}.chip.hot{background:var(--hot);color:#fff}
+.who{font-size:15px;color:var(--muted);display:flex;align-items:center;gap:6px;margin:0 0 6px}
+.card .qt{font-size:21px;font-weight:700;margin:0;line-height:1.3}
+.card ol{margin:6px 0 0;padding-left:24px;font-size:19px}.card li{margin:4px 0}
 .verdict{font-size:24px;font-weight:800;text-align:center;padding:12px;border-radius:16px}
-.verdict.ok{background:rgba(47,191,113,.2);color:#7ff0b0}.verdict.no{background:rgba(229,72,77,.18);color:#ffb1b3}.verdict.st{background:rgba(255,200,58,.18);color:var(--gold)}
+.verdict.ok{background:rgba(47,191,113,.2);color:#8ff5bd}.verdict.no{background:rgba(229,72,77,.2);color:#ffc0c2}.verdict.st{background:rgba(255,200,58,.18);color:var(--gold)}
 .ans{font-size:22px;font-weight:800;text-align:center;color:var(--gold)}
-.fact{font-size:15px;color:var(--muted)}
-.acts{display:flex;flex-direction:column;gap:12px;margin-top:auto}
-.b{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:12px 16px;border-radius:18px;border:3px solid var(--line);background:#33283f;font-size:20px;font-weight:700;text-align:left;cursor:pointer;transition:transform .08s}
+.fact{font-size:16px;color:var(--muted);margin:0}
+.acts{display:flex;flex-direction:column;gap:10px}
+.b{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:10px 16px;border-radius:18px;border:3px solid var(--line);background:#33283f;font-size:20px;font-weight:700;text-align:left;transition:transform .08s}
 .b:active{transform:scale(.97)}
+.b>span{flex:1;min-width:0;overflow-wrap:anywhere}
 .b kbd{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);font:800 18px inherit}
 .b small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
-.b.main{justify-content:center;text-align:center;background:linear-gradient(180deg,#ffd75e,#ffb703);border-color:#ffe39a;color:#2b1b27;font-size:24px;min-height:84px}
+.b.main{justify-content:center;text-align:center;background:linear-gradient(180deg,#ffd75e,#ffb703);border-color:#ffe39a;color:#2b1b27;font-size:23px;min-height:72px;box-shadow:0 4px 0 #b37a00}
+.b.main>span{flex:none}
+.b.main small{color:#5a3b10}
+.b.alt{justify-content:center;text-align:center}
+.b.life{font-size:17px;min-height:56px;border-style:dashed;justify-content:center;text-align:center;padding:6px 8px}.b.life>span{flex:none}
+.lifes{display:flex;flex-direction:column;gap:6px}.lrow{display:flex;gap:8px}.lrow .b{flex:1 1 0;min-width:0}
 .b.sel{border-color:var(--gold);background:#4a3a1a;box-shadow:0 0 0 3px rgba(255,200,58,.35)}
-.b[disabled]{opacity:.45}
+.b.sel kbd{background:var(--gold);color:#2b1b27}
+.b[disabled]{opacity:.5}
+.b.sent{opacity:1;border-color:var(--ok)}
+.tick{flex:none;font-size:15px;font-weight:800;color:#8ff5bd;white-space:nowrap}
+.b.main .tick{color:#0e5a2f}
 .b .sw{flex:none;width:22px;height:22px;border-radius:7px;background:var(--sw,#888)}
-.lockbar{position:sticky;bottom:0;padding-top:6px}
+.opts{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.opts li{display:flex;gap:10px;align-items:center;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.06);font-size:18px}
+.opts kbd{flex:none;width:30px;height:30px;border-radius:9px;display:grid;place-items:center;background:rgba(255,255,255,.12);font:800 15px inherit}
 .seats{display:flex;flex-direction:column;gap:12px}
-.seat{border-left:12px solid var(--pc)}
-.wait{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;flex:1;text-align:center}
-.bulbs{display:flex;gap:10px}.bulbs i{width:14px;height:14px;border-radius:50%;background:var(--gold);animation:bl 1.2s infinite}.bulbs i:nth-child(2){animation-delay:.2s}.bulbs i:nth-child(3){animation-delay:.4s}.bulbs i:nth-child(4){animation-delay:.6s}.bulbs i:nth-child(5){animation-delay:.8s}
+.seat{border-left:14px solid var(--pc)}
+.wait{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:8px 0}
+.wait.grow{flex:1}
+.upnow{display:flex;align-items:center;justify-content:center;gap:10px;font-size:22px;font-weight:800}
+.happen{background:rgba(255,255,255,.06);border-radius:16px;padding:10px 14px;font-size:17px;text-align:center}
+.happen b{display:block;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.bulbs{display:flex;gap:10px;justify-content:center}.bulbs i{width:14px;height:14px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold);animation:bl 1.2s infinite}.bulbs i:nth-child(2){animation-delay:.2s}.bulbs i:nth-child(3){animation-delay:.4s}.bulbs i:nth-child(4){animation-delay:.6s}.bulbs i:nth-child(5){animation-delay:.8s}
 @keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
-@media(prefers-reduced-motion:reduce){.bulbs i{animation:none;opacity:.8}.b{transition:none}}
-.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.pad button{min-height:62px;border-radius:16px;border:2px solid var(--line);background:#33283f;font-size:26px;font-weight:800}
+.strip{display:flex;flex-wrap:wrap;gap:6px;justify-content:center}
+.pl{display:flex;align-items:center;gap:6px;padding:5px 10px;border-radius:999px;background:rgba(255,255,255,.07);border:2px solid transparent;font-size:15px;font-weight:700;max-width:100%}
+.pl.up{border-color:var(--pc)}.pl.me{background:rgba(255,255,255,.14)}
+.pl .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:9em}
+.pips{display:inline-flex;gap:3px}.pips i{width:10px;height:10px;border-radius:50%;border:2px solid var(--gold)}.pips i.on{background:var(--gold)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.pad button{min-height:56px;border-radius:16px;border:2px solid var(--line);background:#33283f;font-size:26px;font-weight:800}
 .pad button:active{background:#4a3a5a}
-.gdisp{font-size:34px;font-weight:800;text-align:center;padding:10px;border-radius:16px;background:#0f0914;border:2px solid var(--line);min-height:64px;letter-spacing:.02em}
+.gdisp{font-size:34px;font-weight:800;text-align:center;padding:8px;border-radius:16px;background:#0f0914;border:2px solid var(--line);min-height:60px;letter-spacing:.02em;overflow-wrap:anywhere}
 .gdisp small{font-size:16px;color:var(--muted);font-weight:600}
-.note{font-size:15px;color:var(--muted);text-align:center}
-.err{background:#3a1520;border-radius:16px;padding:12px;text-align:center;color:#ffb1b3}
-.ver{font-size:11px;color:var(--muted);opacity:.6;text-align:center;padding:6px}
+.timer{height:16px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--hot),var(--gold));transition:width 1s linear}
+.count{font-size:54px;font-weight:900;text-align:center;color:var(--gold);line-height:1}
+.note{font-size:16px;color:var(--muted);text-align:center;margin:0}
+.err{background:#3a1520;border-radius:16px;padding:12px;text-align:center;color:#ffc0c2}
+#net{position:fixed;left:50%;top:calc(8px + var(--st));transform:translateX(-50%);z-index:9;background:#3a1520;color:#fff;border:2px solid var(--hot);border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;box-shadow:0 6px 20px rgba(0,0,0,.5);max-width:calc(100% - 20px);text-align:center}
+body.off main,body.off #dock{pointer-events:none;opacity:.55}
+.ver{font-size:11px;color:var(--muted);opacity:.6;text-align:center;padding:2px 0 calc(2px + var(--sb))}
+body.ingame .ver{display:none}
+/* landscape phones: question on the left, controls in the thumb zone on the right */
+@media (orientation:landscape) and (max-height:560px){
+  /* header and question on the left, the dock gets the full height on the right */
+  body{display:grid;grid-template-columns:minmax(0,1fr) min(46%,460px);grid-template-rows:auto minmax(0,1fr) auto;grid-template-areas:"head dock" "left dock" "ver dock"}
+  body:has(#dock:empty){grid-template-columns:minmax(0,1fr) 0}
+  header{grid-area:head}#wrap{display:contents}#left{grid-area:left}.ver{grid-area:ver}
+  #dock{grid-area:dock;overflow-y:auto;justify-content:flex-end;background:none;border-left:1px solid var(--line);padding-top:calc(8px + var(--st));padding-bottom:calc(8px + var(--sb))}
+  .banner{font-size:17px;padding-top:6px;padding-bottom:6px}.banner small{display:inline;margin-left:8px}
+  .b.main{min-height:56px;font-size:21px}
+  header{padding-top:4px;padding-bottom:4px}
+  #dock .gdisp{display:none}
+}
+@media (min-width:700px){main,#dock{padding-left:max(24px,calc((100% - 640px)/2));padding-right:max(24px,calc((100% - 640px)/2))}.card .qt{font-size:24px}}
+@media (orientation:landscape) and (max-height:560px) and (min-width:700px){main{padding-left:24px;padding-right:24px}#dock{padding-left:16px;padding-right:calc(16px + var(--sr))}}
+/* short screens: a 4-wide keypad, and the guess shows in the lock button */
+@media (max-height:740px){.pad{grid-template-columns:repeat(4,1fr)}.gdisp.dk{display:none}}
+@media (max-height:600px){.banner small{display:none}.banner{font-size:19px;padding-top:7px;padding-bottom:7px}}
+.gl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:17px}.gl li{display:flex;align-items:center;gap:8px}.gl li.win{color:var(--gold);font-weight:800}
+@media(prefers-reduced-motion:reduce){.bulbs i{animation:none;opacity:.85}.b{transition:none}.b:active{transform:none}.banner.flash{animation:none}.timer i{transition:none}}
 </style></head>
 <body>
-<header><div class="me" id="me"><span class="brand">THE GRAND QUIZ</span></div><button class="swap" id="swap" hidden>Switch player</button></header>
-<main id="app"><div class="wait"><div class="bulbs"><i></i><i></i><i></i><i></i><i></i></div><p>Connecting to the game…</p></div></main>
+<header><div class="me" id="me"><span class="brand">THE GRAND QUIZ</span></div><button class="swap" id="swap" type="button" hidden>Switch player</button></header>
+<div id="wrap"><div id="left"><div id="banner"></div><main id="app"><div class="wait grow"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p>Connecting to the game…</p></div></main></div><div id="dock"></div></div>
+<div id="net" hidden role="status"></div>
 <div id="sr" class="sr" role="status" aria-live="polite"></div>
-<div class="ver">The Grand Quiz 1.3.0+3e9622d</div>
+<div class="ver">The Grand Quiz 1.3.0+343ddb5</div>
 <script>
 (()=>{
+/* One-tap answering: false = tap an answer to select it, then "Lock it in" (swipe-safe). Set true to answer on the first tap. */
+const ONE_TAP=false;
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const DK='grandquiz-phone-dev';
-let dev=localStorage.getItem(DK);if(!dev){dev='p'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem(DK,dev)}
-let st=null,v='',fails=0,sel=null,selQ=null,guess='',guessQ=null,sent=null,lastTurnKey='',pickSeat=false,lastHtml='',myOld=-1;
+const DK='grandquiz-phone-dev',GK='grandquiz-phone-guess';
+let dev=null;try{dev=localStorage.getItem(DK)}catch(e){}
+if(!dev){dev='p'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);try{localStorage.setItem(DK,dev)}catch(e){}}
+let st=null,v='',fails=0,failSince=0,hadGame=false,sel=null,selQ=null,guess='',guessQ=null,sent=null,sentSig='',sentAt=0,lastBanner='',pickSeat=false,confirmSeat=-1,lastPaint={},lastSay='',lastVerdict='';
+const N=()=>Object.assign({host:'Jackpot Jack',one:'Badge',many:'Badges'},st&&st.names||{});
+/* the game still says "seal" internally: show the prize word instead */
+const W=s=>{const n=N();return String(s??'').replace(/\bseals\b/g,n.many.toLowerCase()).replace(/\bSeals\b/g,n.many).replace(/\bseal\b/g,n.one.toLowerCase()).replace(/\bSeal\b/g,n.one)};
 const me=()=>st&&st.players?st.players.findIndex(p=>p.dev===dev):-1;
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
-const say=t=>{$('sr').textContent=t};
-async function post(m){m.dev=dev;m.v=st&&st.v;try{await fetch('/api/act',{method:'POST',body:JSON.stringify(m),headers:{'Content-Type':'text/plain'}})}catch(e){}}
-function act(a){buzz(15);sent=a.k;post({k:'act',id:a.k});render(true)}
+const say=t=>{if(!t||t===lastSay)return;lastSay=t;const r=$('sr');r.textContent='';setTimeout(()=>{r.textContent=t},30)};
+const TYPES={mc:'Multiple choice',tf:'True or false',ladder:'Clue ladder',closest:'Closest number',first:'Which came first',odd:'Odd one out',list:'Rapid list'};
+const PRIMARY=new Set(['roll','cont','intro','show','go','tabledone','lock','judge']);
+async function post(m){m.dev=dev;m.v=st&&st.v;m.ctx=st&&st.ctx;try{await fetch('/api/act',{method:'POST',body:JSON.stringify(m),headers:{'Content-Type':'text/plain'}})}catch(e){}}
+/* what the phone's controls depend on: when it changes the laptop has acted on our tap, so the buttons come back */
+const sigOf=s=>s?JSON.stringify([s.ctx,s.acts,s.card&&[s.card.clues&&s.card.clues.length,s.card.ans,s.card.done],s.voted]):'';
+function act(a){buzz(15);sent=a.k;sentSig=sigOf(st);sentAt=Date.now();post({k:'act',id:a.k});say('Sent');render(true)}
 function mayDo(a,i){if(i<0)return false;return a.who==='all'||(a.who==='turn'&&i===st.turn)||(a.who==='ans'&&i===st.ans)||(a.who==='others'&&i!==st.turn)}
+const pips=(n,t)=>`<span class="pips" aria-hidden="true">${Array.from({length:t},(_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</span>`;
+function strip(i){const P=st.players,n=N(),up=st.phase==='question'?st.ans:st.turn;
+  return `<div class="strip" aria-label="Standings">${P.map((p,j)=>`<span class="pl ${j===up?'up':''} ${j===i?'me':''}" style="--pc:${esc(p.col)}"><span class="dot sm"></span><span class="nm">${esc(p.n)}${j===i?' (you)':''}</span>${pips(p.s,st.target)}<span class="sr">${p.s} of ${st.target} ${esc(n.many)}</span></span>`).join('')}</div>`}
+const bulbs='<div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>';
 
 function render(force){
-  const app=$('app');let h='';const i=me();
-  if(!st){return}
+  if(!st)return;
+  if(st.none){if(hadGame)return; return paintAll('',`<div class="wait grow">${bulbs}<p class="big">You're connected!</p><p class="note">Waiting for the game on the big screen.</p></div>`,'',force)}
+  const i=me();document.body.classList.toggle('ingame',!!st.game&&i>=0);
   if(!st.game){$('me').innerHTML='<span class="brand">THE GRAND QUIZ</span>';$('swap').hidden=true;
-    h=`<div class="wait"><div class="bulbs"><i></i><i></i><i></i><i></i><i></i></div><p class="big">You're connected!</p><p class="note">Waiting for the game to start on the big screen. Your name will appear here.</p></div>`;return paint(h,force)}
-  const P=st.players;
+    return paintAll('',hadGame?`<div class="wait grow">${bulbs}<p class="big">Game paused</p><p class="note">The big screen is back at the start. Press "Continue saved game" on the laptop and this phone picks up where you left off.</p></div>`
+      :`<div class="wait grow">${bulbs}<p class="big">You're connected!</p><p class="note">Waiting for the game to start on the big screen. Your name will appear here.</p></div>`,'',force)}
+  hadGame=true;const P=st.players;
+  if(sent&&(sigOf(st)!==sentSig||Date.now()-sentAt>5000))sent=null;
+  if(confirmSeat>=0&&P[confirmSeat]){const p=P[confirmSeat];
+    return paintAll('',`<div class="wait grow"><span class="dot" style="--pc:${esc(p.col)};width:56px;height:56px;font-size:26px">${esc((p.n[0]||'?').toUpperCase())}</span><p class="big">${esc(p.n)} is already playing on another phone.</p><p class="note">Take over ${esc(p.n)} on this phone? The other phone will go back to "Who are you?".</p></div>`,
+      `<button class="b main" type="button" data-yes="1"><span>Yes, I'm ${esc(p.n)}</span></button><button class="b alt" type="button" data-no="1"><span>Cancel</span></button>`,force)}
   if(i<0||pickSeat){$('me').innerHTML='<span class="brand">THE GRAND QUIZ</span>';$('swap').hidden=i<0;
-    h=`<p class="big">Who are you?</p><div class="seats">${P.map((p,j)=>`<button class="b seat" data-seat="${j}" style="--pc:${esc(p.col)}"><span>${esc(p.n)}${p.dev&&p.dev!==dev?'<small>Already on another phone. Tap to take over.</small>':''}${p.dev===dev?'<small>This phone</small>':''}</span></button>`).join('')}</div><p class="note">Pick your name. Players without a phone use the laptop.</p>`;
-    return paint(h,force)}
-  const p=P[i];document.documentElement.style.setProperty('--pc',p.col);
-  $('me').innerHTML=`<span class="dot">${esc((p.n[0]||'?').toUpperCase())}</span><b>${esc(p.n)}</b><span class="stars" aria-label="${p.s} of ${st.target}">★ ${p.s}/${st.target}${p.tok?` · ${'●'.repeat(p.tok)}`:''}</span>`;$('swap').hidden=false;
+    return paintAll('',`<p class="big">Who are you?</p><div class="seats">${P.map((p,j)=>`<button class="b seat" type="button" data-seat="${j}" style="--pc:${esc(p.col)}"><span>${esc(p.n)}${p.dev&&p.dev!==dev?'<small>On another phone</small>':''}${p.dev===dev?'<small>This phone</small>':''}</span></button>`).join('')}</div><p class="note">Pick your name. Players without a phone use the laptop.</p>`,
+      i>=0?`<button class="b alt" type="button" data-back="1"><span>Back to the game</span></button>`:'',force)}
+  const p=P[i],n=N();document.documentElement.style.setProperty('--pc',p.col);
+  $('me').innerHTML=`<span class="dot" aria-hidden="true">${esc((p.n[0]||'?').toUpperCase())}</span><b>${esc(p.n)}</b><span class="bdg" aria-label="${p.s} of ${st.target} ${esc(n.many)}${p.tok?`, ${p.tok} lifeline token${p.tok>1?'s':''}`:''}">★ ${p.s}/${st.target}${p.tok?` · ${'●'.repeat(p.tok)}`:''}</span>`;$('swap').hidden=false;
   const mine=(st.acts||[]).filter(a=>mayDo(a,i)&&!(a.kind==='vote'&&(st.voted||[]).includes(i)));
+  const c=st.card,myTurn=st.turn===i,q=st.phase==='question'&&c&&!c.done,answering=q&&st.ans===i;
   const cur=P[st.phase==='question'?st.ans:st.turn]||P[st.turn];
-  const myTurn=st.turn===i,answering=st.phase==='question'&&st.ans===i;
-  const tk=st.phase+':'+st.turn+':'+st.ans+':'+(st.card&&st.card.id);if(tk!==lastTurnKey){lastTurnKey=tk;sent=null;if(answering||(myTurn&&st.phase==='roll'))buzz([60,40,60])}
-  if(st.win){h=`<div class="wait"><p class="big" style="color:var(--gold)">${esc(st.win.title)}</p><p class="note">Look at the big screen for tonight's awards.</p></div>`;return paint(h,force)}
-  if(st.intro){h=`<div class="wait"><p class="big">You're in, ${esc(p.n)}!</p><p class="note">Meet tonight's contestants on the big screen.</p></div>`+actsHtml(mine);return paint(h,force)}
-  const c=st.card;
-  if(c){h+=`<div class="card" style="--cc:${esc(c.col||'var(--gold)')}"><div class="hd">${esc(c.head)}</div>${c.clues&&c.clues.length?`<ol>${c.clues.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${c.q?`<p class="qt">${esc(c.q)}</p>`:''}</div>`;
-    if(c.note)h+=`<p class="note">${esc(c.note)}</p>`;
-    if(c.done){h+=`<div class="verdict ${c.ok===1?'ok':c.ok===2?'st':'no'}">${esc(c.verdict||'')}</div>`;if(c.ans)h+=`<div class="ans">${esc(c.ans)}</div>`;if(c.fact)h+=`<p class="fact">${esc(c.fact)}</p>`}
-    else if(c.ans)h+=`<div class="ans">${esc(c.ans)}</div>`}
-  else h+=`<p class="status">${esc(st.msg)}</p>`;
-  if(st.guess&&c&&!c.done){h+=guessHtml(i);return paint(h,force)}
-  if(!mine.length){h+=`<div class="wait"><div class="bulbs"><i></i><i></i><i></i><i></i><i></i></div><p>${st.phase==='question'&&!c.done?`${esc(cur.n)} is answering…`:myTurn?'Watch the big screen…':`${esc(P[st.turn].n)}'s turn`}</p></div>`}
-  else h+=actsHtml(mine);
-  paint(h,force)}
 
-function actsHtml(mine){
-  const ans=mine.filter(a=>a.kind==='answer'),rest=mine.filter(a=>a.kind!=='answer');
-  let h='<div class="acts">';
-  if(ans.length){const q=st.card&&st.card.id;if(selQ!==q){sel=null;selQ=q}
-    h+=ans.map(a=>`<button class="b ${sel===a.k?'sel':''}" data-a="${esc(a.k)}" ${sent&&sent!==a.k?'disabled':''}>${a.key?`<kbd>${esc(a.key)}</kbd>`:''}<span>${esc(a.label)}</span></button>`).join('');
-    if(sel&&ans.some(a=>a.k===sel)&&!sent)h+=`<div class="lockbar"><button class="b main" data-lock="1">Lock it in</button></div>`;
-    if(sent&&ans.some(a=>a.k===sent))h+=`<p class="note">Locked in. Watch the big screen!</p>`}
-  const prim=new Set(['roll','cont','intro','show','go','tabledone','lock']);
-  h+=rest.map(a=>`<button class="b ${prim.has(a.kind)?'main':''}" data-a="${esc(a.k)}" ${a.col?`style="--sw:${esc(a.col)}"`:''} ${sent===a.k?'disabled':''}>${a.col?'<span class="sw"></span>':''}<span>${esc(a.label)}${a.sub?`<small>${esc(a.sub)}</small>`:''}</span></button>`).join('');
-  return h+'</div>'}
+  if(st.win){say(W(st.win.title));
+    return paintAll('',`<div class="wait grow"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="big" style="color:var(--gold)">${esc(W(st.win.title))}</p><p class="note">Look at the big screen for tonight's awards.</p></div>${strip(i)}`,'',force)}
+  if(st.intro){return paintAll('',`<div class="wait grow">${bulbs}<p class="big">You're in, ${esc(p.n)}!</p><p class="note">Meet tonight's contestants on the big screen. ${esc(n.host)} is your host.</p></div>${strip(i)}`,dockHtml(mine),force)}
 
-function guessHtml(i){
-  const g=st.guess,have=g.have[i],q=st.card.id;if(guessQ!==q){guessQ=q;guess=''}
-  const who=st.players.map((p,j)=>g.have[j]?'✓ '+esc(p.n):'').filter(Boolean).join(' · ');
-  return `<div class="gdisp" aria-live="polite">${guess?esc(guess):'<small>Your guess</small>'}${g.unit&&guess?` <small>${esc(g.unit)}</small>`:''}</div>
-  ${have?`<p class="note">Locked in ✓ You can still change it until everyone's in.</p>`:'<p class="note">Your guess stays secret.</p>'}
-  <div class="pad">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k=>`<button data-k="${k}" aria-label="${k==='⌫'?'Delete':k}">${k}</button>`).join('')}</div>
-  <div class="acts"><button class="b main" data-guess="1" ${guess?'':'disabled'}>${have?'Change my guess':'Lock in my guess'}</button></div>${who?`<p class="note">${who}</p>`:''}`}
+  /* the banner: unmistakable when this phone has something to do */
+  let bn='',bs='';
+  const has=k=>mine.some(a=>a.kind===k);
+  if(st.guess&&q&&!st.guess.have[i]){bn='Secret guess!';bs='Everyone guesses. Closest wins.'}
+  else if(answering&&c.stealer===i){bn='Steal!';bs=`${P[st.turn].n} missed. Your chance to answer.`}
+  else if(answering&&(has('answer')||has('show')||has('judge')||has('go')||has('clue')||has('lock')))bn='Your question!';
+  else if(has('vote')){bn='Ask the table: your vote';bs=`Help ${P[st.turn].n}. One vote each.`}
+  else if(has('oppick')){bn=`Pick ${P[st.turn].n}'s final subject`;bs='First tap counts.'}
+  else if(myTurn&&has('roll'))bn='Your turn! Roll the die';
+  else if(myTurn&&has('move'))bn='Your turn! Pick where to go';
+  else if(myTurn&&has('level'))bn='Your turn! Pick your level';
+  else if(myTurn&&has('wager'))bn='Final wager!';
+  else if(myTurn&&has('tabledone'))bn='The table has voted';
+  const bk=bn?bn+'|'+st.ctx:'';
+  if(bk&&bk!==lastBanner&&bn!==lastBanner.split('|')[0]){buzz([60,40,60]);say(bn+(bs?' '+bs:''))}
+  const flash=bk&&bk!==lastBanner;lastBanner=bk;
+  const banner=bn?`<p class="banner${flash?' flash':''}">${esc(bn)}${bs?`<small>${esc(bs)}</small>`:''}</p>`:'';
 
-function paint(h,force){if(h===lastHtml&&!force)return;lastHtml=h;const y=$('app').scrollTop;$('app').innerHTML=h;$('app').scrollTop=y}
+  let h='';
+  if(c)h+=cardHtml(c,i);
+  if(c&&c.done&&c.verdict&&c.verdict!==lastVerdict){lastVerdict=c.verdict;say(W(c.verdict))}
+  /* closest number: secret keypad */
+  if(st.guess&&q){const g=guessParts(i,mine);return paintAll(banner,h+g.main,g.dock,force)}
+  const ans=mine.filter(a=>a.kind==='answer'||a.kind==='vote'),others=mine.filter(a=>a.kind!=='answer'&&a.kind!=='vote'&&!PRIMARY.has(a.kind)),prim=mine.filter(a=>PRIMARY.has(a.kind));
+  if(ans.length)h+=answersHtml(ans);
+  else if(q){const vis=(st.acts||[]).filter(a=>a.kind==='answer'||a.kind==='vote');
+    if(vis.length)h+=`<ol class="opts" aria-label="Answers on the big screen">${vis.map(a=>`<li>${a.key?`<kbd>${esc(a.key)}</kbd>`:''}<span>${esc(a.label)}</span></li>`).join('')}</ol>`}
+  const lifes=others.filter(a=>a.kind==='life'),rest=others.filter(a=>a.kind!=='life');
+  if(rest.length)h+=`<div class="acts">${rest.map(btn).join('')}</div>`;
+  if(lifes.length)h+=`<div class="lifes" role="group" aria-label="Lifelines (${p.tok} token${p.tok===1?'':'s'})"><p class="note">Lifelines · ${'●'.repeat(p.tok)}</p><div class="lrow">${lifes.map(a=>btn({...a,label:a.label.replace(/^Lifeline:\s*/i,'').replace(/^swap question$/i,'Swap').replace(/^ask the table$/i,'Ask the table')})).join('')}</div></div>`;
+  if(!mine.length||(!ans.length&&!others.length&&!(c&&c.done))){h+=waitHtml(i,mine.length>0)}
+  else if(c&&c.done)h+=strip(i);
+  paintAll(banner,h,dockHtml(prim,ans),force)}
+
+function cardHtml(c,i){const n=N(),P=st.players;let ch=`<span class="chip subj">${esc(W(c.subj||''))}</span>`;
+  if(c.kind==='question'){if(c.hc)ch+=`<span class="chip hot">Host's Choice</span>`;if(c.lvl)ch+=`<span class="chip">${esc(c.lvl)}</span>`;if(c.type)ch+=`<span class="chip">${esc(TYPES[c.type]||c.type)}</span>`;
+    if(c.badge==='final')ch+=`<span class="chip gold">★ Final ${esc(n.one)}</span>`;else if(c.badge==='live')ch+=`<span class="chip gold">★ ${esc(n.one)} question</span>`;else if(c.badge==='won')ch+=`<span class="chip">${esc(n.one)} already won</span>`;
+    if(c.wager)ch+=`<span class="chip hot">Wager</span>`}
+  else if(c.tag)ch+=`<span class="chip">${esc(W(c.tag))}</span>`;
+  let h=`<div class="card" style="--cc:${esc(c.col||'var(--gold)')}"><div class="chips">${ch}</div>`;
+  if(c.kind==='question'&&!c.done){const a=P[st.ans];if(a)h+=`<p class="who"><span class="dot sm" style="--pc:${esc(a.col)}"></span>${st.ans===i?'You':esc(a.n)}${c.stealer!=null?' (stealing)':' answering'}</p>`}
+  if(c.clues&&c.clues.length)h+=`<ol>${c.clues.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`;
+  if(c.q)h+=`<p class="qt">${esc(W(c.q))}</p>`;
+  h+='</div>';
+  if(c.table&&!c.done)h+=`<p class="note">Ask the table: ${c.table.votes} of ${c.table.of} vote${c.table.of===1?'':'s'} in.</p>`;
+  if(c.list&&c.list.secs){const mx=c.list.max||c.list.secs;h+=`<div class="count" aria-hidden="true">${c.list.secs}</div><div class="timer" role="progressbar" aria-label="Seconds left" aria-valuemin="0" aria-valuemax="${mx}" aria-valuenow="${c.list.secs}"><i style="width:${c.list.secs/mx*100}%"></i></div><p class="note">${c.list.running?'Say them out loud!':'The clock starts when the host finishes.'}</p>`}
+  if(c.done){const cl=c.type==='closest';h+=`<div class="verdict ${cl?'st':c.ok===1?'ok':c.ok===2?'st':'no'}">${cl?'★ ':c.ok===1?'✓ ':c.ok===2?'★ ':'✗ '}${esc(W(c.verdict||(c.ok?'Correct!':'Not this time')))}</div>`;if(c.ans)h+=`<div class="ans">${esc(c.ans)}</div>`;
+    if(c.guesses&&c.guesses.length)h+=`<ul class="gl" aria-label="Everyone's guesses">${c.guesses.map(g=>`<li class="${g.w?'win':''}"><span class="dot sm" style="--pc:${esc(g.col||'#888')}"></span>${esc(g.t)}</li>`).join('')}</ul>`;if(c.fact)h+=`<p class="fact"><b>Did you know?</b> ${esc(c.fact)}</p>`}
+  else if(c.ans)h+=`<div class="ans">${esc(c.ans)}</div>`;
+  return h}
+
+function waitHtml(i,busy){const P=st.players,c=st.card,cur=P[st.phase==='question'?st.ans:st.turn]||P[st.turn],myTurn=st.turn===i;
+  const doing={roll:'is about to roll',choose:'is picking a square',moving:'is on the move',level:'is picking a level',wager:'is deciding on a wager',oppick:'is waiting for the rivals',question:c&&c.stealer!=null?'is trying to steal':'is answering'}[st.phase]||'is up';
+  let h='';
+  if(!busy){h+=`<div class="wait">${bulbs}`;
+    if(st.phase==='question'&&st.ans===i)h+=`<p class="upnow">Over to you on the big screen</p>`;
+    else if(myTurn&&st.phase!=='question')h+=`<p class="upnow">Watch the big screen…</p>`;
+    else h+=`<p class="upnow"><span class="dot" style="--pc:${esc(cur.col)}">${esc((cur.n[0]||'?').toUpperCase())}</span>${esc(cur.n)} ${doing}</p>`;
+    h+='</div>'}
+  if(st.msg&&!(c&&st.phase==='question'))h+=`<div class="happen" aria-live="off"><b>What's happening</b>${esc(W(st.msg))}</div>`;
+  return h+strip(i)}
+
+function btn(a){const isSent=sent===a.k,dis=sent!=null;
+  return `<button class="b ${PRIMARY.has(a.kind)?'main':a.kind==='life'?'life':''} ${isSent?'sent':''}" type="button" data-a="${esc(a.k)}" ${a.col?`style="--sw:${esc(a.col)}"`:''} ${dis?'disabled':''}>${a.col?'<span class="sw"></span>':''}<span>${esc(W(a.label))}${a.sub?`<small>${esc(W(a.sub))}</small>`:''}</span>${isSent?'<span class="tick">Sent ✓</span>':''}</button>`}
+
+function answersHtml(ans){const q=st.card&&(st.card.id+(st.card.table?'v':''));if(selQ!==q){sel=null;selQ=q}
+  if(sel&&!ans.some(a=>a.k===sel))sel=null;
+  return `<div class="acts" role="group" aria-label="${ans[0].kind==='vote'?'Vote for an answer':'Answers'}">${ans.map(a=>{const isSent=sent===a.k;
+    return `<button class="b ${sel===a.k?'sel':''} ${isSent?'sent':''}" type="button" data-a="${esc(a.k)}" aria-pressed="${sel===a.k}" ${sent?'disabled':''}>${a.key?`<kbd>${esc(a.key)}</kbd>`:''}<span>${esc(a.label)}</span>${isSent?'<span class="tick">Sent ✓</span>':''}</button>`}).join('')}</div>`}
+
+function dockHtml(prim,ans){let h='';ans=ans||[];
+  if(ans.length&&!ONE_TAP){const vote=ans[0].kind==='vote';
+    if(sent&&ans.some(a=>a.k===sent))h+=`<button class="b main sent" type="button" disabled><span>${vote?'Vote sent':'Locked in'}</span><span class="tick">Sent ✓</span></button>`;
+    else if(sel&&!sent)h+=`<button class="b main" type="button" data-lock="1"><span>${vote?'Send my vote':'Lock it in'}</span></button>`;
+    else h+=`<button class="b main" type="button" data-hint="1" disabled aria-disabled="true"><span>${vote?'Tap an answer to vote':'Tap an answer'}</span></button>`}
+  const judge=prim.filter(a=>a.kind==='judge'),rest=prim.filter(a=>a.kind!=='judge');
+  if(judge.length)h+=`<div class="row2">${judge.sort((a,b)=>a.k<b.k?-1:1).map(btn).join('')}</div>`;
+  h+=rest.map(btn).join('');return h}
+
+function guessParts(i,mine){const g=st.guess,have=g.have[i],q=st.card.id;
+  if(guessQ!==q){guessQ=q;guess='';try{const s=JSON.parse(sessionStorage.getItem(GK)||'{}');if(s.q===q)guess=s.g||''}catch(e){}}
+  const P=st.players,inN=g.have.filter(Boolean).length,n=N();
+  const who=P.map((p,j)=>`<span class="pl ${g.have[j]?'up':''}" style="--pc:${esc(p.col)}"><span class="dot sm"></span><span class="nm">${esc(p.n)}</span>${g.have[j]?'✓':'…'}</span>`).join('');
+  const main=`<div class="gdisp dk" role="status" aria-label="Your guess">${guess?esc(guess):'<small>Your secret guess</small>'}${g.unit&&guess?` <small>${esc(g.unit)}</small>`:''}</div>
+  <p class="note">${have?`Locked in ✓ Only this phone knows your guess. You can change it until everyone's in.`:'Only you can see this. Nobody else sees it until the reveal.'}</p>
+  <div class="strip" aria-label="Who has guessed">${who}</div>${inN===P.length?'<p class="note">Everyone is in! Revealing…</p>':''}`;
+  const lockAll=mine.find(a=>a.kind==='lock');
+  const dock=`<div class="pad">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k=>`<button type="button" data-k="${k}" aria-label="${k==='⌫'?'Delete':k==='.'?'Decimal point':k}">${k}</button>`).join('')}</div>
+  <button class="b main" type="button" data-guess="1" ${guess?'':'disabled'}><span>${have?'Change my guess':'Lock in my guess'}${guess?`<small>${esc(guess)}${g.unit?' '+esc(g.unit):''}</small>`:''}</span></button>${have&&lockAll?btn({...lockAll,kind:'lockall',label:'Reveal now (lock everyone in)'}):''}`;
+  return {main,dock}}
+
+function paint(id,h,force){if(lastPaint[id]===h&&!force)return;lastPaint[id]=h;const el=$(id),y=el.scrollTop;el.innerHTML=h;el.scrollTop=y}
+function paintAll(banner,main,dock,force){paint('banner',banner,force);paint('app',main,force);paint('dock',dock,force)}
+
+/* swipe guard: a touch that moved or scrolled the page is not a tap */
+let down=null;
+document.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:Date.now(),s:$('app').scrollTop,d:$('dock').scrollTop}},{passive:true});
+const wasSwipe=e=>{if(!down||e.detail===0)return false;return Math.abs(e.clientX-down.x)>12||Math.abs(e.clientY-down.y)>12||$('app').scrollTop!==down.s||$('dock').scrollTop!==down.d};
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;
-  if(t.id==='swap'){pickSeat=!pickSeat;render(true);return}
-  if(t.dataset.seat!=null){const j=+t.dataset.seat,p=st.players[j];buzz(20);post({k:'claim',seat:j,force:p.dev&&p.dev!==dev?1:0});pickSeat=false;
-    p.dev=dev;st.players.forEach((x,k)=>{if(k!==j&&x.dev===dev)x.dev=null});render(true);return}
-  if(t.dataset.a!=null){const a=(st.acts||[]).find(x=>x.k===t.dataset.a);if(!a)return;
-    if(a.kind==='answer'){if(sent)return;sel=sel===a.k?null:a.k;buzz(10);render(true);return}
+  if(wasSwipe(e))return;
+  if(t.id==='swap'){pickSeat=!pickSeat;confirmSeat=-1;render(true);return}
+  if(t.dataset.back){pickSeat=false;render(true);return}
+  if(t.dataset.no){confirmSeat=-1;render(true);return}
+  if(t.dataset.seat!=null||t.dataset.yes){const j=t.dataset.yes?confirmSeat:+t.dataset.seat,p=st.players[j];if(!p)return;
+    if(!t.dataset.yes&&p.dev&&p.dev!==dev){confirmSeat=j;render(true);return}
+    buzz(20);post({k:'claim',seat:j,force:p.dev&&p.dev!==dev?1:0});pickSeat=false;confirmSeat=-1;
+    p.dev=dev;st.players.forEach((x,k)=>{if(k!==j&&x.dev===dev)x.dev=null});say(`You are ${p.n}`);render(true);return}
+  if(t.dataset.a!=null){const a=(st.acts||[]).find(x=>x.k===t.dataset.a);if(!a||sent)return;
+    if((a.kind==='answer'||a.kind==='vote')&&!ONE_TAP){sel=sel===a.k?null:a.k;buzz(10);if(sel)say(`Selected ${a.label}. Now lock it in.`);render(true);return}
     act(a);return}
-  if(t.dataset.lock){const a=(st.acts||[]).find(x=>x.k===sel);if(a)act(a);say('Locked in');return}
+  if(t.dataset.lock){if(sent)return;const a=(st.acts||[]).find(x=>x.k===sel);if(a){act(a);say(a.kind==='vote'?'Vote sent':'Locked in')}return}
   if(t.dataset.k!=null){const k=t.dataset.k;buzz(8);if(k==='⌫')guess=guess.slice(0,-1);else if(k==='.'){if(!guess.includes('.'))guess=(guess||'0')+'.'}else if(guess.length<12)guess=(guess==='0'?'':guess)+k;render(true);return}
-  if(t.dataset.guess){if(!guess)return;buzz(25);post({k:'guess',val:guess});say('Guess locked in');return}
+  if(t.dataset.guess){if(!guess)return;buzz(25);try{sessionStorage.setItem(GK,JSON.stringify({q:guessQ,g:guess}))}catch(e){}post({k:'guess',val:guess});say('Guess locked in. It stays secret.');return}
 });
 
+function net(on,long){const n=$('net');document.body.classList.toggle('off',on);n.hidden=!on;
+  if(on)n.textContent=long?"Reconnecting… Is the game still open on the laptop, and is this phone on the same Wi-Fi?":'Reconnecting…'}
 async function poll(){
   try{const r=await fetch('/api/state?d='+dev+'&v='+encodeURIComponent(v),{cache:'no-store'});
-    if(r.status===200){const s=await r.json();st=s;v=String(s.v||'');render()}else if(r.status!==204)throw 0;
-    if(fails){fails=0;render(true)}fails=0}
-  catch(e){fails++;if(fails===4)$('app').innerHTML=`<div class="wait"><p class="big">Lost the game</p><p class="err">Can't reach the laptop. Check this phone is on the same Wi-Fi, and that the game window is still open.</p><p class="note">Trying again…</p></div>`,lastHtml=''}
-  setTimeout(poll,document.hidden?2000:fails?1500:400)}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden){v='';}});
+    if(r.status===200){const s=await r.json();
+      /* a restarted server is empty until the laptop sends the game again: keep the last screen and wait */
+      if(s.none&&hadGame)throw 0;
+      st=s;v=String(s.v||'');render()}else if(r.status!==204)throw 0;
+    else if(sent&&Date.now()-sentAt>5000)render();
+    if(fails){fails=0;net(false);render(true)}}
+  catch(e){if(!fails)failSince=Date.now();fails++;if(fails>=2)net(true,Date.now()-failSince>15000)}
+  setTimeout(poll,document.hidden?2000:fails?1200:350)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)v=''});
+window.__phone={get ONE_TAP(){return ONE_TAP},get state(){return st}};
 poll();
 })();
 </script>
