@@ -310,11 +310,14 @@ function cleanGuess(v){let t=String(v??'').trim();if(!t)return'';
   t=t.replace(/^(about|around|roughly|approximately|approx\.?|maybe|nearly|almost|circa|ca\.|like|over|under)\s+/i,'').replace(/^[$~\u2248\u00a3\u20ac]+\s*/,'').replace(/,/g,'').trim();
   return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)?t:null}
 
+/* setH: only touch the DOM when the markup really changed. render() runs on every die tick and walk step,
+   and rebuilding unchanged parts made the browser redo style and layout for the whole board each time. */
+function setH(el,h){if(el&&el._h!==h){el._h=h;el.innerHTML=h}}
 function render(){
   if(!S)return;
   const p=S.players[S.turn];
   const ini=pawnInitials();
-  tileEls.forEach((el,i)=>{el.querySelector('.pawns').innerHTML=S.players.map((pl,j)=>pl.pos===i?`<i class="pawn" style="--pc:${pl.col}" title="${esc(pl.name)}">${esc(ini[j])}</i>`:'').join('');
+  tileEls.forEach((el,i)=>{setH(el._pw||(el._pw=el.querySelector('.pawns')),S.players.map((pl,j)=>pl.pos===i?`<i class="pawn" style="--pc:${pl.col}" title="${esc(pl.name)}">${esc(ini[j])}</i>`:'').join(''));
     el.classList.toggle('target',S.phase==='choose'&&S.targets.includes(i));
     el.classList.toggle('cur',i===p.pos&&S.phase!=='over');
     const tg=S.phase==='choose'&&S.targets.includes(i);el.tabIndex=tg?0:-1;
@@ -326,14 +329,14 @@ function render(){
   if(S.phase==='choose'){const mv=S.moves||S.targets.map((to,j)=>({to,dir:j?-1:1}));
     act=mv.map(m=>{const i=m.to,t=TILES[i],back=m.dir<0;return `<button class="btn alt dir" data-go="${i}"><span class="sw" style="--c:${t.c!=null?CATS[t.c].col:t.t==='hc'?'#c88a07':'var(--line)'}"></span>${back?'&larr; ':''}${esc(tileName(i))}${m.nudge?' (+1)':''}${back?'':' &rarr;'}</button>`}).join('')}
   hub.style.setProperty('--pc',p.col);document.title=S.phase==='over'?'The Grand Quiz':`${p.name}'s turn · The Grand Quiz`;
-  hub.innerHTML=`<div class="who"><span class="dot" style="--pc:${p.col}"></span>${esc(p.name)}'s turn</div>
+  setH(hub,`<div class="who"><span class="dot" style="--pc:${p.col}"></span>${esc(p.name)}'s turn</div>
   <button class="die" id="die" aria-label="Die showing ${face}" ${S.phase==='roll'?'':'disabled'}><span class="face">${Array.from({length:9},(_,i)=>`<i class="${pips.includes(i)?'on':''}"></i>`).join('')}</span></button>
-  <div class="status">${esc(S.msg||'')}</div><div class="row">${act}</div>`;
-  $('players').innerHTML=S.players.map((pl,i)=>`<div class="pl ${i===S.turn?'now':''}"><span class="dot" style="--pc:${pl.col}"></span><b>${esc(pl.name)}${pl.kid?' (kid)':''}<span class="tok" title="Lifeline tokens">${'<i></i>'.repeat(pl.tok||0)}</span>${pl.nudge?'<span class="nudge" title="Nudge: may move one extra square on the next roll">+1</span>':''}</b>
-    <div class="seals">${CATS.map((c,j)=>`<span class="sl ${pl.seals[j]?'got':''}" style="--c:${c.col}" title="${esc(c.name)}">${pl.seals[j]?ic(c.ic):''}</span>`).join('')}</div></div>`).join('');
+  <div class="status">${esc(S.msg||'')}</div><div class="row">${act}</div>`);
+  setH($('players'),S.players.map((pl,i)=>`<div class="pl ${i===S.turn?'now':''}"><span class="dot" style="--pc:${pl.col}"></span><b>${esc(pl.name)}${pl.kid?' (kid)':''}<span class="tok" title="Lifeline tokens">${'<i></i>'.repeat(pl.tok||0)}</span>${pl.nudge?'<span class="nudge" title="Nudge: may move one extra square on the next roll">+1</span>':''}</b>
+    <div class="seals">${CATS.map((c,j)=>`<span class="sl ${pl.seals[j]?'got':''}" style="--c:${c.col}" title="${esc(c.name)}">${pl.seals[j]?ic(c.ic):''}</span>`).join('')}</div></div>`).join(''));
   {let q=document.getElementById('qstrip');if(!q){q=document.createElement('div');q.id='qstrip';q.setAttribute('aria-label','Standings');document.body.appendChild(q)}
    /* the current player is marked with text (STRIP_NOW), not by colour alone */
-   q.innerHTML=S.players.length>1?S.players.map((pl,i)=>`<div class="qs ${i===S.turn?'now':''}" style="--pc:${pl.col}"><i></i>${i===S.turn?`<em class="qsnow">${STRIP_NOW}</em>`:''}<span>${esc(pl.name)}</span><b>${sealCount(pl)}/${S.set.target}</b></div>`).join(''):''}
+   setH(q,S.players.length>1?S.players.map((pl,i)=>`<div class="qs ${i===S.turn?'now':''}" style="--pc:${pl.col}"><i></i>${i===S.turn?`<em class="qsnow">${STRIP_NOW}</em>`:''}<span>${esc(pl.name)}</span><b>${sealCount(pl)}/${S.set.target}</b></div>`).join(''):'')}
   if(S.msg&&S.msg!==srLast){srLast=S.msg;announce(S.msg)}
   $('goal').textContent=S.set.target===6?`First to collect all six ${NM.many} wins.`:`First to collect any ${S.set.target===3?'three':S.set.target===4?'four':S.set.target} ${NM.many} wins.`;
   if(!busy&&S.phase!=='moving')save(); /* save on settle: never per die tick or walk step */
@@ -882,7 +885,7 @@ const saved=loadSaved();
 try{if(saved){F.n=saved.players.length;saved.players.forEach((p,i)=>F.names[i]=p.name||'')}}catch(e){dropSave()}
 setup();pushSettings();setTimeout(pushSettings,0); // second push for listeners that load after game.js
 {const v=$('gqVersion');if(v)v.textContent='v'+(window.GQ_VERSION||'dev')+(window.GQ_BUILD?' · built '+window.GQ_BUILD:'')} // build stamp (build.py) in the rules footer
-window.__poly={Q,get S(){return S},setText:v=>{F.text=v?'l':'n';applyText();try{localStorage.setItem(KEY+'-set',JSON.stringify(F))}catch(e){}refreshSetup()},get bigText(){return F.text==='l'},
+window.__poly={Q,render,get S(){return S},setText:v=>{F.text=v?'l':'n';applyText();try{localStorage.setItem(KEY+'-set',JSON.stringify(F))}catch(e){}refreshSetup()},get bigText(){return F.text==='l'},
   setHost:on=>{if(!on===(F.host==='off'))return;if(on)F.host=F.hostLast||'bal';else{F.hostLast=F.host;F.host='off';skip()}keepNames();pushSettings();refreshSetup()},get hostOn(){return F.host!=='off'},setHostVol:v=>{F.hostVol=Math.max(0,Math.min(1,+v||0));if(curAudio)curAudio.volume=hostVol();keepNames()},get hostVol(){return hostVol()},
   setSfx:v=>{F.sfx=v?1:0;keepNames();pushSettings();refreshSetup()},get sfx(){return !!+F.sfx},flags:()=>flags(),clearFlags:()=>{try{localStorage.removeItem(FLAGK)}catch(e){}emit('gq:flag',{n:0})},events:EVLOG,awards:()=>awards(),showWin:i=>showWin(S.players[i]),land:()=>land(),ask:o=>ask(o)}; // showWin/awards exposed for smoke tests
 /* closest-number guesses are hidden once entered, so later guessers can't copy them: the value moves to data-v on blur */

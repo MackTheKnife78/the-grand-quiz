@@ -588,38 +588,51 @@ body.fx-cb .fx-bar-win::after{content:"\2605";margin-left:6px}
 #iov.on .card{position:relative}
 
 /* ===== ART layer (art.js): stage backdrop, marquee, emblem, podiums ===== */
-#art-stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:-2;pointer-events:none;display:block}
+#art-stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:-2;pointer-events:none;display:block;overflow:hidden;contain:strict}
+#art-stage .art-l{position:absolute;inset:0;width:100%;height:100%;display:block}
+/* animated layers get their own GPU layer so the compositor runs them without repainting */
+.art-w0,.art-w1,.art-w2,.art-w3,.art-cone,.art-b,.art-glint{will-change:opacity,transform}
 body.art-on{background:#170a2a}
 body.art-on::before{opacity:.16}
+/* the stage art already moves; the huge drifting wash behind it cost more than any other effect (12 fps on a slow 1080p screen) for a change nobody could see at 16% opacity */
+body.art-on::before{animation:none}
+/* art-lite: set by art.js when this screen can't keep up (under ~30 fps), so slow laptops/TVs keep a smooth board: the backdrop holds still, everything else still plays */
+body.art-lite #art-stage *,body.art-lite #wov::before{animation-play-state:paused!important}body.art-lite .art-l{will-change:auto}
 body.art-on::after{display:none}
 .art-sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* light wall: four phase groups pulse (opacity only) */
 .art-w0,.art-w1,.art-w2,.art-w3{opacity:.35;animation:artWall 4s ease-in-out infinite}
 .art-w1{animation-delay:-1s}.art-w2{animation-delay:-2s}.art-w3{animation-delay:-3s}
 @keyframes artWall{0%,100%{opacity:.25}50%{opacity:.85}}
-.art-cone{transform-box:view-box;opacity:.55}
-.art-cone1{transform-origin:315px 0;animation:artSwing 9s ease-in-out infinite alternate}
-.art-cone2{transform-origin:1285px 0;animation:artSwing 11s ease-in-out infinite alternate-reverse}
-.art-cone3{transform-origin:800px 0;animation:artSwing 13s ease-in-out infinite alternate;opacity:.35}
+/* --s: px per viewBox unit (preserveAspectRatio slice), so the swing pivots on each lamp at any screen size */
+#art-stage{--s:max(100vw / 1600,100vh / 900)}
+.art-cone{opacity:.55}
+.art-cone1{transform-origin:calc(50% - 485 * var(--s)) calc(50% - 450 * var(--s));animation:artSwing 9s ease-in-out infinite alternate}
+.art-cone2{transform-origin:calc(50% + 485 * var(--s)) calc(50% - 450 * var(--s));animation:artSwing 11s ease-in-out infinite alternate-reverse}
+.art-cone3{transform-origin:50% calc(50% - 450 * var(--s));animation:artSwing 13s ease-in-out infinite alternate;opacity:.35}
 @keyframes artSwing{from{transform:rotate(-9deg)}to{transform:rotate(9deg)}}
 /* bulbs: three-phase chase */
 .art-b{opacity:.3;animation:artChase 1.2s steps(1,end) infinite}
 .art-b1{animation-delay:-.4s}.art-b2{animation-delay:-.8s}
 @keyframes artChase{0%{opacity:1}33.3%{opacity:.3}100%{opacity:.3}}
 /* marquee title */
-.art-marq{display:block;height:auto;overflow:visible;filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.art-marq{display:block;position:relative;height:auto;overflow:visible}
+.art-marq svg{display:block;width:100%;height:auto}
+.art-mbase{filter:drop-shadow(0 8px 14px rgba(0,0,0,.45))}
+.art-marq .art-mo{position:absolute;inset:0;height:100%}
+.art-gclip{position:absolute;inset:0;overflow:hidden;pointer-events:none}
 .art-marq text{font-family:Fredoka,"Arial Rounded MT Bold",system-ui,sans-serif}
 h1.art-h1{text-shadow:none;line-height:1}
 .art-marq-h{width:clamp(230px,30vw,440px)}
 h1.art-h1 small{margin-top:6px;padding-left:12px;font-size:14px}
 .art-marq-s{width:min(100%,560px);margin:16px auto 0;padding:0 12px;box-sizing:border-box}
-.art-glint{transform:translateX(-80px);animation:artGlint 5s ease-in-out infinite}
-@keyframes artGlint{0%,70%{transform:translateX(-80px);opacity:0}72%{opacity:.35}92%{transform:translateX(700px);opacity:.35}93%,100%{opacity:0;transform:translateX(700px)}}
+.art-glint{opacity:0;transform:translateX(-15%);animation:artGlint 5s ease-in-out infinite}
+@keyframes artGlint{0%,70%{transform:translateX(-15%);opacity:0}72%{opacity:.35}92%{transform:translateX(125%);opacity:.35}93%,100%{opacity:0;transform:translateX(125%)}}
 /* seal / win: gold jackpot chase */
 body.art-gold .art-b{animation-duration:.36s}
 body.art-gold .art-w0,body.art-gold .art-w1,body.art-gold .art-w2,body.art-gold .art-w3{animation:artWallGold .36s steps(2,end) infinite}
 @keyframes artWallGold{0%{opacity:1}50%{opacity:.2}}
-body.art-gold .art-wall rect:not([height="440"]){fill:#ffc83a}
+body.art-gold .art-wall rect{fill:#ffc83a}
 body.art-gold .art-cone{opacity:.9;animation-duration:1.6s}
 body.art-gold .art-marq{animation:artPulse .36s ease-in-out 6 alternate}
 @keyframes artPulse{to{transform:scale(1.04)}}
@@ -3164,7 +3177,7 @@ P-0398|list|1|Olympics|Name as many of the four swimming strokes used in Olympic
 P-0399|mc|1|Board games|In which game do players place hands and feet on colored circles on a mat?|Twister|Jenga|Connect Four|Hungry Hippos|A spinner tells players which color and body part to use next.
 P-0400|odd|2|Olympics|Odd one out: which doesn't belong?|Chess|Archery|Fencing|Rowing|Archery, fencing and rowing are Olympic sports, while chess has its own separate Olympiad.
 </script>
-<script>window.GQ_VERSION='1.3.0+1de6dfb';window.GQ_BUILD='2026-12-02';</script>
+<script>window.GQ_VERSION='1.3.0+9d2773f';window.GQ_BUILD='2026-12-02';</script>
 <script>
 {
 const GAME='The Grand Quiz'; // game name lives here only
@@ -3478,11 +3491,14 @@ function cleanGuess(v){let t=String(v??'').trim();if(!t)return'';
   t=t.replace(/^(about|around|roughly|approximately|approx\.?|maybe|nearly|almost|circa|ca\.|like|over|under)\s+/i,'').replace(/^[$~\u2248\u00a3\u20ac]+\s*/,'').replace(/,/g,'').trim();
   return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)?t:null}
 
+/* setH: only touch the DOM when the markup really changed. render() runs on every die tick and walk step,
+   and rebuilding unchanged parts made the browser redo style and layout for the whole board each time. */
+function setH(el,h){if(el&&el._h!==h){el._h=h;el.innerHTML=h}}
 function render(){
   if(!S)return;
   const p=S.players[S.turn];
   const ini=pawnInitials();
-  tileEls.forEach((el,i)=>{el.querySelector('.pawns').innerHTML=S.players.map((pl,j)=>pl.pos===i?`<i class="pawn" style="--pc:${pl.col}" title="${esc(pl.name)}">${esc(ini[j])}</i>`:'').join('');
+  tileEls.forEach((el,i)=>{setH(el._pw||(el._pw=el.querySelector('.pawns')),S.players.map((pl,j)=>pl.pos===i?`<i class="pawn" style="--pc:${pl.col}" title="${esc(pl.name)}">${esc(ini[j])}</i>`:'').join(''));
     el.classList.toggle('target',S.phase==='choose'&&S.targets.includes(i));
     el.classList.toggle('cur',i===p.pos&&S.phase!=='over');
     const tg=S.phase==='choose'&&S.targets.includes(i);el.tabIndex=tg?0:-1;
@@ -3494,14 +3510,14 @@ function render(){
   if(S.phase==='choose'){const mv=S.moves||S.targets.map((to,j)=>({to,dir:j?-1:1}));
     act=mv.map(m=>{const i=m.to,t=TILES[i],back=m.dir<0;return `<button class="btn alt dir" data-go="${i}"><span class="sw" style="--c:${t.c!=null?CATS[t.c].col:t.t==='hc'?'#c88a07':'var(--line)'}"></span>${back?'&larr; ':''}${esc(tileName(i))}${m.nudge?' (+1)':''}${back?'':' &rarr;'}</button>`}).join('')}
   hub.style.setProperty('--pc',p.col);document.title=S.phase==='over'?'The Grand Quiz':`${p.name}'s turn · The Grand Quiz`;
-  hub.innerHTML=`<div class="who"><span class="dot" style="--pc:${p.col}"></span>${esc(p.name)}'s turn</div>
+  setH(hub,`<div class="who"><span class="dot" style="--pc:${p.col}"></span>${esc(p.name)}'s turn</div>
   <button class="die" id="die" aria-label="Die showing ${face}" ${S.phase==='roll'?'':'disabled'}><span class="face">${Array.from({length:9},(_,i)=>`<i class="${pips.includes(i)?'on':''}"></i>`).join('')}</span></button>
-  <div class="status">${esc(S.msg||'')}</div><div class="row">${act}</div>`;
-  $('players').innerHTML=S.players.map((pl,i)=>`<div class="pl ${i===S.turn?'now':''}"><span class="dot" style="--pc:${pl.col}"></span><b>${esc(pl.name)}${pl.kid?' (kid)':''}<span class="tok" title="Lifeline tokens">${'<i></i>'.repeat(pl.tok||0)}</span>${pl.nudge?'<span class="nudge" title="Nudge: may move one extra square on the next roll">+1</span>':''}</b>
-    <div class="seals">${CATS.map((c,j)=>`<span class="sl ${pl.seals[j]?'got':''}" style="--c:${c.col}" title="${esc(c.name)}">${pl.seals[j]?ic(c.ic):''}</span>`).join('')}</div></div>`).join('');
+  <div class="status">${esc(S.msg||'')}</div><div class="row">${act}</div>`);
+  setH($('players'),S.players.map((pl,i)=>`<div class="pl ${i===S.turn?'now':''}"><span class="dot" style="--pc:${pl.col}"></span><b>${esc(pl.name)}${pl.kid?' (kid)':''}<span class="tok" title="Lifeline tokens">${'<i></i>'.repeat(pl.tok||0)}</span>${pl.nudge?'<span class="nudge" title="Nudge: may move one extra square on the next roll">+1</span>':''}</b>
+    <div class="seals">${CATS.map((c,j)=>`<span class="sl ${pl.seals[j]?'got':''}" style="--c:${c.col}" title="${esc(c.name)}">${pl.seals[j]?ic(c.ic):''}</span>`).join('')}</div></div>`).join(''));
   {let q=document.getElementById('qstrip');if(!q){q=document.createElement('div');q.id='qstrip';q.setAttribute('aria-label','Standings');document.body.appendChild(q)}
    /* the current player is marked with text (STRIP_NOW), not by colour alone */
-   q.innerHTML=S.players.length>1?S.players.map((pl,i)=>`<div class="qs ${i===S.turn?'now':''}" style="--pc:${pl.col}"><i></i>${i===S.turn?`<em class="qsnow">${STRIP_NOW}</em>`:''}<span>${esc(pl.name)}</span><b>${sealCount(pl)}/${S.set.target}</b></div>`).join(''):''}
+   setH(q,S.players.length>1?S.players.map((pl,i)=>`<div class="qs ${i===S.turn?'now':''}" style="--pc:${pl.col}"><i></i>${i===S.turn?`<em class="qsnow">${STRIP_NOW}</em>`:''}<span>${esc(pl.name)}</span><b>${sealCount(pl)}/${S.set.target}</b></div>`).join(''):'')}
   if(S.msg&&S.msg!==srLast){srLast=S.msg;announce(S.msg)}
   $('goal').textContent=S.set.target===6?`First to collect all six ${NM.many} wins.`:`First to collect any ${S.set.target===3?'three':S.set.target===4?'four':S.set.target} ${NM.many} wins.`;
   if(!busy&&S.phase!=='moving')save(); /* save on settle: never per die tick or walk step */
@@ -4050,7 +4066,7 @@ const saved=loadSaved();
 try{if(saved){F.n=saved.players.length;saved.players.forEach((p,i)=>F.names[i]=p.name||'')}}catch(e){dropSave()}
 setup();pushSettings();setTimeout(pushSettings,0); // second push for listeners that load after game.js
 {const v=$('gqVersion');if(v)v.textContent='v'+(window.GQ_VERSION||'dev')+(window.GQ_BUILD?' · built '+window.GQ_BUILD:'')} // build stamp (build.py) in the rules footer
-window.__poly={Q,get S(){return S},setText:v=>{F.text=v?'l':'n';applyText();try{localStorage.setItem(KEY+'-set',JSON.stringify(F))}catch(e){}refreshSetup()},get bigText(){return F.text==='l'},
+window.__poly={Q,render,get S(){return S},setText:v=>{F.text=v?'l':'n';applyText();try{localStorage.setItem(KEY+'-set',JSON.stringify(F))}catch(e){}refreshSetup()},get bigText(){return F.text==='l'},
   setHost:on=>{if(!on===(F.host==='off'))return;if(on)F.host=F.hostLast||'bal';else{F.hostLast=F.host;F.host='off';skip()}keepNames();pushSettings();refreshSetup()},get hostOn(){return F.host!=='off'},setHostVol:v=>{F.hostVol=Math.max(0,Math.min(1,+v||0));if(curAudio)curAudio.volume=hostVol();keepNames()},get hostVol(){return hostVol()},
   setSfx:v=>{F.sfx=v?1:0;keepNames();pushSettings();refreshSetup()},get sfx(){return !!+F.sfx},flags:()=>flags(),clearFlags:()=>{try{localStorage.removeItem(FLAGK)}catch(e){}emit('gq:flag',{n:0})},events:EVLOG,awards:()=>awards(),showWin:i=>showWin(S.players[i]),land:()=>land(),ask:o=>ask(o)}; // showWin/awards exposed for smoke tests
 /* closest-number guesses are hidden once entered, so later guessers can't copy them: the value moves to data-v on blur */
@@ -4219,9 +4235,9 @@ if(OrigAC){try{
 
 /* ---------- particle canvas (single canvas, capped, sleeps when idle) ---------- */
 const cv=document.createElement('canvas');cv.id='fx-canvas';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
-const ctx=cv.getContext('2d');let W=0,H=0;
+const ctx=cv.getContext('2d');let W=0,H=0,DPR=1;
 let LOD=0;/* reserved: fixed at 0 (the QL governor below handles slow machines) */
-const size=safe(()=>{W=innerWidth;H=innerHeight;/* cap backing store to ~2.1M px (1080p) so a 4K/retina TV does not clear and blend 8M px per frame */const d=Math.max(.5,Math.min(2,window.devicePixelRatio||1,Math.sqrt(2.1e6/Math.max(1,W*H)),LOD>=2?1:9));cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0)});
+const size=safe(()=>{W=innerWidth;H=innerHeight;/* cap backing store to ~2.1M px (1080p) so a 4K/retina TV does not clear and blend 8M px per frame */const d=Math.max(.5,Math.min(2,window.devicePixelRatio||1,Math.sqrt(2.1e6/Math.max(1,W*H)),LOD>=2?1:9));cv.width=Math.round(W*d);cv.height=Math.round(H*d);DPR=d;ctx.setTransform(d,0,0,d,0,0)});
 size();addEventListener('resize',size);
 const P=[];const MAX=450;let raf=0,lt=0;
 /* frame-time governor: QL (1..0.35) scales every burst; drops when the rolling frame time is slow (old laptop / 4K TV), recovers when smooth */
@@ -4233,15 +4249,24 @@ function star(x,y,r){ctx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-M
 const tick=safe(function(t){
   const raw=t-lt;if(raw>0&&raw<120&&P.length>40){ema=ema*.9+raw*.1;if(++gf%12===0){if(ema>26)QL=Math.max(.35,QL-.12);else if(ema<19)QL=Math.min(1,QL+.06)}}
   const dt=Math.min(.04,raw/1000||.016);lt=t;inTick=true;ctx.clearRect(0,0,W,H);
-  for(let i=P.length-1;i>=0;i--){const p=P[i];p.life-=dt;
-    if(p.life<=0){P.splice(i,1);if(p.onDie)safe(p.onDie)(p);continue}
-    const dr=Math.pow(p.drag,dt*60);p.vx*=dr;p.vy=p.vy*dr+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
-    const a=Math.min(1,p.life/p.fade);ctx.globalAlpha=a;ctx.fillStyle=p.c;
-    if(p.k==='conf'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(1,Math.cos(p.rot*2.3));ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);ctx.restore()}
-    else if(p.k==='star'){ctx.globalCompositeOperation='lighter';star(p.x,p.y,p.s*(.5+.5*a));ctx.globalCompositeOperation='source-over'}
-    else if(p.k==='rocket'){ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,6.283);ctx.fill();if(Math.random()<.7)add({k:'dot',x:p.x,y:p.y,vx:(Math.random()-.5)*30,vy:20,c:'#ffd98a',s:1.6,life:.35,fade:.35})}
-    else{ctx.globalCompositeOperation='lighter';ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.3,p.s*(p.shrink?a:1)),0,6.283);ctx.fill();ctx.globalCompositeOperation='source-over'}
-  }
+  /* pass 1: move, drop dead ones in place (no splice), draw the normal-blend kinds (confetti, rockets).
+     pass 2: draw all glowing kinds (dots, stars) under one 'lighter' blend. Switching the blend mode per
+     particle made the canvas flush hundreds of times a frame. */
+  const n0=P.length;let w=0;const dead=[];ctx.globalCompositeOperation='source-over';
+  for(let i=0;i<n0;i++){const p=P[i];p.life-=dt;
+    if(p.life<=0){if(p.onDie)dead.push(p);continue}
+    const dr=Math.pow(p.drag,dt*60);p.vx*=dr;p.vy=p.vy*dr+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;P[w++]=p;
+    if(p.k==='conf'){ctx.globalAlpha=Math.min(1,p.life/p.fade);ctx.fillStyle=p.c;const cs=Math.cos(p.rot),sn=Math.sin(p.rot),sy=Math.cos(p.rot*2.3);ctx.setTransform(cs*DPR,sn*DPR,-sn*sy*DPR,cs*sy*DPR,p.x*DPR,p.y*DPR);ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66)}
+    else if(p.k==='rocket'){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=Math.min(1,p.life/p.fade);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,6.283);ctx.fill()}}
+  /* particles added during this frame (rocket trails) were pushed after n0: keep them */
+  for(let i=n0;i<P.length;i++)P[w++]=P[i];P.length=w;
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<w;i++){const p=P[i];if(p.k==='conf'||p.k==='rocket')continue;const a=Math.min(1,p.life/p.fade);ctx.globalAlpha=a;ctx.fillStyle=p.c;
+    if(p.k==='star')star(p.x,p.y,p.s*(.5+.5*a));else{ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.3,p.s*(p.shrink?a:1)),0,6.283);ctx.fill()}}
+  ctx.globalCompositeOperation='source-over';
+  /* rocket trails: spawned after drawing so the arrays above stay stable */
+  for(let i=0;i<w;i++){const p=P[i];if(p.k==='rocket'&&Math.random()<.7)add({k:'dot',x:p.x,y:p.y,vx:(Math.random()-.5)*30,vy:20,c:'#ffd98a',s:1.6,life:.35,fade:.35})}
+  for(const p of dead)safe(p.onDie)(p);
   ctx.globalAlpha=1;inTick=false;
   if(P.length)raf=requestAnimationFrame(tick);else{raf=0;ctx.clearRect(0,0,W,H)}
 });
@@ -4510,7 +4535,6 @@ try{
 const NS='http://www.w3.org/2000/svg',$=id=>document.getElementById(id);
 const RM=()=>{try{return matchMedia('(prefers-reduced-motion: reduce)').matches||document.body.classList.contains('fx-off')||document.body.classList.contains('fx-calm')}catch(e){return false}};
 const CAT=['#1b8ac2','#df3f78','#c88a07','#8752cf','#24944f','#e8701d'];
-const svgEl=(html,cls)=>{const d=document.createElement('div');d.innerHTML=html;const s=d.firstElementChild;if(cls)s.setAttribute('class',cls);return s};
 
 /* ---------- shared symbols ---------- */
 const DEFS=`<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -4537,45 +4561,50 @@ document.body.insertAdjacentHTML('afterbegin',DEFS);
 const W=1600,H=900;
 const wall=(()=>{let s='';const cols=22,rows=9,cw=W/cols,rh=440/rows;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){const g=(c+r)%4,col=CAT[(c*3+r)%6];s+=`<rect class="art-w${g}" x="${(c*cw+3).toFixed(1)}" y="${(r*rh+3).toFixed(1)}" width="${(cw-6).toFixed(1)}" height="${(rh-6).toFixed(1)}" rx="5" fill="${col}"/>`}return s})();
 const folds=(x0,w,dir)=>{let s='';const n=7;for(let i=0;i<n;i++){const x=x0+i*w/n;s+=`<path d="M${x.toFixed(1)} 0 Q${(x+w/n/2).toFixed(1)} 450 ${(x+dir*14).toFixed(1)} 900 L${(x+w/n+dir*14).toFixed(1)} 900 Q${(x+w/n/2).toFixed(1)} 450 ${(x+w/n).toFixed(1)} 0Z" fill="url(#art-curtG)"/>`}return s};
-const STAGE=`<svg id="art-stage" aria-hidden="true" focusable="false" viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice">
-<defs>
+/* Each moving part is its own full-screen <svg> layer, and the animation runs on that outer element.
+   Animating opacity/transform on an outer layer is done by the GPU compositor; animating ~300 shapes inside
+   one big SVG (the old way) forced a style recalc + full repaint of the backdrop on every frame. */
+const VB=`viewBox="0 0 ${W} ${H}" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false"`;
+const L=(cls,inner)=>`<svg class="art-l${cls?' '+cls:''}" ${VB}>${inner}</svg>`;
+const wallG=g=>{let s='';const cols=22,rows=9,cw=W/cols,rh=440/rows;for(let r=0;r<rows;r++)for(let c=0;c<cols;c++){if((c+r)%4!==g)continue;const col=CAT[(c*3+r)%6];s+=`<rect x="${(c*cw+3).toFixed(1)}" y="${(r*rh+3).toFixed(1)}" width="${(cw-6).toFixed(1)}" height="${(rh-6).toFixed(1)}" rx="5" fill="${col}"/>`}return `<g transform="translate(0 40)" fill-opacity=".55">${s}</g>`};
+const bulbRow=k=>Array.from({length:33},(_,i)=>i%3!==k?'':`<use href="#art-bulb" x="${(i*50).toFixed(0)}" y="14" width="20" height="20" transform="translate(-10 -10)"/>`).join('');
+const STAGE=`<div id="art-stage" aria-hidden="true">
+${L('',`<defs>
 <linearGradient id="art-bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170a2a"/><stop offset=".55" stop-color="#2a0f3d"/><stop offset="1" stop-color="#0d0618"/></linearGradient>
 <linearGradient id="art-curtG" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a0a26"/><stop offset=".45" stop-color="#b3174e"/><stop offset=".6" stop-color="#d8366a"/><stop offset="1" stop-color="#3d0820"/></linearGradient>
 <linearGradient id="art-coneG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff6d8" stop-opacity=".55"/><stop offset="1" stop-color="#fff6d8" stop-opacity="0"/></linearGradient>
 <radialGradient id="art-floorG" cx="50%" cy="100%" r="60%"><stop offset="0" stop-color="#ff3d7f" stop-opacity=".45"/><stop offset=".5" stop-color="#8752cf" stop-opacity=".2"/><stop offset="1" stop-color="#8752cf" stop-opacity="0"/></radialGradient>
 <linearGradient id="art-wallFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#170a2a" stop-opacity="0"/><stop offset="1" stop-color="#170a2a" stop-opacity=".95"/></linearGradient>
-</defs>
-<rect width="${W}" height="${H}" fill="url(#art-bgG)"/>
-<g class="art-wall" transform="translate(0 40)" opacity=".55">${wall}<rect y="0" width="${W}" height="440" fill="url(#art-wallFade)"/></g>
-<rect y="610" width="${W}" height="290" fill="url(#art-floorG)"/>
-<g class="art-floorlines" stroke="#ffc83a" stroke-opacity=".18" stroke-width="2" fill="none">${Array.from({length:13},(_,i)=>`<path d="M800 620 L${-400+i*200} 900"/>`).join('')}<path d="M0 700H1600M0 780H1600"/></g>
-<g class="art-cones">
- <g class="art-cone art-cone1"><polygon points="300,-20 330,-20 640,900 -20,900" fill="url(#art-coneG)"/></g>
- <g class="art-cone art-cone2"><polygon points="1270,-20 1300,-20 1620,900 960,900" fill="url(#art-coneG)"/></g>
- <g class="art-cone art-cone3"><polygon points="790,-20 810,-20 1050,900 550,900" fill="url(#art-coneG)" opacity=".6"/></g>
-</g>
-<g class="art-curtL">${folds(-30,190,-1)}</g><g class="art-curtR">${folds(1440,190,1)}</g>
-<path d="M0 0H1600V46Q1400 84 1200 50Q1000 84 800 50Q600 84 400 50Q200 84 0 46Z" fill="url(#art-curtG)"/>
-<g>${Array.from({length:33},(_,i)=>`<use href="#art-bulb" class="art-b art-b${i%3}" x="${(i*50).toFixed(0)}" y="14" width="20" height="20" transform="translate(-10 -10)"/>`).join('')}</g>
-</svg>`;
+</defs><rect width="${W}" height="${H}" fill="url(#art-bgG)"/>`)}
+${[0,1,2,3].map(g=>L('art-wall art-w'+g,wallG(g))).join('')}
+${L('',`<rect y="40" width="${W}" height="440" fill="url(#art-wallFade)"/><rect y="610" width="${W}" height="290" fill="url(#art-floorG)"/>
+<g stroke="#ffc83a" stroke-opacity=".18" stroke-width="2" fill="none">${Array.from({length:13},(_,i)=>`<path d="M800 620 L${-400+i*200} 900"/>`).join('')}<path d="M0 700H1600M0 780H1600"/></g>`)}
+${L('art-cone art-cone1','<polygon points="300,-20 330,-20 640,900 -20,900" fill="url(#art-coneG)"/>')}
+${L('art-cone art-cone2','<polygon points="1270,-20 1300,-20 1620,900 960,900" fill="url(#art-coneG)"/>')}
+${L('art-cone art-cone3','<polygon points="790,-20 810,-20 1050,900 550,900" fill="url(#art-coneG)" opacity=".6"/>')}
+${L('',`<g>${folds(-30,190,-1)}</g><g>${folds(1440,190,1)}</g><path d="M0 0H1600V46Q1400 84 1200 50Q1000 84 800 50Q600 84 400 50Q200 84 0 46Z" fill="url(#art-curtG)"/>`)}
+${[0,1,2].map(k=>L('art-b art-b'+k,bulbRow(k))).join('')}
+</div>`;
 document.body.insertAdjacentHTML('afterbegin',STAGE);document.body.classList.add('art-on');
 
 /* ---------- marquee ---------- */
-const marquee=(text,w,h,cls)=>{const r=26,pad=13,bulbs=[];
+const marquee=(text,w,h,cls)=>{const r=26,pad=13,bulbs=[[],[],[]];
   /* bulbs evenly around a rounded rect perimeter */
   const x0=pad,y0=pad,x1=w-pad,y1=h-pad,rr=r-6,sw=x1-x0-2*rr,sh=y1-y0-2*rr,arc=Math.PI*rr/2,per=2*sw+2*sh+4*arc,n=Math.max(12,Math.round(per/26/3)*3),step=per/n;
   const at=d=>{const segs=[[sw,t=>[x0+rr+t,y0]],[arc,t=>{const a=-Math.PI/2+t/rr;return[x1-rr+Math.cos(a)*rr,y0+rr+Math.sin(a)*rr]}],[sh,t=>[x1,y0+rr+t]],[arc,t=>{const a=t/rr;return[x1-rr+Math.cos(a)*rr,y1-rr+Math.sin(a)*rr]}],
     [sw,t=>[x1-rr-t,y1]],[arc,t=>{const a=Math.PI/2+t/rr;return[x0+rr+Math.cos(a)*rr,y1-rr+Math.sin(a)*rr]}],[sh,t=>[x0,y1-rr-t]],[arc,t=>{const a=Math.PI+t/rr;return[x0+rr+Math.cos(a)*rr,y0+rr+Math.sin(a)*rr]}]];
     for(const[l,f]of segs){if(d<=l)return f(d);d-=l}return[x0+rr,y0]};
-  for(let i=0;i<n;i++){const[x,y]=at(i*step);bulbs.push(`<use href="#art-bulb" class="art-b art-b${i%3}" x="${(x-11).toFixed(1)}" y="${(y-11).toFixed(1)}" width="22" height="22"/>`)}
-  return svgEl(`<svg viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false">
+  for(let i=0;i<n;i++){const[x,y]=at(i*step);(bulbs[i%3]=bulbs[i%3]||[]).push(`<use href="#art-bulb" x="${(x-11).toFixed(1)}" y="${(y-11).toFixed(1)}" width="22" height="22"/>`)}
+  /* panel + text are static; each bulb phase and the glint are separate overlays animated by the compositor */
+  const vb=`viewBox="0 0 ${w} ${h}" aria-hidden="true" focusable="false"`;
+  const box=document.createElement('span');if(cls)box.className=cls;box.setAttribute('aria-hidden','true');
+  box.innerHTML=`<svg class="art-mbase" ${vb}>
   <rect x="2" y="2" width="${w-4}" height="${h-4}" rx="${r}" fill="url(#art-panelG)" stroke="url(#art-goldG)" stroke-width="4"/>
   <rect x="${pad*2}" y="${pad*2}" width="${w-pad*4}" height="${h-pad*4}" rx="${r-12}" fill="none" stroke="#ffc83a" stroke-opacity=".45" stroke-width="1.5"/>
-  ${bulbs.join('')}
   <g class="art-mtext"><text x="${w/2}" y="${h/2+2}" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="${h*.42}" textLength="${w-pad*7}" lengthAdjust="spacingAndGlyphs" fill="#7a1240" transform="translate(0 4)">${text}</text>
   <text x="${w/2}" y="${h/2+2}" text-anchor="middle" dominant-baseline="central" font-weight="700" font-size="${h*.42}" textLength="${w-pad*7}" lengthAdjust="spacingAndGlyphs" fill="url(#art-textG)" stroke="#5b2bb0" stroke-width="1.2" paint-order="stroke">${text}</text></g>
-  <path class="art-glint" d="M0 0h40l-30 ${h}h-40z" fill="#fff" opacity="0"/>
-</svg>`,cls)};
+</svg>${bulbs.map((b,k)=>`<svg class="art-mo art-b art-b${k}" ${vb} overflow="visible">${b.join('')}</svg>`).join('')}<span class="art-gclip" style="border-radius:${(r/w*100).toFixed(2)}%/${(r/h*100).toFixed(2)}%"><svg class="art-mo art-glint" ${vb}><path d="M0 0h40l-30 ${h}h-40z" fill="#fff"/></svg></span>`;
+  return box};
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const h1=document.querySelector('header.top h1');let title='The Grand Quiz';
 if(h1){const t=h1.firstChild;if(t&&t.nodeType===3){title=t.textContent.trim()||title;const sp=document.createElement('span');sp.className='art-sr';sp.textContent=t.textContent;h1.replaceChild(sp,t)}
@@ -4598,7 +4627,15 @@ const qov=$('qov');
 if(qov){const spot=document.createElement('div');spot.className='art-spot';spot.setAttribute('aria-hidden','true');qov.appendChild(spot);let was=false;
   new MutationObserver(safe(()=>{const on=qov.classList.contains('on');if(on&&!was&&!RM()){spot.classList.remove('go');void spot.offsetWidth;spot.classList.add('go')}was=on})).observe(qov,{attributes:true,attributeFilter:['class']})}
 /* the seal celebration also flashes the backdrop wall: done in CSS via body.art-gold */
-window.__art={gold,marquee};
+/* frame-rate watchdog: a few seconds after start, sample ~2 s of frames; if this screen runs under ~30 fps
+   (slow laptop, big TV on a weak GPU), pause the backdrop's motion (body.art-lite). Checked at most 3 times, only while the tab is visible. */
+let lite=false,checks=0;
+const probe=safe(()=>{if(lite||checks>=3||document.hidden||RM())return;checks++;const ft=[];let last=0;
+  const f=t=>{if(last)ft.push(t-last);last=t;if(ft.length<120&&!document.hidden)requestAnimationFrame(f);else if(ft.length>=60){ft.sort((a,b)=>a-b);const med=ft[ft.length>>1];
+    if(med>33){lite=true;document.body.classList.add('art-lite');document.dispatchEvent(new CustomEvent('gq:artlite',{detail:{median:Math.round(med)}}))}}};
+  requestAnimationFrame(f)});
+if(!window.GQ_NO_ART_LITE){setTimeout(probe,1500);setTimeout(probe,15000);setTimeout(probe,45000)}
+window.__art={gold,marquee,get lite(){return lite}};
 }catch(e){}})();
 
 </script>

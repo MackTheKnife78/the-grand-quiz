@@ -152,9 +152,9 @@ if(OrigAC){try{
 
 /* ---------- particle canvas (single canvas, capped, sleeps when idle) ---------- */
 const cv=document.createElement('canvas');cv.id='fx-canvas';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
-const ctx=cv.getContext('2d');let W=0,H=0;
+const ctx=cv.getContext('2d');let W=0,H=0,DPR=1;
 let LOD=0;/* reserved: fixed at 0 (the QL governor below handles slow machines) */
-const size=safe(()=>{W=innerWidth;H=innerHeight;/* cap backing store to ~2.1M px (1080p) so a 4K/retina TV does not clear and blend 8M px per frame */const d=Math.max(.5,Math.min(2,window.devicePixelRatio||1,Math.sqrt(2.1e6/Math.max(1,W*H)),LOD>=2?1:9));cv.width=Math.round(W*d);cv.height=Math.round(H*d);ctx.setTransform(d,0,0,d,0,0)});
+const size=safe(()=>{W=innerWidth;H=innerHeight;/* cap backing store to ~2.1M px (1080p) so a 4K/retina TV does not clear and blend 8M px per frame */const d=Math.max(.5,Math.min(2,window.devicePixelRatio||1,Math.sqrt(2.1e6/Math.max(1,W*H)),LOD>=2?1:9));cv.width=Math.round(W*d);cv.height=Math.round(H*d);DPR=d;ctx.setTransform(d,0,0,d,0,0)});
 size();addEventListener('resize',size);
 const P=[];const MAX=450;let raf=0,lt=0;
 /* frame-time governor: QL (1..0.35) scales every burst; drops when the rolling frame time is slow (old laptop / 4K TV), recovers when smooth */
@@ -166,15 +166,24 @@ function star(x,y,r){ctx.beginPath();for(let i=0;i<10;i++){const a=i*Math.PI/5-M
 const tick=safe(function(t){
   const raw=t-lt;if(raw>0&&raw<120&&P.length>40){ema=ema*.9+raw*.1;if(++gf%12===0){if(ema>26)QL=Math.max(.35,QL-.12);else if(ema<19)QL=Math.min(1,QL+.06)}}
   const dt=Math.min(.04,raw/1000||.016);lt=t;inTick=true;ctx.clearRect(0,0,W,H);
-  for(let i=P.length-1;i>=0;i--){const p=P[i];p.life-=dt;
-    if(p.life<=0){P.splice(i,1);if(p.onDie)safe(p.onDie)(p);continue}
-    const dr=Math.pow(p.drag,dt*60);p.vx*=dr;p.vy=p.vy*dr+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;
-    const a=Math.min(1,p.life/p.fade);ctx.globalAlpha=a;ctx.fillStyle=p.c;
-    if(p.k==='conf'){ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.rot);ctx.scale(1,Math.cos(p.rot*2.3));ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66);ctx.restore()}
-    else if(p.k==='star'){ctx.globalCompositeOperation='lighter';star(p.x,p.y,p.s*(.5+.5*a));ctx.globalCompositeOperation='source-over'}
-    else if(p.k==='rocket'){ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,6.283);ctx.fill();if(Math.random()<.7)add({k:'dot',x:p.x,y:p.y,vx:(Math.random()-.5)*30,vy:20,c:'#ffd98a',s:1.6,life:.35,fade:.35})}
-    else{ctx.globalCompositeOperation='lighter';ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.3,p.s*(p.shrink?a:1)),0,6.283);ctx.fill();ctx.globalCompositeOperation='source-over'}
-  }
+  /* pass 1: move, drop dead ones in place (no splice), draw the normal-blend kinds (confetti, rockets).
+     pass 2: draw all glowing kinds (dots, stars) under one 'lighter' blend. Switching the blend mode per
+     particle made the canvas flush hundreds of times a frame. */
+  const n0=P.length;let w=0;const dead=[];ctx.globalCompositeOperation='source-over';
+  for(let i=0;i<n0;i++){const p=P[i];p.life-=dt;
+    if(p.life<=0){if(p.onDie)dead.push(p);continue}
+    const dr=Math.pow(p.drag,dt*60);p.vx*=dr;p.vy=p.vy*dr+p.g*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.rot+=p.vr*dt;P[w++]=p;
+    if(p.k==='conf'){ctx.globalAlpha=Math.min(1,p.life/p.fade);ctx.fillStyle=p.c;const cs=Math.cos(p.rot),sn=Math.sin(p.rot),sy=Math.cos(p.rot*2.3);ctx.setTransform(cs*DPR,sn*DPR,-sn*sy*DPR,cs*sy*DPR,p.x*DPR,p.y*DPR);ctx.fillRect(-p.s/2,-p.s/3,p.s,p.s*.66)}
+    else if(p.k==='rocket'){ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalAlpha=Math.min(1,p.life/p.fade);ctx.fillStyle=p.c;ctx.beginPath();ctx.arc(p.x,p.y,2.5,0,6.283);ctx.fill()}}
+  /* particles added during this frame (rocket trails) were pushed after n0: keep them */
+  for(let i=n0;i<P.length;i++)P[w++]=P[i];P.length=w;
+  ctx.setTransform(DPR,0,0,DPR,0,0);ctx.globalCompositeOperation='lighter';
+  for(let i=0;i<w;i++){const p=P[i];if(p.k==='conf'||p.k==='rocket')continue;const a=Math.min(1,p.life/p.fade);ctx.globalAlpha=a;ctx.fillStyle=p.c;
+    if(p.k==='star')star(p.x,p.y,p.s*(.5+.5*a));else{ctx.beginPath();ctx.arc(p.x,p.y,Math.max(.3,p.s*(p.shrink?a:1)),0,6.283);ctx.fill()}}
+  ctx.globalCompositeOperation='source-over';
+  /* rocket trails: spawned after drawing so the arrays above stay stable */
+  for(let i=0;i<w;i++){const p=P[i];if(p.k==='rocket'&&Math.random()<.7)add({k:'dot',x:p.x,y:p.y,vx:(Math.random()-.5)*30,vy:20,c:'#ffd98a',s:1.6,life:.35,fade:.35})}
+  for(const p of dead)safe(p.onDie)(p);
   ctx.globalAlpha=1;inTick=false;
   if(P.length)raf=requestAnimationFrame(tick);else{raf=0;ctx.clearRect(0,0,W,H)}
 });
