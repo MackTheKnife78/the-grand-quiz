@@ -1,0 +1,41 @@
+{
+ "menu": {
+  "variant": "B2",
+  "file": "menu.mp3",
+  "loopStart": 0.15,
+  "loopEnd": 30.62619,
+  "bpm": 126
+ },
+ "bed": {
+  "variant": "A2",
+  "file": "bed.mp3",
+  "loopStart": 0.15,
+  "loopEnd": 38.55,
+  "bpm": 100
+ },
+ "think": {
+  "variant": "A2",
+  "file": "think.mp3",
+  "loopStart": 0.15,
+  "loopEnd": 20.15,
+  "bpm": 96
+ },
+ "finale": {
+  "variant": "A2",
+  "file": "finale.mp3",
+  "loopStart": 0.15,
+  "loopEnd": 15.388095,
+  "bpm": 126
+ },
+ "winner": {
+  "variant": "A2",
+  "file": "winner.mp3",
+  "loopStart": 0.15,
+  "loopEnd": 14.695465,
+  "bpm": 132,
+  "intro": {
+   "file": "winner-intro.mp3",
+   "length": 3.636364
+  }
+ }
+}
