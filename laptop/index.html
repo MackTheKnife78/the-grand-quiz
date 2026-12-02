@@ -629,7 +629,7 @@ body.art-gold .art-marq{animation:artPulse .36s ease-in-out 6 alternate}
 .art-spot.go{animation:artSweep 1s cubic-bezier(.3,.7,.3,1) both}
 @keyframes artSweep{0%{opacity:0;transform:translateX(-55vw) skewX(-12deg)}25%{opacity:1}75%{opacity:.9}100%{opacity:0;transform:translateX(0) skewX(0)}}
 #qov .card{position:relative;z-index:2}
-/* Curator emblem */
+/* Host emblem */
 .cap .host.art-host{background:none;width:46px;height:46px;box-shadow:0 0 0 2px rgba(255,200,58,.25),0 0 18px rgba(255,200,58,.35);border-radius:50%}
 .cap .host .art-emblem{width:46px;height:46px;display:block}
 /* glossy podiums for players */
@@ -727,24 +727,24 @@ body.gq-tv .art-marq-h{width:340px}body.gq-tv h1.art-h1 small{font-size:16px;mar
 <section class="panel"><h2>How to play</h2><ul class="quick">
 <li>Roll the die and move either way around the board.</li>
 <li>Answer a question in the color you land on. Right: roll again. Wrong: next player.</li>
-<li>Answer right on a star square to win that subject's seal.</li>
-<li>Collect seals in different subjects. First to reach the goal wins.</li>
+<li>Answer right on a star square to win that subject's <span data-gq="one"></span>.</li>
+<li>Collect <span data-gq="many"></span> in different subjects. First to reach the goal wins.</li>
 <li>Space or Esc skips the host, R repeats the question, M mutes the host.</li>
 </ul>
 <details class="rules-full"><summary>Full rules</summary><ol class="rules">
 <li>Roll the die, then move that many squares in either direction.</li>
 <li>Answer a question in the color you land on. Right answer: roll again. Wrong: next player.</li>
-<li>Star squares are seal squares. Answer right there to win that subject's seal.</li>
+<li>Star squares are <span data-gq="one"></span> squares. Answer right there to win that subject's <span data-gq="one"></span>.</li>
 <li>Grey squares give a free roll. Microphone squares are Host's Choice: a special question from any subject.</li>
 <li>Extras (on unless you pick Classic rules): pick your level on normal squares. Easy: roll again. Medium: roll again, plus a nudge (your next roll may move one extra square). Hard: roll again, plus a lifeline token.</li>
-<li>Miss a question and the rival with the fewest seals (ties: whoever is next) can steal it for a token. Four right in a row also earns a free token. Spend tokens on 50:50, a swap, or Ask the table.</li>
-<li>Closest-number questions: the closest guess wins. The closest guess that didn't go over also earns a token. With Extras on, winning a seal ends your turn.</li>
+<li>Miss a question and the rival with the fewest <span data-gq="many"></span> (ties: whoever is next) can steal it for a token. Four right in a row also earns a free token. Spend tokens on 50:50, a swap, or Ask the table.</li>
+<li>Closest-number questions: the closest guess wins. The closest guess that didn't go over also earns a token. With Extras on, winning a <span data-gq="one"></span> ends your turn.</li>
 <li>Ask the table (once per player per game, costs a token): on three, everyone else points at an answer. Tap each answer once per person pointing at it, then see the votes as a chart. The final answer is still yours.</li>
-<li>Catch-up: if you have the fewest seals and the leader is 2 or more ahead, you get a free lifeline token at the start of your turn (once each time the leader's count goes up; 3 tokens max).</li>
-<li>The winning seal (Extras): when you land on the seal that would win you the game, first the other players pick which of your missing subjects the question comes from (you win that subject's seal). Then comes the final wager: play it safe, or bet one of your seals on one more question. Miss the wager and you lose one of your seals.</li>
+<li>Catch-up: if you have the fewest <span data-gq="many"></span> and the leader is 2 or more ahead, you get a free lifeline token at the start of your turn (once each time the leader's count goes up; 3 tokens max).</li>
+<li>The winning <span data-gq="one"></span> (Extras): when you land on the <span data-gq="one"></span> that would win you the game, first the other players pick which of your missing subjects the question comes from (you win that subject's <span data-gq="one"></span>). Then comes the final wager: play it safe, or bet one of your <span data-gq="many"></span> on one more question. Miss the wager and you lose one of your <span data-gq="many"></span>.</li>
 <li>Kid players always get easy questions, and rivals never pick their final subject or make them wager.</li>
 <li>Each game opens with a roll call of tonight's contestants (press Let's play to skip it) and ends with awards and a stats table. The host reads everything aloud. Space or Esc skips a line (Space never picks an answer); R repeats the question; M mutes the host.</li>
-<li id="goal">First to collect all six seals wins.</li>
+<li id="goal">First to collect all six <span data-gq="many"></span> wins.</li>
 </ol></details><p class="note gqver" style="margin:10px 0 0;font-size:11px;opacity:.65">The Grand Quiz <span id="gqVersion"></span></p></section>
 </aside>
 </main>
@@ -3165,10 +3165,17 @@ P-0398|list|1|Olympics|Name as many of the four swimming strokes used in Olympic
 P-0399|mc|1|Board games|In which game do players place hands and feet on colored circles on a mat?|Twister|Jenga|Connect Four|Hungry Hippos|A spinner tells players which color and body part to use next.
 P-0400|odd|2|Olympics|Odd one out: which doesn't belong?|Chess|Archery|Fencing|Rowing|Archery, fencing and rowing are Olympic sports, while chess has its own separate Olympiad.
 </script>
-<script>window.GQ_VERSION='1.3.0+343ddb5';window.GQ_BUILD='2026-12-02';</script>
+<script>window.GQ_VERSION='1.3.0+f1f36bb';window.GQ_BUILD='2026-12-02';</script>
 <script>
 {
 const GAME='The Grand Quiz'; // game name lives here only
+const HOST_NAME='Jackpot Jack'; // host's name lives here only (it sits mid-sentence: "I'm your host, {h}." Use a lower-case "the" if the name has one; the caption badge shows it in capitals)
+const PRIZE={one:'badge',many:'badges'}; // the thing players collect, singular and plural, lives here only
+/* NM: the names as shown. Host lines use {h} host, {z} prize, {Z} prizes. Test hook: window.GQ_NAMES_OVERRIDE={host,one,many} (or the same JSON in localStorage 'gq-names-test') swaps them at startup. */
+const NM=(()=>{let o=null;try{o=window.GQ_NAMES_OVERRIDE||JSON.parse(localStorage.getItem('gq-names-test')||'null')}catch(e){}o=o||{};
+  const up1=t=>t.charAt(0).toUpperCase()+t.slice(1),host=o.host||HOST_NAME,one=o.one||PRIZE.one,many=o.many||PRIZE.many;
+  return{host,one,many,Host:up1(host),One:up1(one),Many:up1(many),HOST:host.toUpperCase(),ONE:one.toUpperCase(),MANY:many.toUpperCase()}})();
+window.GQ_NAMES=NM;
 const CATS=[
 {k:'G',name:'Places',say:'Places',col:'#1b8ac2',ic:'globe'},
 {k:'E',name:'Screen & Sound',say:'Screen and Sound',col:'#df3f78',ic:'play'},
@@ -3185,6 +3192,7 @@ const KEY='grandquiz-v1';
 const EST={3:[[15,30],[20,35],[25,40],[30,50],[35,55]],4:[[25,40],[35,55],[40,65],[50,75],[55,85]],6:[[50,75],[65,100],[85,120],[100,140],[115,160]]};
 const LENGTHS=[[3,'Quick'],[4,'Standard'],[6,'Long']];
 document.title=GAME;document.querySelector('h1').firstChild.textContent=GAME;
+document.querySelectorAll('[data-gq]').forEach(e=>{e.textContent=NM[e.dataset.gq]||''});
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ic=(n,cls='ic')=>`<svg class="${cls}" aria-hidden="true"><use href="#${n}"/></svg>`;
@@ -3222,29 +3230,29 @@ const N=36;
 const TILES=Array.from({length:N},(_,i)=>{const o=i%6,s=Math.floor(i/6);
   if(o===0)return{t:'seal',c:s};if(o===3)return s%2?{t:'hc'}:{t:'again'};return{t:'cat',c:(s+o)%6}});
 const rc=i=>i<10?[1,i+1]:i<18?[i-8,10]:i<28?[10,10-(i-18)]:[10-(i-27),1];
-const tileName=i=>{const t=TILES[i];return t.t==='again'?'Free roll':t.t==='hc'?"Host's Choice":t.t==='seal'?CATS[t.c].name+' seal':CATS[t.c].name};
+const tileName=i=>{const t=TILES[i];return t.t==='again'?'Free roll':t.t==='hc'?"Host's Choice":t.t==='seal'?CATS[t.c].name+' '+NM.one:CATS[t.c].name};
 const tileIc=t=>t.t==='again'?'again':t.t==='hc'?'mic':t.t==='seal'?'star':CATS[t.c].ic;
 
 /* ---------- host lines ---------- */
 const L={
- intro:["Good evening, and welcome to {g}! I'm the Curator, and the board is wide open. Let's play!","Welcome, contestants! Dust off those brains, because tonight, everything is on the table!","Hello, contestants! Welcome to {g}. Lights up, brains on, speak up loud, and let's have some fun!"],
- up:["{n}! You're up!","Over to you, {n}!","{n}, time to roll!","It's your turn, {n}! Let's see it!","{n}, the board is yours!","Here we go, {n}. Roll when you're ready!"],
+ intro:["Hello, hello, and welcome to {g}! I'm {h}, the lights are on, and the band is ready. Let's play!","Welcome, contestants! Lights up, band ready, brains on. It's showtime!","Hit the lights and cue the band! It's time for {g}, and tonight, you are the stars!"],
+ up:["{n}! You're up!","Over to you, {n}!","{n}, step right up and roll!","It's your turn, {n}! Let's see it!","{n}, the spotlight is all yours!","Here we go, {n}. Roll when you're ready!"],
  again:["A free roll! I'm feeling generous tonight!","Free roll! Don't spend it all in one place!","Bonus roll! Off you go, roll it again!"],
- hc:["Host's Choice! I picked this one myself, just for you.","Host's Choice! Let's shake things up a little.","Ooh, Host's Choice! That's my favorite square on the whole board."],
- right:["Spot on!","Correct! Give that brain a round of applause!","Yes! Absolutely right!","Yes! Beautifully done!","That's the one!","Correct! Put that one on the highlight reel!","Right answer! Big brain!","Exactly right! Well played!","Yes indeed! Splendid!","Nailed it!",
-  "Correct! Somebody did their homework!","Yes! Hear that? The whole room is cheering!","That's right! Brains, fully switched on!","Correct! Gold star, right here!"],
- wrong:["Ooh, not quite. But what a confident guess!","Ooh! Not this time.","So close! But no medal on this one.","Not quite. Next time!","Ah, no! Good try though!","A brave answer! Not the right one, but brave!","Sadly not. Shake it off!","Good thinking. Wrong answer, but good thinking!",
+ hc:["Host's Choice! I picked this one myself, just for you.","Host's Choice! Straight out of my lucky envelope!","Ooh, Host's Choice! That's my favorite square on the whole board."],
+ right:["Spot on!","Correct! Give that brain a round of applause!","Ding, ding, ding! That's right!","Yes! Beautifully done!","That's the one!","Correct! Roll the replay, folks!","Right answer! Big brain!","Exactly right! Well played!","Yes indeed! Hit it, band!","Nailed it!",
+  "Correct! Somebody did their homework!","Yes! Listen to that studio audience!","Ding, ding, ding! Brains, fully switched on!","Correct! Gold star, right here!"],
+ wrong:["Ooh, not quite. But what a confident guess!","Ooh! Not this time.","So close! But no prize on this one.","Not quite. Next time!","Ah, no! Good try though!","A brave answer! Not the right one, but brave!","Sadly not. Shake it off!","Good thinking. Wrong answer, but good thinking!",
   "So close, I could hear the gears turning!","Not this time. But I still believe in you!","Wrong! But with real style!",
-  "Not quite! So nearly, though!","Ooh, no. But a lovely guess!","Not this one. But the whole room is rooting for you!",
+  "Not quite! So nearly, though!","Ooh, no. But a lovely guess!","Not this one. But the whole studio is rooting for you!",
   "No! But that enthusiasm gets full marks!","Not the one. Shake it off, you've got this!","That's a no. A friendly, gentle, smiling no!",
   "Wrong answer! Right idea, though!","Nope! But honestly, that was a very good wrong answer.","Not quite! That answer was a sneaky one."],
- streak:["That's {k} in a row, {n}! Somebody get this player a trophy!","{k} straight! {n} is on fire!","{n} just keeps going! {k} in a row!"],
- seal:["A seal, fresh out of the vault! Polish it and show it off!","{n} wins the {s} seal! Magnificent!","The {s} seal goes to {n}! Oh, that was earned!"],
- sealmiss:["Oh! The seal stays in the vault, for now.","So close to that seal! You'll get it next time."],
- final:["{n} is one seal from victory. Shh. The room goes quiet.","This could be it, everyone. One more seal, and {n} takes the crown!","Steady hands, {n}. This one... could win the game."],
+ streak:["That's {k} in a row, {n}! Ding, ding, ding!","{k} straight! {n} is on fire!","{k} in a row! Somebody cue the band for {n}!"],
+ seal:["Ding, ding, ding! A shiny new {z}! Pin it on and show it off!","{n} wins the {s} {z}! Let's hear it, everybody!","The {s} {z} goes to {n}! Oh, that was earned!"],
+ sealmiss:["Oh! That {z} will have to wait for another turn.","So close to that {z}! You'll get it next time."],
+ final:["{n} is one {z} from victory. Shh. The room goes quiet.","This could be it, everyone. One more {z}, and {n} takes the crown!","Steady hands, {n}. This one... could win the game."],
  comeback:["And from the back of the pack... here comes {n}!","Oh, don't count {n} out. Not yet!"],
  steal:["The question is loose! {n}, can you steal it?","It's up for grabs! {n}, want to steal it?"],
- stolen:["Stolen! Smooth work, {n}! Take a lifeline token.","{n} snatches it! What a lovely steal!"],
+ stolen:["Stolen! Smooth move, {n}! Take a lifeline token.","{n} swoops in and grabs it! What a steal!"],
  life:["A lifeline! Two wrong answers, politely shown the exit.","Lifeline used! Now, choose wisely."],
  swap:["Swap! Let's get you a fresh question.","A brand new question, coming right up!"],
  kid:["Here's one just for you! You can do this!"],
@@ -3253,37 +3261,37 @@ const L={
  list:["You've got twenty seconds. Ready? Go!"],
  list40:["You've got forty seconds. Take your time. Ready? Go!"],
  closestwin:["And the closest guess was... {n}!"],
- win:["Our champion tonight... {n}! What a moment!","{n} wins {g}! Take a bow, champ!","And the winner is... {n}! What a game, everyone. What a game!"],
- catchup:["{n}, you're catching up, so here's a free lifeline token!","A catch-up token for {n}! Use it wisely."],
- wager:["The final wager! Play it safe, or bet one of your seals and answer one more question. Your call!"],
- wagerlost:["Oh no! The wager is lost, and one seal goes back into the vault."],
+ win:["Our big winner tonight... {n}! Cue the confetti!","{n} wins {g}! Take a bow, champ!","And the winner is... {n}! Ding, ding, ding! What a game, everyone!"],
+ catchup:["{n}, this show is not over yet! Here's a free lifeline token to help you catch up!","A catch-up token for {n}! Use it wisely."],
+ wager:["The final wager! Play it safe, or bet one of your {Z} and answer one more question. Your call!"],
+ wagerlost:["Oh no! The wager is lost, and so is one of your {Z}."],
  nudge:["A medium answer earns you a nudge! On your next roll, you can move one extra square."],
- up_g:["You're up!","Over to you!","Time to roll!","It's your turn! Let's see it!","Next contestant, the board is yours!","Here we go. Roll when you're ready!"],
- streak_g:["Another in a row! Somebody get this player a trophy!","Still going! This player is on fire!","Another one! They just keep coming!"],
- seal_g:["A seal, fresh out of the vault! Polish it and show it off!","The {s} seal is claimed! Magnificent!","The {s} seal! Oh, that was earned!"],
- final_g:["One seal from victory. Shh. The room goes quiet.","This could be it, everyone. One more seal takes the crown!","Steady hands. This one... could win the game."],
+ up_g:["You're up!","Over to you!","Step right up and roll!","It's your turn! Let's see it!","Next contestant, the spotlight is all yours!","Here we go. Roll when you're ready!"],
+ streak_g:["Another in a row! Ding, ding, ding!","Still going! This player is on fire!","Another one! Somebody cue the band!"],
+ seal_g:["Ding, ding, ding! A shiny new {z}! Pin it on and show it off!","The {s} {z} is claimed! Let's hear it!","The {s} {z}! Oh, that was earned!"],
+ final_g:["One {z} from victory. Shh. The room goes quiet.","This could be it, everyone. One more {z} takes the crown!","Steady hands. This one... could win the game."],
  comeback_g:["And from the back of the pack... here comes a challenger!","Oh, don't count this one out. Not yet!"],
  steal_g:["The question is loose! Next player, can you steal it?","It's up for grabs! Want to steal it?"],
- stolen_g:["Stolen! Smooth work! Take a lifeline token.","Snatched! What a lovely steal!"],
+ stolen_g:["Stolen! Smooth move! Take a lifeline token.","Swooped in and grabbed it! What a steal!"],
  closestwin_g:["And the closest guess goes to... this player!"],
- win_g:["Our champion tonight! What a moment!","We have a winner at {g}! Take a bow, champ!","And we have a winner! What a game, everyone. What a game!"],
- catchup_g:["Time to catch up! Here's a free lifeline token!","A catch-up token! Use it wisely."],
+ win_g:["Our big winner tonight! Cue the confetti!","We have a winner at {g}! Take a bow, champ!","And we have a winner! Ding, ding, ding! What a game, everyone!"],
+ catchup_g:["This show is not over yet! Here's a free lifeline token to help you catch up!","A catch-up token! Use it wisely."],
  meet:["Please welcome... {n}!","Give it up for {n}!","And here's {n}! Good luck tonight!","Joining us tonight, it's {n}!","A big, warm welcome to {n}!"],
  meet_g:["Please welcome... our next contestant!","Give it up for this one!","And here's another challenger! Good luck tonight!","Joining us tonight, a brand new challenger!","A big, warm welcome to our next player!"],
  table:["Let's ask the table! Everybody else, on the count of three, point at your answer. One. Two. Three!"],
  tabled:["The table has spoken! But the final answer is all yours."],
  award_mind:["And the Sharpest Mind award goes to... {n}!","Sharpest Mind of the evening... {n}!"],
  award_mind_g:["And the Sharpest Mind award goes to... you! Take a bow!","Sharpest Mind of the evening! Take a bow!"],
- award_thief:["Master Thief of the evening... {n}! Quick, somebody lock up the vault!"],
- award_thief_g:["Master Thief of the evening! Quick, somebody lock up the vault!"],
+ award_thief:["Master Thief of the evening... {n}! Nobody's question was safe tonight!"],
+ award_thief_g:["Master Thief of the evening! Nobody's question was safe tonight!"],
  award_streak:["The Hot Streak award goes to... {n}! What a run!"],
  award_streak_g:["The Hot Streak award! What a run!"],
  award_comeback:["The Comeback Kid award goes to... {n}! Never, ever count them out!"],
  award_comeback_g:["The Comeback Kid award! Never, ever count them out!"],
  award_brave:["The Daredevil award goes to... {n}! Never once afraid of a hard question!"],
  award_brave_g:["The Daredevil award! Never once afraid of a hard question!"],
- oppick:["{n} is one seal from victory! So everybody else, you pick the subject.","Hold on, {n}! Your rivals get to choose this one."],
- oppick_g:["One seal from victory! So everybody else, you pick the subject.","Hold on! The rivals get to choose this one."],
+ oppick:["{n} is one {z} from victory! So everybody else, you pick the subject.","Hold on, {n}! Your rivals get to choose this one."],
+ oppick_g:["One {z} from victory! So everybody else, you pick the subject.","Hold on! The rivals get to choose this one."],
  under:["And a bonus token for {n}! Closest, without going over!"],
  under_g:["And a bonus token for the closest guess, without going over!"],
  hard:["Ooh. This one's hard.","Ooh, a tricky one!","Careful now. This one's a tough one."],
@@ -3293,18 +3301,20 @@ const L={
  cb_streakend_g:["And the streak ends. Still very impressive!","The run stops there. But what a run it was!"],
  cb_lifeline:["The lifeline paid off, {n}! Worth every penny!","Lifeline used, answer nailed! Smart play, {n}!"],
  cb_lifeline_g:["The lifeline paid off! Worth every penny!","Lifeline used, answer nailed! Smart play!"],
- cb_comeback:["Remember when {n} was two seals behind? Not any more!","{n} has climbed all the way back! What a comeback!"],
- cb_comeback_g:["Remember when this one was two seals behind? Not any more!","All the way back from behind! What a comeback!"],
- opener:["Good evening, everybody, and welcome to {g}! I'm your host, the Curator. Six subjects. One champion. Let's meet our players!"],
- signoff:["That's our show, everybody! The seals go back in the vault until next time. I'm the Curator. Goodnight!"],
+ cb_comeback:["Remember when {n} was two {Z} behind? Not any more!","{n} has climbed all the way back! What a comeback!"],
+ cb_comeback_g:["Remember when this one was two {Z} behind? Not any more!","All the way back from behind! What a comeback!"],
+ opener:["Cue the band! Good evening, everybody, and welcome to {g}! I'm your host, {h}. Six subjects, one big winner. Let's meet tonight's players!"],
+ signoff:["That's our show, everybody! Wear those {Z} with pride, and keep on quizzing. I'm {h}. Goodnight!"],
  streaktok:["Four in a row! That's a free lifeline token, {n}!"],
  streaktok_g:["Four in a row! That's a free lifeline token!"]
 };
 // Show open: true = always the fixed L.opener; false = a random L.intro line (old behaviour)
 const FIXED_OPENER=true;
 const bags={};
+const FIXED_PH={g:GAME,h:NM.host,z:NM.one,Z:NM.many}; // fixed placeholders (keys are case-sensitive)
+const fill=(t,v={})=>t.replace(/\{(\w)\}/g,(_,x)=>FIXED_PH[x]??v[x]??'');
 function line(k,v={}){const pool=L[k];if(!bags[k]||!bags[k].length)bags[k]=shuffle(pool.map((_,i)=>i));const idx=bags[k].pop(),t=pool[idx];
-  const out=new String(t.replace(/\{(\w)\}/g,(_,x)=>x==='g'?GAME:(v[x]??'')));
+  const out=new String(fill(t,v));
   let key=`h-${k}-${idx}`,ok=true;
   if(/\{n\}/.test(t)){const ci=PCNAME.indexOf(v.n);if(ci<0)ok=false;else key+='-'+ci}
   if(/\{s\}/.test(t)){key+='-'+CATS.findIndex(c=>c.say===v.s)}
@@ -3312,7 +3322,7 @@ function line(k,v={}){const pool=L[k];if(!bags[k]||!bags[k].length)bags[k]=shuff
   out.clip=ok?key:null;out.k=k;
   // Custom names have no recorded clip: with the clip backend, speak the name-free variant and keep the name in the caption only.
   if(!ok&&L[k+'_g']&&backend()==='clips'){const gp=L[k+'_g'],gi=idx%gp.length,gt=gp[gi];
-    const g=new String(gt.replace(/\{(\w)\}/g,(_,x)=>x==='g'?GAME:(v[x]??'')));let gk=`h-${k}_g-${gi}`;
+    const g=new String(fill(gt,v));let gk=`h-${k}_g-${gi}`;
     if(/\{s\}/.test(gt))gk+='-'+CATS.findIndex(c=>c.say===v.s);
     g.clip=gk;g.k=k;g.cap=String(out);return g}
   return out}
@@ -3400,7 +3410,7 @@ function skip(){gen++;stopVoice();$('cap').classList.remove('talk');capHide()}
 async function host(fn){try{await fn()}catch(e){if(e!==CANCEL)console.error(e)}}
 let lastText='';
 function capH(on){const r=document.documentElement;if(on){const h=$('cap').offsetHeight;if(h)r.style.setProperty('--caph',(h+24)+'px')}document.body.classList.toggle('capon',!!on)}
-function cap(t){lastText=t;$('capt').innerHTML=`<b>THE CURATOR</b>${esc(t)}`;$('cap').classList.add('on');capH(true)}
+function cap(t){lastText=t;$('capt').innerHTML=`<b>${esc(NM.HOST)}</b>${esc(t)}`;$('cap').classList.add('on');capH(true)}
 let capTimer=null;function capHide(){clearTimeout(capTimer);capTimer=setTimeout(()=>{if(!$('cap').classList.contains('talk')){$('cap').classList.remove('on');capH(false)}},1800)}
 function banterOK(){if(F.host==='full')return true;if(F.host!=='bal')return false;S.bt=(S.bt||0)+1;return S.bt%2===1}
 
@@ -3494,7 +3504,7 @@ function render(){
    /* the current player is marked with text (STRIP_NOW), not by colour alone */
    q.innerHTML=S.players.length>1?S.players.map((pl,i)=>`<div class="qs ${i===S.turn?'now':''}" style="--pc:${pl.col}"><i></i>${i===S.turn?`<em class="qsnow">${STRIP_NOW}</em>`:''}<span>${esc(pl.name)}</span><b>${sealCount(pl)}/${S.set.target}</b></div>`).join(''):''}
   if(S.msg&&S.msg!==srLast){srLast=S.msg;announce(S.msg)}
-  $('goal').textContent=S.set.target===6?'First to collect all six seals wins.':`First to collect any ${S.set.target===3?'three':S.set.target===4?'four':S.set.target} seals wins.`;
+  $('goal').textContent=S.set.target===6?`First to collect all six ${NM.many} wins.`:`First to collect any ${S.set.target===3?'three':S.set.target===4?'four':S.set.target} ${NM.many} wins.`;
   if(!busy&&S.phase!=='moving')save(); /* save on settle: never per die tick or walk step */
 }
 
@@ -3557,9 +3567,9 @@ function sealGo(c){
 function showOpPick(){
   const p=S.players[S.turn],miss=S.op.miss;
   $('qcard').style.setProperty('--c',p.col);
-  $('qcard').innerHTML=`<div class="qh">${ic('star')}Final seal<span class="tag">Rivals choose</span></div><div class="qb">
-  <p class="note" style="margin:0 0 6px"><span class="dot" style="--pc:${p.col};display:inline-block;vertical-align:-3px"></span> ${esc(p.name)} is one seal from victory</p>
-  <p class="qt">Everyone else: pick the subject for ${esc(p.name)}'s winning seal.</p>
+  $('qcard').innerHTML=`<div class="qh">${ic('star')}Final ${esc(NM.one)}<span class="tag">Rivals choose</span></div><div class="qb">
+  <p class="note" style="margin:0 0 6px"><span class="dot" style="--pc:${p.col};display:inline-block;vertical-align:-3px"></span> ${esc(p.name)} is one ${esc(NM.one)} from victory</p>
+  <p class="qt">Everyone else: pick the subject for ${esc(p.name)}'s winning ${esc(NM.one)}.</p>
   <div class="oppick">${miss.map(j=>`<button class="btn oppk" data-op="${j}" style="--c:${CATS[j].col}">${ic(CATS[j].ic)}${esc(CATS[j].name)}</button>`).join('')}</div></div>`;
   $('qov').classList.add('on');focusCard();
   host(()=>say(line('oppick',{n:p.name})));
@@ -3569,10 +3579,10 @@ function opPick(c){if(!S||S.phase!=='oppick'||!S.op||!S.op.miss.includes(c))retu
 function showWager(){
   const w=S.wg,cat=CATS[w.c],p=S.players[S.turn];
   $('qcard').style.setProperty('--c',cat.col);
-  $('qcard').innerHTML=`<div class="qh">${ic('star')}${esc(cat.name)} seal<span class="tag">Final wager</span></div><div class="qb">
+  $('qcard').innerHTML=`<div class="qh">${ic('star')}${esc(cat.name)} ${esc(NM.one)}<span class="tag">Final wager</span></div><div class="qb">
   <p class="note" style="margin:0 0 6px"><span class="dot" style="--pc:${p.col};display:inline-block;vertical-align:-3px"></span> ${esc(p.name)}</p>
-  <p class="qt">This seal wins the game. Play it safe, or wager a seal?</p>
-  <div class="pick" style="grid-template-columns:1fr 1fr"><button class="btn alt" data-wg="0">Play it safe<small>${DIFF[w.safe]} question</small></button><button class="btn" data-wg="1">Wager a seal<small>${DIFF[w.easy]} question, but a miss costs you one seal</small></button></div></div>`;
+  <p class="qt">This ${esc(NM.one)} wins the game. Play it safe, or wager a ${esc(NM.one)}?</p>
+  <div class="pick" style="grid-template-columns:1fr 1fr"><button class="btn alt" data-wg="0">Play it safe<small>${DIFF[w.safe]} question</small></button><button class="btn" data-wg="1">Wager a ${esc(NM.one)}<small>${DIFF[w.easy]} question, but a miss costs you one ${esc(NM.one)}</small></button></div></div>`;
   $('qov').classList.add('on');focusCard();emit('gq:wager',{player:S.turn,stage:'offer'});
   host(()=>say(line('wager')));
 }
@@ -3600,7 +3610,7 @@ function ask({c,seal,hc=false,types,d,lv=0,quiet=false,pre=null,wager=false}){
     if(pre)await say(pre);
     if(hc)await say(line('hc'));
     if(final){await pause(1500);await say(line('final',{n:p.name}),{kind:'banter'})}
-    else if(seal&&!p.seals[c])await say(`${cat.say} seal question.`,{clip:`seal-${c}`});
+    else if(seal&&!p.seals[c])await say(`${cat.say} ${NM.one} question.`,{clip:`seal-${c}`});
     else if(!hc&&!quiet)await say(`${cat.say}, ${DIFF[q2.d].toLowerCase()}.`,{clip:`subj-${c}-${q2.d}`});
     if(q2.d===3&&!(seal&&!p.seals[c]))await say(line('hard'),{kind:'banter'});
     if(p.kid&&Math.random()<.3)await say(line('kid'),{kind:'banter'});
@@ -3635,7 +3645,7 @@ async function readQ(){if(!S||!S.q)return;const q=Q[S.q.i];const k=!q.id?null:q.
 function showQ(){
   const s=S.q,q=Q[s.i],c=CATS[s.c],p=S.players[S.turn],done=s.done;
   const answerer=s.stealer!=null?S.players[s.stealer]:p;
-  const tags=[DIFF[q.d],TNAME[q.t]];if(s.hc)tags.unshift("Host's Choice");if(s.seal)tags.push(p.seals[s.c]?'Seal (already won)':'Seal question');
+  const tags=[DIFF[q.d],TNAME[q.t]];if(s.hc)tags.unshift("Host's Choice");if(s.seal)tags.push(p.seals[s.c]?`${NM.One} (already won)`:`${NM.One} question`);
   let top=`<p class="qt">${esc(q.t==='tf'?'True or false: '+q.q:q.q)}</p>`,body='',foot='';
   const choiceMode=isChoice(q)&&(S.set.mode==='mc'||['tf','first','odd'].includes(q.t));
   if(q.t==='ladder'){const cl=q.q.split(' ~ ');top=`<p class="note" style="margin:0 0 4px">Who or what am I? Answer early for bragging rights.</p><ol class="clues">${cl.slice(0,done?4:s.clue).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`}
@@ -3784,7 +3794,7 @@ function resolveTurn(){
       p.seals[c]=true;if(sealCount(p)<S.set.target)SFX.seal();emit('gq:seal',{player:S.turn,cat:c}); /* winning seal: the win jingle alone */
       if(sealCount(p)>=S.set.target){S.phase='over';S.q=null;render();showWin(p);return}
       const rn=bumpRound()?ROUND_NAMES[S.round]:null;
-      S.msg=`${p.name} won the ${cat.name} seal!`;lines.push(line('seal',{n:p.name,s:cat.say}));if(streakTok)lines.push(line('streaktok',{n:p.name}));
+      S.msg=`${p.name} won the ${cat.name} ${NM.one}!`;lines.push(line('seal',{n:p.name,s:cat.say}));if(streakTok)lines.push(line('streaktok',{n:p.name}));
       if(!p.cbCome&&st(p).maxDef>=2&&S.players.every(o=>sealCount(o)<=sealCount(p))&&cbOK()){p.cbCome=1;lines.push(line('cb_comeback',{n:p.name}))}
       if(S.set.extras){nextPlayer(lines,rn?rn+'!':undefined);return}
       S.msg+=`${rn?' '+rn+'!':''} Roll again.`;
@@ -3844,7 +3854,7 @@ const AWARDS=[
  ['mind','Sharpest Mind','atom',(a)=>a.q>=3?Math.round(a.ok/a.q*100):-1,v=>v+'% correct',v=>v>0],
  ['thief','Master Thief','again',a=>a.steals,v=>v+(v===1?' steal':' steals'),v=>v>=1],
  ['streak','Hot Streak','star',a=>a.best,v=>v+' in a row',v=>v>=2],
- ['comeback','Comeback Kid','ball',(a,pl,max)=>a.maxDef-(max-sealCount(pl)),v=>'closed a '+v+'-seal gap',v=>v>=2],
+ ['comeback','Comeback Kid','ball',(a,pl,max)=>a.maxDef-(max-sealCount(pl)),v=>'closed a '+v+'-'+NM.one+' gap',v=>v>=2],
  ['brave','Daredevil','glass',a=>a.hard,v=>v+' hard pick'+(v===1?'':'s'),v=>v>=1]];
 function awards(){const P=S.players,max=Math.max(...P.map(sealCount)),out=[];
   for(const[id,title,icn,f,fmt,ok]of AWARDS){const vals=P.map(pl=>f(st(pl),pl,max)),best=Math.max(...vals);if(!ok(best))continue;
@@ -3853,7 +3863,7 @@ function awards(){const P=S.players,max=Math.max(...P.map(sealCount)),out=[];
   return out.slice(0,4)}
 /* Show-style opening roll call: one host line per contestant, cards light up in turn. Skippable at any time. */
 function showIntro(){
-  $('intro').innerHTML=`<p class="rc-k">Live from the Grand Studio</p><h2 class="rc-h">Tonight's contestants</h2><div class="rc">${S.players.map((pl,i)=>`<div class="rcp" style="--pc:${pl.col};--d:${(i*.18).toFixed(2)}s" data-rc="${i}"><span class="rcdot">${esc((pl.name[0]||'?').toUpperCase())}</span><b>${esc(pl.name)}</b><small>${PCNAME[i]}${pl.kid?' · kid':''}</small></div>`).join('')}</div>
+  $('intro').innerHTML=`<p class="rc-k">Live from Studio Q</p><h2 class="rc-h">Tonight's contestants</h2><div class="rc">${S.players.map((pl,i)=>`<div class="rcp" style="--pc:${pl.col};--d:${(i*.18).toFixed(2)}s" data-rc="${i}"><span class="rcdot">${esc((pl.name[0]||'?').toUpperCase())}</span><b>${esc(pl.name)}</b><small>${PCNAME[i]}${pl.kid?' · kid':''}</small></div>`).join('')}</div>
   <div class="foot" style="justify-content:center"><button class="btn" id="introGo">Let's play!</button></div>`;
   $('iov').classList.add('on');const b=$('introGo');if(b)b.focus({preventScroll:true});
   emit('gq:intro',{players:S.players.map(pl=>({name:pl.name,col:pl.col}))});
@@ -3868,7 +3878,7 @@ function showWin(p){
   $('win').innerHTML=`${ic('star','ic')}<div class="big" style="color:${p.col}">${esc(p.name)} wins!</div>
   <div class="seals">${CATS.map((c,j)=>`<span class="sl ${p.seals[j]?'got':''}" style="--c:${c.col}">${p.seals[j]?ic(c.ic):''}</span>`).join('')}</div>
   ${aw.length?`<h3 class="aw-h">Tonight's awards</h3><div class="awards">${aw.map((a,k)=>`<div class="aw" style="--d:${(.5+k*.35).toFixed(2)}s;--pc:${S.players[a.players[0]].col}">${ic(a.ic)}<b>${esc(a.title)}</b><span>${a.players.map(j=>esc(S.players[j].name)).join(' & ')}</span><small>${esc(a.text)}</small></div>`).join('')}</div>`:''}
-  <table class="stats"><thead><tr><th>Player</th><th>Seals</th><th>Correct</th><th>Steals</th><th>Best streak</th></tr></thead><tbody>${S.players.map(pl=>{const a=st(pl);return `<tr class="${pl===p?'champ':''}"><td><span class="dot" style="--pc:${pl.col};display:inline-block;vertical-align:-3px"></span> ${esc(pl.name)}</td><td>${sealCount(pl)}</td><td>${a.q?Math.round(a.ok/a.q*100)+'%':'–'} <small>(${a.ok}/${a.q})</small></td><td>${a.steals}</td><td>${a.best}</td></tr>`}).join('')}</tbody></table>
+  <table class="stats"><thead><tr><th>Player</th><th>${esc(NM.Many)}</th><th>Correct</th><th>Steals</th><th>Best streak</th></tr></thead><tbody>${S.players.map(pl=>{const a=st(pl);return `<tr class="${pl===p?'champ':''}"><td><span class="dot" style="--pc:${pl.col};display:inline-block;vertical-align:-3px"></span> ${esc(pl.name)}</td><td>${sealCount(pl)}</td><td>${a.q?Math.round(a.ok/a.q*100)+'%':'–'} <small>(${a.ok}/${a.q})</small></td><td>${a.steals}</td><td>${a.best}</td></tr>`}).join('')}</tbody></table>
   <div class="foot" style="justify-content:center"><button class="btn alt" id="setupBtn">Change players</button><button class="btn" id="againBtn">Play again</button></div>`;
   $('win').querySelector('.ic').style.cssText='width:56px;height:56px;color:#ffb703';
   $('wov').classList.add('on');focusEl($('againBtn'));emit('gq:win',{player:pi});emit('gq:awards',{awards:aw.map(a=>({id:a.id,title:a.title,players:a.players,value:a.value,text:a.text}))});
@@ -3906,16 +3916,16 @@ function setup(confirmNew=false){
   const saved=loadSaved(),tot=Q.length;
   if(confirmNew&&saved){ // Start pressed while a saved game exists: never overwrite silently
     const who=saved.players.map(pl=>`${esc(pl.name)} (${sealCount(pl)})`).join(', ');
-    $('setup').innerHTML=`<h2>You have a saved game</h2><p class="note">Seals so far: ${who}. Starting a new game will erase it.</p>
+    $('setup').innerHTML=`<h2>You have a saved game</h2><p class="note">${esc(NM.Many)} so far: ${who}. Starting a new game will erase it.</p>
     <div class="foot" style="justify-content:flex-start;flex-wrap:wrap"><button class="btn" id="resumeBtn">Continue saved game</button><button class="btn alt" id="confirmNewBtn">Erase it and start new game</button><button class="btn lite" id="backSetupBtn">Back</button></div>`;
     $('sov').classList.add('on');const b=$('resumeBtn');if(b)b.focus({preventScroll:true});return}
   const seg=(key,opts)=>`<div class="seg" data-k="${key}">${opts.map(([v,l])=>`<button type="button" data-v="${v}" aria-pressed="${String(F[key])===String(v)}">${l}</button>`).join('')}</div>`;
   const vopts=[['auto',TTS?'Studio voice':'Browser voice']];if(TTS)vopts.push(['browser','Browser voice']);if(window.POLY_CLIPS)vopts.unshift(['clips','Recorded host']);
-  $('setup').innerHTML=`<h2>Set up a game</h2><p class="note">${tot.toLocaleString()} questions across six subjects, hosted by the Curator.</p>
+  $('setup').innerHTML=`<h2>Set up a game</h2><p class="note">${tot.toLocaleString()} questions across six subjects, hosted by ${esc(NM.host)}.</p>
   ${saved?`<div class="foot" style="justify-content:flex-start"><button class="btn" id="resumeBtn">Continue saved game</button><button class="btn lite" id="eraseSaveBtn">Erase saved game</button></div>`:''}${resumeFail?'<p class="note" role="status">That saved game could not be opened, so it was cleared. Set up a new game below.</p>':''}
   <label class="l">Players</label>${seg('n',[[2,2],[3,3],[4,4],[5,5],[6,6]])}
   <div class="names" style="margin-top:10px">${Array.from({length:F.n},(_,i)=>`<div><span class="dot" style="--pc:${PCOLS[i]}"></span><input id="nm${i}" maxlength="18" placeholder="${PCNAME[i]}" value="${esc(F.names[i])}" aria-label="Name of player ${i+1}"><button type="button" class="kid" data-kid="${i}" aria-pressed="${!!F.kids[i]}" title="Kids get easy questions">Kid</button></div>`).join('')}</div>
-  <label class="l">Game length</label>${seg('target',LENGTHS.map(([v,l])=>[v,`${l}: ${v} seals`]))}
+  <label class="l">Game length</label>${seg('target',LENGTHS.map(([v,l])=>[v,`${l}: ${v} ${NM.many}`]))}
   <p class="note" id="estNote" style="margin:6px 0 0">${(()=>{const e=EST[F.target]&&EST[F.target][Math.min(6,Math.max(2,F.n))-2];return e?`About ${e[0]} to ${e[1]} minutes with ${F.n} players (longer if you chat between questions).`:''})()}</p>
   <label class="l">Text size</label>${seg('text',[['n','Normal'],['l','Large: easier to read from the sofa']])}
   <label class="l">Display</label>${seg('display',[['auto','Auto'],['tv','TV: big layout for across the room']])}
@@ -3972,7 +3982,7 @@ document.addEventListener('click',e=>{
   if(t.id==='tableDone')return tableDone();
   if(t.id==='introGo')return endIntro();
   if(t.dataset.op!=null)return opPick(+t.dataset.op);
-  if(t.id==='testVoice'){keepNames();skip();host(()=>say("Good evening. I'm the Curator, and I'll be your host tonight.",{clip:'h-test'}));return}
+  if(t.id==='testVoice'){keepNames();skip();host(()=>say(`Good evening. I'm ${NM.host}, and I'll be your host tonight.`,{clip:'h-test'}));return}
   if(t.id==='newBtn'){if(S&&S.players)F.n=S.players.length;return setup()}
   if(t.id==='resumeBtn'){const sv=loadSaved();if(!sv){keepNames();return setup()}abortFlight();try{S=sv;skip();
     /* the question bank changed since this save: list positions no longer match, so remap by question id or drop the open question */
@@ -4065,6 +4075,7 @@ try{
 const RMQ=window.matchMedia?matchMedia('(prefers-reduced-motion: reduce)'):{matches:false};
 /* fx settings (own key; never touches the game's settings) */
 const FXK='grandquiz-fx';
+const NM=window.GQ_NAMES; /* host name and prize words, set in game.js (HOST_NAME, PRIZE) */
 const SET=Object.assign({mode:'full',vol:.8,cb:false},(()=>{try{return JSON.parse(localStorage.getItem(FXK)||'{}')||{}}catch(e){return{}}})());
 const saveSet=()=>{try{localStorage.setItem(FXK,JSON.stringify(SET))}catch(e){}};
 const rm=()=>!!RMQ.matches||SET.mode!=='full';
@@ -4282,7 +4293,7 @@ const sealCelebrate=safe((pl,c)=>{c=catIdx(c);if(c==null||!gate('seal',1500))ret
   /* staging: 0ms stamp -> 550ms thud/shake/confetti -> ~1000ms gold light chase (art.js). Tell music to dip. */
   try{document.dispatchEvent(new CustomEvent('gq:fxbusy',{detail:{ms:2400,why:'seal'}}))}catch(e){}
   sealEl.style.setProperty('--c',cat.col);sealEl.querySelector('use').setAttribute('href','#'+cat.ic);
-  sealEl.querySelector('small').textContent=(pl&&pl.name?pl.name.toUpperCase()+' WINS THE':'SEAL WON');sealEl.querySelector('.lbl span').textContent=cat.name+' seal';
+  sealEl.querySelector('small').textContent=(pl&&pl.name?pl.name.toUpperCase()+' WINS THE':NM.ONE+' WON');sealEl.querySelector('.lbl span').textContent=cat.name+' '+NM.one;
   restart(sealEl,'go');clearTimeout(sealT);sealT=later(()=>sealEl.classList.remove('go'),2200);
   later(()=>{if(!rm()){AU.thud();restart(document.body,'fx-thud')}const cx=W/2,cy=H*.45;FX.sparks(cx,cy,[cat.col,GOLD,'#fff'],60,420);FX.confetti(cx,cy,[cat.col,GOLD,'#fff',cat.col],90,1.3)},rm()?0:550);
   later(()=>document.body.classList.remove('fx-thud'),1100)});
@@ -4366,7 +4377,7 @@ on('gq:token',d=>{cue('coin',0,.5);const p=player(d.player);if(gate('token',1200
 on('gq:wager',d=>{if(d.stage==='won'&&gate('wager',1500))later(()=>toast('Wager won!','linear-gradient(90deg,#24944f,#ffc83a)'),300)});
 on('gq:turn',d=>showBanner(player(d.player)));
 on('gq:win',()=>fireworks());
-on('gq:round',d=>{if(d.name)moment(String(d.name).toUpperCase()+'!',d.round===3?'ONE SEAL FROM VICTORY':'',GOLD,{punch:d.round===3,n:30,sp:320,wait:400})});
+on('gq:round',d=>{if(d.name)moment(String(d.name).toUpperCase()+'!',d.round===3?'ONE '+NM.ONE+' FROM VICTORY':'',GOLD,{punch:d.round===3,n:30,sp:320,wait:400})});
 
 /* ---------- duck SFX while the host talks ---------- */
 const capEl=$('cap');if(capEl)new MutationObserver(duck).observe(capEl,{attributes:true,attributeFilter:['class']});
@@ -4391,7 +4402,7 @@ gear.innerHTML=`<button type="button" class="fx-gbtn" aria-expanded="false" aria
   <div class="fx-snd" id="fx-snd-host"><label class="fx-chk"><input type="checkbox" id="fx-host"> <span>Host voice<small>The host reads questions and answers aloud (M key)</small></span></label>
   <label class="fx-row" for="fx-hvol"><span>Host volume</span><output id="fx-hvolo"></output></label><input type="range" id="fx-hvol" min="0" max="100" step="5"></div>
   <div class="fx-snd" id="fx-snd-music"></div>
-  <div class="fx-snd" id="fx-snd-sfx"><label class="fx-chk"><input type="checkbox" id="fx-sfx"> <span>Sound effects<small>Dice, answers, seals and fanfares</small></span></label>
+  <div class="fx-snd" id="fx-snd-sfx"><label class="fx-chk"><input type="checkbox" id="fx-sfx"> <span>Sound effects<small>Dice, answers, ${NM.many} and fanfares</small></span></label>
   <label class="fx-row" for="fx-vol"><span>Effects volume</span><output id="fx-volo"></output></label>
   <input type="range" id="fx-vol" min="0" max="100" step="5">
   <button type="button" class="fx-test" id="fx-test">Play a test sound</button></div>
@@ -4491,7 +4502,7 @@ window.__fx=Object.assign({},FX,{banner:showBanner,toast,seal:sealCelebrate,corr
    Original procedural vector art, all inline SVG (no remote images), crisp at any DPI:
    - stage backdrop: light wall + curtains + spotlight cones (fixed, behind everything)
    - marquee title with chasing bulbs (header + setup card), one shared <symbol> per bulb via <use>
-   - Curator emblem (mic + bow tie) for the caption bar
+   - Host emblem (mic + bow tie) for the caption bar
    - gold "jackpot" chase on seal wins, spotlight sweep on question entrance
    Motion is CSS transform/opacity only; honours body.fx-calm / body.fx-off and reduced motion.
    Never throws. */
@@ -4574,7 +4585,7 @@ if(h1){const t=h1.firstChild;if(t&&t.nodeType===3){title=t.textContent.trim()||t
 const card=document.querySelector('#sov .card.setup');
 if(card&&!card.querySelector('.art-marq')){const m=marquee(esc(title),640,140,'art-marq art-marq-s');card.insertBefore(m,card.firstChild)}
 
-/* ---------- Curator emblem ---------- */
+/* ---------- Host emblem ---------- */
 const host=document.querySelector('#cap .host');
 if(host){host.innerHTML='<svg class="art-emblem" viewBox="0 0 48 48" aria-hidden="true"><use href="#art-emblem"/></svg>';host.classList.add('art-host')}
 
