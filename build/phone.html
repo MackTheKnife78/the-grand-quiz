@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170f1d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
+<title>The Grand Quiz · phone</title>
+<style>
+:root{--bg:#170f1d;--card:#2a2034;--ink:#f5ece4;--muted:#b9a9b6;--line:#41354c;--gold:#ffc83a;--hot:#ff3d7f;--ok:#2fbf71;--bad:#e5484d;--pc:#ffc83a;--cc:#ffc83a;--tap:64px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.35 "Arial Rounded MT Bold",Fredoka,Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none}
+body{min-height:100dvh;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button{font:inherit;color:inherit;touch-action:manipulation}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+header{display:flex;align-items:center;gap:10px;padding:10px 14px;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#24112b,#170f1d)}
+header .me{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+header .dot{width:28px;height:28px;border-radius:50%;background:var(--pc);flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.15);display:grid;place-items:center;color:#1b1020;font-weight:800;font-size:15px}
+header b{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header .stars{font-size:15px;color:var(--gold);white-space:nowrap}
+header .swap{background:none;border:2px solid var(--line);border-radius:999px;padding:0 14px;min-height:44px;color:var(--muted);font-size:14px}
+.brand{font-weight:800;letter-spacing:.04em;color:var(--gold);font-size:18px}
+main{flex:1;display:flex;flex-direction:column;padding:14px;gap:12px;overflow:auto}
+.status{font-size:16px;color:var(--muted);text-align:center;min-height:1.3em}
+.big{font-size:26px;font-weight:800;text-align:center;margin:6px 0}
+.card{background:var(--card);border-radius:20px;padding:14px 16px;border-top:6px solid var(--cc)}
+.card .hd{font-size:13px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);margin-bottom:6px}
+.card .qt{font-size:20px;font-weight:700;margin:0}
+.card ol{margin:6px 0 0;padding-left:22px}.card li{margin:4px 0}
+.verdict{font-size:24px;font-weight:800;text-align:center;padding:12px;border-radius:16px}
+.verdict.ok{background:rgba(47,191,113,.2);color:#7ff0b0}.verdict.no{background:rgba(229,72,77,.18);color:#ffb1b3}.verdict.st{background:rgba(255,200,58,.18);color:var(--gold)}
+.ans{font-size:22px;font-weight:800;text-align:center;color:var(--gold)}
+.fact{font-size:15px;color:var(--muted)}
+.acts{display:flex;flex-direction:column;gap:12px;margin-top:auto}
+.b{display:flex;align-items:center;gap:12px;width:100%;min-height:var(--tap);padding:12px 16px;border-radius:18px;border:3px solid var(--line);background:#33283f;font-size:20px;font-weight:700;text-align:left;cursor:pointer;transition:transform .08s}
+.b:active{transform:scale(.97)}
+.b kbd{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:rgba(255,255,255,.12);font:800 18px inherit}
+.b small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
+.b.main{justify-content:center;text-align:center;background:linear-gradient(180deg,#ffd75e,#ffb703);border-color:#ffe39a;color:#2b1b27;font-size:24px;min-height:84px}
+.b.sel{border-color:var(--gold);background:#4a3a1a;box-shadow:0 0 0 3px rgba(255,200,58,.35)}
+.b[disabled]{opacity:.45}
+.b .sw{flex:none;width:22px;height:22px;border-radius:7px;background:var(--sw,#888)}
+.lockbar{position:sticky;bottom:0;padding-top:6px}
+.seats{display:flex;flex-direction:column;gap:12px}
+.seat{border-left:12px solid var(--pc)}
+.wait{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;flex:1;text-align:center}
+.bulbs{display:flex;gap:10px}.bulbs i{width:14px;height:14px;border-radius:50%;background:var(--gold);animation:bl 1.2s infinite}.bulbs i:nth-child(2){animation-delay:.2s}.bulbs i:nth-child(3){animation-delay:.4s}.bulbs i:nth-child(4){animation-delay:.6s}.bulbs i:nth-child(5){animation-delay:.8s}
+@keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
+@media(prefers-reduced-motion:reduce){.bulbs i{animation:none;opacity:.8}.b{transition:none}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.pad button{min-height:62px;border-radius:16px;border:2px solid var(--line);background:#33283f;font-size:26px;font-weight:800}
+.pad button:active{background:#4a3a5a}
+.gdisp{font-size:34px;font-weight:800;text-align:center;padding:10px;border-radius:16px;background:#0f0914;border:2px solid var(--line);min-height:64px;letter-spacing:.02em}
+.gdisp small{font-size:16px;color:var(--muted);font-weight:600}
+.note{font-size:15px;color:var(--muted);text-align:center}
+.err{background:#3a1520;border-radius:16px;padding:12px;text-align:center;color:#ffb1b3}
+.ver{font-size:11px;color:var(--muted);opacity:.6;text-align:center;padding:6px}
+</style></head>
+<body>
+<header><div class="me" id="me"><span class="brand">THE GRAND QUIZ</span></div><button class="swap" id="swap" hidden>Switch player</button></header>
+<main id="app"><div class="wait"><div class="bulbs"><i></i><i></i><i></i><i></i><i></i></div><p>Connecting to the game…</p></div></main>
+<div id="sr" class="sr" role="status" aria-live="polite"></div>
+<div class="ver">The Grand Quiz __GQ_VERSION__</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const DK='grandquiz-phone-dev';
+let dev=localStorage.getItem(DK);if(!dev){dev='p'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);localStorage.setItem(DK,dev)}
+let st=null,v='',fails=0,sel=null,selQ=null,guess='',guessQ=null,sent=null,lastTurnKey='',pickSeat=false,lastHtml='',myOld=-1;
+const me=()=>st&&st.players?st.players.findIndex(p=>p.dev===dev):-1;
+const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
+const say=t=>{$('sr').textContent=t};
+async function post(m){m.dev=dev;m.v=st&&st.v;try{await fetch('/api/act',{method:'POST',body:JSON.stringify(m),headers:{'Content-Type':'text/plain'}})}catch(e){}}
+function act(a){buzz(15);sent=a.k;post({k:'act',id:a.k});render(true)}
+function mayDo(a,i){if(i<0)return false;return a.who==='all'||(a.who==='turn'&&i===st.turn)||(a.who==='ans'&&i===st.ans)||(a.who==='others'&&i!==st.turn)}
+
+function render(force){
+  const app=$('app');let h='';const i=me();
+  if(!st){return}
+  if(!st.game){$('me').innerHTML='<span class="brand">THE GRAND QUIZ</span>';$('swap').hidden=true;
+    h=`<div class="wait"><div class="bulbs"><i></i><i></i><i></i><i></i><i></i></div><p class="big">You're connected!</p><p class="note">Waiting for the game to start on the big screen. Your name will appear here.</p></div>`;return paint(h,force)}
+  const P=st.players;
+  if(i<0||pickSeat){$('me').innerHTML='<span class="brand">THE GRAND QUIZ</span>';$('swap').hidden=i<0;
+    h=`<p class="big">Who are you?</p><div class="seats">${P.map((p,j)=>`<button class="b seat" data-seat="${j}" style="--pc:${esc(p.col)}"><span>${esc(p.n)}${p.dev&&p.dev!==dev?'<small>Already on another phone. Tap to take over.</small>':''}${p.dev===dev?'<small>This phone</small>':''}</span></button>`).join('')}</div><p class="note">Pick your name. Players without a phone use the laptop.</p>`;
+    return paint(h,force)}
+  const p=P[i];document.documentElement.style.setProperty('--pc',p.col);
+  $('me').innerHTML=`<span class="dot">${esc((p.n[0]||'?').toUpperCase())}</span><b>${esc(p.n)}</b><span class="stars" aria-label="${p.s} of ${st.target}">★ ${p.s}/${st.target}${p.tok?` · ${'●'.repeat(p.tok)}`:''}</span>`;$('swap').hidden=false;
+  const mine=(st.acts||[]).filter(a=>mayDo(a,i)&&!(a.kind==='vote'&&(st.voted||[]).includes(i)));
+  const cur=P[st.phase==='question'?st.ans:st.turn]||P[st.turn];
+  const myTurn=st.turn===i,answering=st.phase==='question'&&st.ans===i;
+  const tk=st.phase+':'+st.turn+':'+st.ans+':'+(st.card&&st.card.id);if(tk!==lastTurnKey){lastTurnKey=tk;sent=null;if(answering||(myTurn&&st.phase==='roll'))buzz([60,40,60])}
+  if(st.win){h=`<div class="wait"><p class="big" style="color:var(--gold)">${esc(st.win.title)}</p><p class="note">Look at the big screen for tonight's awards.</p></div>`;return paint(h,force)}
+  if(st.intro){h=`<div class="wait"><p class="big">You're in, ${esc(p.n)}!</p><p class="note">Meet tonight's contestants on the big screen.</p></div>`+actsHtml(mine);return paint(h,force)}
+  const c=st.card;
+  if(c){h+=`<div class="card" style="--cc:${esc(c.col||'var(--gold)')}"><div class="hd">${esc(c.head)}</div>${c.clues&&c.clues.length?`<ol>${c.clues.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:''}${c.q?`<p class="qt">${esc(c.q)}</p>`:''}</div>`;
+    if(c.note)h+=`<p class="note">${esc(c.note)}</p>`;
+    if(c.done){h+=`<div class="verdict ${c.ok===1?'ok':c.ok===2?'st':'no'}">${esc(c.verdict||'')}</div>`;if(c.ans)h+=`<div class="ans">${esc(c.ans)}</div>`;if(c.fact)h+=`<p class="fact">${esc(c.fact)}</p>`}
+    else if(c.ans)h+=`<div class="ans">${esc(c.ans)}</div>`}
+  else h+=`<p class="status">${esc(st.msg)}</p>`;
+  if(st.guess&&c&&!c.done){h+=guessHtml(i);return paint(h,force)}
+  if(!mine.length){h+=`<div class="wait"><div class="bulbs"><i></i><i></i><i></i><i></i><i></i></div><p>${st.phase==='question'&&!c.done?`${esc(cur.n)} is answering…`:myTurn?'Watch the big screen…':`${esc(P[st.turn].n)}'s turn`}</p></div>`}
+  else h+=actsHtml(mine);
+  paint(h,force)}
+
+function actsHtml(mine){
+  const ans=mine.filter(a=>a.kind==='answer'),rest=mine.filter(a=>a.kind!=='answer');
+  let h='<div class="acts">';
+  if(ans.length){const q=st.card&&st.card.id;if(selQ!==q){sel=null;selQ=q}
+    h+=ans.map(a=>`<button class="b ${sel===a.k?'sel':''}" data-a="${esc(a.k)}" ${sent&&sent!==a.k?'disabled':''}>${a.key?`<kbd>${esc(a.key)}</kbd>`:''}<span>${esc(a.label)}</span></button>`).join('');
+    if(sel&&ans.some(a=>a.k===sel)&&!sent)h+=`<div class="lockbar"><button class="b main" data-lock="1">Lock it in</button></div>`;
+    if(sent&&ans.some(a=>a.k===sent))h+=`<p class="note">Locked in. Watch the big screen!</p>`}
+  const prim=new Set(['roll','cont','intro','show','go','tabledone','lock']);
+  h+=rest.map(a=>`<button class="b ${prim.has(a.kind)?'main':''}" data-a="${esc(a.k)}" ${a.col?`style="--sw:${esc(a.col)}"`:''} ${sent===a.k?'disabled':''}>${a.col?'<span class="sw"></span>':''}<span>${esc(a.label)}${a.sub?`<small>${esc(a.sub)}</small>`:''}</span></button>`).join('');
+  return h+'</div>'}
+
+function guessHtml(i){
+  const g=st.guess,have=g.have[i],q=st.card.id;if(guessQ!==q){guessQ=q;guess=''}
+  const who=st.players.map((p,j)=>g.have[j]?'✓ '+esc(p.n):'').filter(Boolean).join(' · ');
+  return `<div class="gdisp" aria-live="polite">${guess?esc(guess):'<small>Your guess</small>'}${g.unit&&guess?` <small>${esc(g.unit)}</small>`:''}</div>
+  ${have?`<p class="note">Locked in ✓ You can still change it until everyone's in.</p>`:'<p class="note">Your guess stays secret.</p>'}
+  <div class="pad">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k=>`<button data-k="${k}" aria-label="${k==='⌫'?'Delete':k}">${k}</button>`).join('')}</div>
+  <div class="acts"><button class="b main" data-guess="1" ${guess?'':'disabled'}>${have?'Change my guess':'Lock in my guess'}</button></div>${who?`<p class="note">${who}</p>`:''}`}
+
+function paint(h,force){if(h===lastHtml&&!force)return;lastHtml=h;const y=$('app').scrollTop;$('app').innerHTML=h;$('app').scrollTop=y}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;
+  if(t.id==='swap'){pickSeat=!pickSeat;render(true);return}
+  if(t.dataset.seat!=null){const j=+t.dataset.seat,p=st.players[j];buzz(20);post({k:'claim',seat:j,force:p.dev&&p.dev!==dev?1:0});pickSeat=false;
+    p.dev=dev;st.players.forEach((x,k)=>{if(k!==j&&x.dev===dev)x.dev=null});render(true);return}
+  if(t.dataset.a!=null){const a=(st.acts||[]).find(x=>x.k===t.dataset.a);if(!a)return;
+    if(a.kind==='answer'){if(sent)return;sel=sel===a.k?null:a.k;buzz(10);render(true);return}
+    act(a);return}
+  if(t.dataset.lock){const a=(st.acts||[]).find(x=>x.k===sel);if(a)act(a);say('Locked in');return}
+  if(t.dataset.k!=null){const k=t.dataset.k;buzz(8);if(k==='⌫')guess=guess.slice(0,-1);else if(k==='.'){if(!guess.includes('.'))guess=(guess||'0')+'.'}else if(guess.length<12)guess=(guess==='0'?'':guess)+k;render(true);return}
+  if(t.dataset.guess){if(!guess)return;buzz(25);post({k:'guess',val:guess});say('Guess locked in');return}
+});
+
+async function poll(){
+  try{const r=await fetch('/api/state?d='+dev+'&v='+encodeURIComponent(v),{cache:'no-store'});
+    if(r.status===200){const s=await r.json();st=s;v=String(s.v||'');render()}else if(r.status!==204)throw 0;
+    if(fails){fails=0;render(true)}fails=0}
+  catch(e){fails++;if(fails===4)$('app').innerHTML=`<div class="wait"><p class="big">Lost the game</p><p class="err">Can't reach the laptop. Check this phone is on the same Wi-Fi, and that the game window is still open.</p><p class="note">Trying again…</p></div>`,lastHtml=''}
+  setTimeout(poll,document.hidden?2000:fails?1500:400)}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden){v='';}});
+poll();
+})();
+</script>
+</body></html>

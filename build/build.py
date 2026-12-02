@@ -44,10 +44,12 @@ for k in 'GEHASP':
         out.append(f"{k}-{n:04d}|"+'|'.join(p))
         stats[(k,p[0])]=stats.get((k,p[0]),0)+1
 html=open(S('head.html')).read()+open(S('extra.css')).read()+(open(S('fx.css')).read() if os.path.exists(S('fx.css')) else '')+'</style></head><body>\n'+open(S('body.html')).read()
-html+=('<script src="data/manifest.js"></script>\n' if os.environ.get('LAPTOP') else '')+'<script type="text/plain" id="qs">\n'+'\n'.join(out)+'\n</script>\n'+f"<script>window.GQ_VERSION='{GQ_VERSION}';window.GQ_BUILD='{GQ_BUILD}';</script>\n"+'<script>\n'+open(S('game.js')).read()+'\n</script>\n'+''.join('<script>\n'+open(S(f)).read()+'\n</script>\n' for f in ('fx.js','art.js','music.js') if os.path.exists(S(f)))+'</body></html>\n'
+html+=('<script src="data/manifest.js"></script>\n' if os.environ.get('LAPTOP') else '')+'<script type="text/plain" id="qs">\n'+'\n'.join(out)+'\n</script>\n'+f"<script>window.GQ_VERSION='{GQ_VERSION}';window.GQ_BUILD='{GQ_BUILD}';</script>\n"+'<script>\n'+open(S('game.js')).read()+'\n</script>\n'+''.join('<script>\n'+open(S(f)).read()+'\n</script>\n' for f in ('fx.js','art.js','music.js','qrcode.js','phones.js') if os.path.exists(S(f)))+'</body></html>\n'
 os.makedirs(f'{B}/dist',exist_ok=True)
 outp=f'{B}/laptop/index.html' if os.environ.get('LAPTOP') else f'{B}/dist/index.html'
 os.makedirs(os.path.dirname(outp),exist_ok=True)
 open(outp,'w').write(html)
+# phone controller page (phone play, served by tools/server.ps1 or tools/phone-server.js)
+if os.path.exists(S('phone.html')): open(os.path.join(os.path.dirname(outp),'phone.html'),'w').write(open(S('phone.html')).read().replace('__GQ_VERSION__',GQ_VERSION))
 tot=sum(stats.values());print('total',tot,'version',GQ_VERSION,'->',outp)
 for k in 'GEHASP': print(k,{t:stats.get((k,t),0) for t in ['mc','tf','ladder','closest','first','odd','list']})

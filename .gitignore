@@ -5,7 +5,8 @@ kit.zip
 kit.html
 host-lines-before.js
 build/0
-.claude/
+.claude/*
+!.claude/agents/
 sweep/
 studio/*
 !studio/sim.js
