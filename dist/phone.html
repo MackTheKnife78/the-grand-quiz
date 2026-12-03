@@ -27,6 +27,7 @@ header .swap{flex:none;background:none;border:2px solid var(--line);border-radiu
 .banner.flash{animation:fl .5s ease-out 2}
 @keyframes fl{0%{filter:brightness(1.6)}100%{filter:none}}
 #wrap,#left{flex:1;min-height:0;display:flex;flex-direction:column}
+.mpart{display:flex;flex-direction:column;gap:12px}.mpart:empty{display:none}#mTop:has(>.wait.grow){flex:1 0 auto}
 main{flex:1;min-height:0;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px calc(12px + var(--sr)) 12px calc(12px + var(--sl));display:flex;flex-direction:column;gap:12px}
 #dock{flex:none;padding:8px calc(12px + var(--sr)) calc(10px + var(--sb)) calc(12px + var(--sl));display:flex;flex-direction:column;gap:10px;background:linear-gradient(0deg,#170f1d 70%,rgba(23,15,29,0))}
 #dock:empty{display:none}
@@ -111,15 +112,23 @@ body.ingame .ver{display:none}
 /* short screens: a 4-wide keypad, and the guess shows in the lock button */
 @media (max-height:740px){.pad{grid-template-columns:repeat(4,1fr)}.gdisp.dk{display:none}}
 @media (max-height:600px){.banner small{display:none}.banner{font-size:19px;padding-top:7px;padding-bottom:7px}}
+.b .mk{flex:none;width:44px;height:44px;display:block;font-style:normal}.b .mk svg{display:block;width:100%;height:100%;overflow:visible}
+.mk.m0 svg,.mk.m2 svg{fill:var(--gold)}.mk.m1 svg,.mk.m3 svg{fill:#fff1d6}.mk text{fill:#2b1b27;font:900 17px "Arial Rounded MT Bold",Arial,sans-serif;stroke:none}
+.b.sel .mk svg,.b.sent .mk svg{stroke:#fff;stroke-width:2.5}
+.b .st{display:block;font-style:normal;font-size:15px;font-weight:800;color:var(--gold);white-space:nowrap}.b .st:empty{display:none}.b.sent .st{color:#8ff5bd}
+.opts .mk{flex:none;width:30px;height:30px;display:block}.opts .mk svg{width:100%;height:100%}
+.pares{border-radius:16px;padding:10px 14px;text-align:center;font-size:18px;font-weight:800;background:rgba(255,255,255,.06)}.pares.ok{background:rgba(47,191,113,.2);color:#8ff5bd}
+.pares small{display:block;font-size:15px;color:var(--ink);font-weight:700;margin-top:2px}
+.lost{background:#3a1520;border-radius:14px;padding:8px 12px;text-align:center;color:#ffc0c2;font-weight:700;margin:0}
 .gl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:17px}.gl li{display:flex;align-items:center;gap:8px}.gl li.win{color:var(--gold);font-weight:800}
 @media(prefers-reduced-motion:reduce){.bulbs i{animation:none;opacity:.85}.b{transition:none}.b:active{transform:none}.banner.flash{animation:none}.timer i{transition:none}}
 </style></head>
 <body>
 <header><div class="me" id="me"><span class="brand">THE GRAND QUIZ</span></div><button class="swap" id="swap" type="button" hidden>Switch player</button></header>
-<div id="wrap"><div id="left"><div id="banner"></div><main id="app"><div class="wait grow"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p>Connecting to the game…</p></div></main></div><div id="dock"></div></div>
+<div id="wrap"><div id="left"><div id="banner"></div><main id="app"><div id="mTop" class="mpart"><div class="wait grow"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p>Connecting to the game…</p></div></div><div id="mAns" class="mpart"></div><div id="mRest" class="mpart"></div></main></div><div id="dock"></div></div>
 <div id="net" hidden role="status"></div>
 <div id="sr" class="sr" role="status" aria-live="polite"></div>
-<div class="ver">The Grand Quiz 1.3.0+70177b4</div>
+<div class="ver">The Grand Quiz 1.3.0+eb5b9af</div>
 <script>
 (()=>{
 /* One-tap answering: false = tap an answer to select it, then "Lock it in" (swipe-safe). Set true to answer on the first tap. */
@@ -129,6 +138,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const DK='grandquiz-phone-dev',GK='grandquiz-phone-guess';
 let dev=null;try{dev=localStorage.getItem(DK)}catch(e){}
 if(!dev){dev='p'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);try{localStorage.setItem(DK,dev)}catch(e){}}
+let sentOk=false,sentAid='',lost=false,paMine=null,ansKey='',aidN=0,outbox=[];
 let st=null,v='',fails=0,failSince=0,hadGame=false,sel=null,selQ=null,guess='',guessQ=null,sent=null,sentSig='',sentAt=0,lastBanner='',pickSeat=false,confirmSeat=-1,lastPaint={},lastSay='',lastVerdict='';
 const N=()=>Object.assign({host:'Jackpot Jack',one:'Badge',many:'Badges'},st&&st.names||{});
 /* the game still says "seal" internally: show the prize word instead */
@@ -138,10 +148,18 @@ const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 const say=t=>{if(!t||t===lastSay)return;lastSay=t;const r=$('sr');r.textContent='';setTimeout(()=>{r.textContent=t},30)};
 const TYPES={mc:'Multiple choice',tf:'True or false',ladder:'Clue ladder',closest:'Closest number',first:'Which came first',odd:'Odd one out',list:'Rapid list'};
 const PRIMARY=new Set(['roll','cont','intro','show','go','tabledone','lock','judge']);
-async function post(m){m.dev=dev;m.v=st&&st.v;m.ctx=st&&st.ctx;try{await fetch('/api/act',{method:'POST',body:JSON.stringify(m),headers:{'Content-Type':'text/plain'}})}catch(e){}}
+/* No lost answers: every tap gets an answer id (aid) and is re-sent quietly (same aid, so it never counts twice) until the
+   laptop's state lists the aid under ack[this phone]. Only then does the phone say "Locked in ✓". */
+async function postRaw(m){try{const r=await fetch('/api/act',{method:'POST',body:JSON.stringify(m),headers:{'Content-Type':'text/plain'}});return r.ok}catch(e){return false}}
+const acked=aid=>{const a=st&&st.ack&&st.ack[dev];return !!(aid&&a&&a.includes(aid))};
+function send(m){m.dev=dev;m.v=st&&st.v;m.ctx=st&&st.ctx;m.aid=dev+'.'+Date.now().toString(36)+'.'+(++aidN);
+  outbox.push({m,aid:m.aid,first:Date.now(),last:0});flush();return m.aid}
+const post=send;
+function flush(){const now=Date.now();outbox=outbox.filter(o=>!acked(o.aid)&&now-o.first<20000);
+  for(const o of outbox)if(now-o.last>=800){o.last=now;postRaw(o.m)}}
 /* what the phone's controls depend on: when it changes the laptop has acted on our tap, so the buttons come back */
 const sigOf=s=>s?JSON.stringify([s.ctx,s.acts,s.card&&[s.card.clues&&s.card.clues.length,s.card.ans,s.card.done],s.voted]):'';
-function act(a){buzz(15);sent=a.k;sentSig=sigOf(st);sentAt=Date.now();post({k:'act',id:a.k});say('Sent');render(true)}
+function act(a){buzz(15);sent=a.k;sentOk=false;lost=false;sentSig=sigOf(st);sentAt=Date.now();sentAid=send({k:'act',id:a.k});say('Sending');render(true)}
 function mayDo(a,i){if(i<0)return false;return a.who==='all'||(a.who==='turn'&&i===st.turn)||(a.who==='ans'&&i===st.ans)||(a.who==='others'&&i!==st.turn)}
 const pips=(n,t)=>`<span class="pips" aria-hidden="true">${Array.from({length:t},(_,k)=>`<i class="${k<n?'on':''}"></i>`).join('')}</span>`;
 function strip(i){const P=st.players,n=N(),up=st.phase==='question'?st.ans:st.turn;
@@ -156,7 +174,9 @@ function render(force){
     return paintAll('',hadGame?`<div class="wait grow">${bulbs}<p class="big">Game paused</p><p class="note">The big screen is back at the start. Press "Continue saved game" on the laptop and this phone picks up where you left off.</p></div>`
       :`<div class="wait grow">${bulbs}<p class="big">You're connected!</p><p class="note">Waiting for the game to start on the big screen. Your name will appear here.</p></div>`,'',force)}
   hadGame=true;const P=st.players;
-  if(sent&&(sigOf(st)!==sentSig||Date.now()-sentAt>5000))sent=null;
+  if(sent&&!sentOk&&acked(sentAid)){sentOk=true;sentAt=Date.now();say(/^(o|tv)\d/.test(sent)?'Locked in':'Sent')}
+  if(sent&&(sigOf(st)!==sentSig||(sentOk&&Date.now()-sentAt>5000)||(!sentOk&&Date.now()-sentAt>20000))){if(!sentOk&&sigOf(st)===sentSig)lost=true;sent=null}
+  if(lost&&sigOf(st)!==sentSig)lost=false;
   if(confirmSeat>=0&&P[confirmSeat]){const p=P[confirmSeat];
     return paintAll('',`<div class="wait grow"><span class="dot" style="--pc:${esc(p.col)};width:56px;height:56px;font-size:26px">${esc((p.n[0]||'?').toUpperCase())}</span><p class="big">${esc(p.n)} is already playing on another phone.</p><p class="note">Take over ${esc(p.n)} on this phone? The other phone will go back to "Who are you?".</p></div>`,
       `<button class="b main" type="button" data-yes="1"><span>Yes, I'm ${esc(p.n)}</span></button><button class="b alt" type="button" data-no="1"><span>Cancel</span></button>`,force)}
@@ -170,7 +190,7 @@ function render(force){
   const cur=P[st.phase==='question'?st.ans:st.turn]||P[st.turn];
 
   if(st.win){say(W(st.win.title));
-    return paintAll('',`<div class="wait grow"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="big" style="color:var(--gold)">${esc(W(st.win.title))}</p><p class="note">Look at the big screen for tonight's awards.</p></div>${strip(i)}`,'',force)}
+    return paintAll('',`<div class="wait grow"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="big" style="color:var(--gold)">${esc(W(st.win.title))}</p><p class="note">Look at the big screen for tonight's awards.</p>${st.win.sharp?`<p class="pares ok">★ Sharpest at the table: ${esc(st.win.sharp.names.join(' & '))}<small>${st.win.sharp.n} play-along guess${st.win.sharp.n===1?'':'es'} right</small></p>`:''}</div>${strip(i)}`,'',force)}
   if(st.intro){return paintAll('',`<div class="wait grow">${bulbs}<p class="big">You're in, ${esc(p.n)}!</p><p class="note">Meet tonight's contestants on the big screen. ${esc(n.host)} is your host.</p></div>${strip(i)}`,dockHtml(mine),force)}
 
   /* the banner: unmistakable when this phone has something to do */
@@ -186,8 +206,10 @@ function render(force){
   else if(myTurn&&has('level'))bn='Your turn! Pick your level';
   else if(myTurn&&has('wager'))bn='Final wager!';
   else if(myTurn&&has('tabledone'))bn='The table has voted';
+  const paMe=paFor(i);
+  if(!bn&&paMe&&!paMe.have[i]&&!(paMine&&paMine.q===paMe.id)){bn='Play along!';bs='Lock a secret guess. Just for bragging rights.'}
   const bk=bn?bn+'|'+st.ctx:'';
-  if(bk&&bk!==lastBanner&&bn!==lastBanner.split('|')[0]){buzz([60,40,60]);say(bn+(bs?' '+bs:''))}
+  if(bk&&bk!==lastBanner&&bn!==lastBanner.split('|')[0]){buzz(bn==='Play along!'?25:[60,40,60]);say(bn+(bs?' '+bs:''))}
   const flash=bk&&bk!==lastBanner;lastBanner=bk;
   const banner=bn?`<p class="banner${flash?' flash':''}">${esc(bn)}${bs?`<small>${esc(bs)}</small>`:''}</p>`:'';
 
@@ -197,15 +219,49 @@ function render(force){
   /* closest number: secret keypad */
   if(st.guess&&q){const g=guessParts(i,mine);return paintAll(banner,h+g.main,g.dock,force)}
   const ans=mine.filter(a=>a.kind==='answer'||a.kind==='vote'),others=mine.filter(a=>a.kind!=='answer'&&a.kind!=='vote'&&!PRIMARY.has(a.kind)),prim=mine.filter(a=>PRIMARY.has(a.kind));
-  if(ans.length)h+=answersHtml(ans);
+  /* answer buttons live in their own block (#mAns), drawn once per question; status changes are made in place */
+  let A=null,r='';
+  if(ans.length)A=ansModel(ans);
+  else if(paMe)A=paModel(paMe,i);
   else if(q){const vis=(st.acts||[]).filter(a=>a.kind==='answer'||a.kind==='vote');
-    if(vis.length)h+=`<ol class="opts" aria-label="Answers on the big screen">${vis.map(a=>`<li>${a.key?`<kbd>${esc(a.key)}</kbd>`:''}<span>${esc(a.label)}</span></li>`).join('')}</ol>`}
+    if(vis.length)r+=`<ol class="opts" aria-label="Answers on the big screen">${vis.map(a=>`<li>${mark(idxOf(a.k),a.key)}<span>${esc(a.label)}</span></li>`).join('')}</ol>`}
+  if(lost)r+=`<p class="lost" role="alert">That didn't reach the big screen. Tap it again.</p>`;
+  if(c&&c.done&&st.pa&&st.pa.done&&st.pa.id===c.id)r+=paResult(i);
   const lifes=others.filter(a=>a.kind==='life'),rest=others.filter(a=>a.kind!=='life');
-  if(rest.length)h+=`<div class="acts">${rest.map(btn).join('')}</div>`;
-  if(lifes.length)h+=`<div class="lifes" role="group" aria-label="Lifelines (${p.tok} token${p.tok===1?'':'s'})"><p class="note">Lifelines · ${'●'.repeat(p.tok)}</p><div class="lrow">${lifes.map(a=>btn({...a,label:a.label.replace(/^Lifeline:\s*/i,'').replace(/^swap question$/i,'Swap').replace(/^ask the table$/i,'Ask the table')})).join('')}</div></div>`;
-  if(!mine.length||(!ans.length&&!others.length&&!(c&&c.done))){h+=waitHtml(i,mine.length>0)}
-  else if(c&&c.done)h+=strip(i);
-  paintAll(banner,h,dockHtml(prim,ans),force)}
+  if(rest.length)r+=`<div class="acts">${rest.map(btn).join('')}</div>`;
+  if(lifes.length)r+=`<div class="lifes" role="group" aria-label="Lifelines (${p.tok} token${p.tok===1?'':'s'})"><p class="note">Lifelines · ${'●'.repeat(p.tok)}</p><div class="lrow">${lifes.map(a=>btn({...a,label:a.label.replace(/^Lifeline:\s*/i,'').replace(/^swap question$/i,'Swap').replace(/^ask the table$/i,'Ask the table')})).join('')}</div></div>`;
+  if(!mine.length||(!ans.length&&!others.length&&!(c&&c.done))){r+=waitHtml(i,mine.length>0)}
+  else if(c&&c.done)r+=strip(i);
+  paintAll(banner,h,dockHtml(prim,ans,A),force,A,r)}
+
+/* ---------- answer buttons: letter-in-shape marks (A ▲ B ◆ C ● D ■, gold and cream), never colour alone ---------- */
+const SHAPES=['<polygon points="20,1.5 38.8,36 1.2,36"/>','<polygon points="20,0.5 39.5,20 20,39.5 0.5,20"/>','<circle cx="20" cy="20" r="19"/>','<rect x="2" y="2" width="36" height="36" rx="5"/>'];
+const MKS=['▲','◆','●','■'];
+const idxOf=k=>{const m=/^(?:o|tv|p)(\d)$/.exec(k||'');return m?+m[1]:-1};
+function mark(j,key){if(!(j>=0&&j<4))return key?`<kbd>${esc(key)}</kbd>`:'';const t=esc(key||'ABCD'[j]);
+  return `<i class="mk m${j}" aria-hidden="true" data-shape="${MKS[j]}"><svg viewBox="0 0 40 40">${SHAPES[j]}<text x="20" y="${j===0?30:26.5}" text-anchor="middle">${t}</text></svg></i>`}
+function ansModel(ans){const q=st.card&&(st.card.id+(st.card.table?'v':''));if(selQ!==q){sel=null;selQ=q}
+  if(sel&&!ans.some(a=>a.k===sel))sel=null;
+  return {mode:ans[0].kind,q,aria:ans[0].kind==='vote'?'Vote for an answer':'Answers',list:ans.map(a=>({k:a.k,label:a.label,key:a.key,idx:idxOf(a.k)})),
+    state:()=>({sel,sentK:sent&&ans.some(a=>a.k===sent)?sent:null,ok:sentOk,dis:!!sent})}}
+/* play-along: the other phones lock a secret guess while the active player answers (bragging rights only) */
+function paFor(i){const P=st.pa,c=st.card;if(!P||P.done||i<0||i===P.turn||!c||c.done||c.id!==P.id)return null;return P}
+function paModel(P,i){const vis=(st.acts||[]).filter(a=>a.kind==='answer');if(!vis.length)return null;
+  const q='pa'+P.id;if(selQ!==q){sel=null;selQ=q}if(!paMine||paMine.q!==P.id)paMine=null;
+  return {mode:'pa',q,aria:'Your secret play-along guess',list:vis.map(a=>({k:'p'+idxOf(a.k),label:a.label,key:a.key,idx:idxOf(a.k)})),
+    state:()=>{const mine=paMine&&paMine.q===P.id?'p'+paMine.j:P.have[i]?'?':null;return {sel,sentK:mine,ok:!!P.have[i]||!!(paMine&&acked(paMine.aid)),dis:!!mine}}}}
+function paResult(i){const P=st.pa,picks=P.picks||{},j=picks[i],labels=(P.labels||[]);let h='';
+  if(j!=null){const right=+j===P.ok;h+=`<div class="pares ${right?'ok':''}" role="status">${right?'✓ Your play-along guess was right!':'Your play-along guess missed this time.'}${P.line?`<small>${esc(P.line)}</small>`:''}</div>`}
+  else if(P.line)h+=`<div class="pares" role="status">★ ${esc(P.line)}</div>`;
+  return h}
+function ansHtml(A){return `<div class="acts" role="group" aria-label="${esc(A.aria)}">${A.list.map(a=>`<button class="b ab" type="button" ${A.mode==='pa'?`data-p="${a.idx}"`:`data-a="${esc(a.k)}"`} aria-pressed="false">${mark(a.idx,a.key)}<span class="sr">${esc(a.key||'')} </span><span>${esc(a.label)}<em class="st"></em></span></button>`).join('')}</div>`}
+function paintAns(A){const el=$('mAns');const key=A?JSON.stringify([A.mode,A.q,A.list.map(a=>[a.k,a.label,a.key])]):'';
+  if(key!==ansKey){ansKey=key;el.innerHTML=A?ansHtml(A):''}
+  if(!A)return;const S=A.state();
+  for(const b of el.querySelectorAll('button')){const k=b.dataset.a!=null?b.dataset.a:'p'+b.dataset.p,isSel=S.sel===k&&!S.sentK,isSent=S.sentK===k;
+    b.classList.toggle('sel',isSel||isSent);b.classList.toggle('sent',isSent);b.setAttribute('aria-pressed',String(isSel||isSent));
+    if(b.disabled!==S.dis)b.disabled=S.dis;
+    const t=isSent?(S.ok?'✓ Locked in':'Sending…'):isSel?'✓ Selected':'',e=b.querySelector('.st');if(e.textContent!==t)e.textContent=t}}
 
 function cardHtml(c,i){const n=N(),P=st.players;let ch=`<span class="chip subj">${esc(W(c.subj||''))}</span>`;
   if(c.kind==='question'){if(c.hc)ch+=`<span class="chip hot">Host's Choice</span>`;if(c.lvl)ch+=`<span class="chip">${esc(c.lvl)}</span>`;if(c.type)ch+=`<span class="chip">${esc(TYPES[c.type]||c.type)}</span>`;
@@ -235,17 +291,16 @@ function waitHtml(i,busy){const P=st.players,c=st.card,cur=P[st.phase==='questio
   if(st.msg&&!(c&&st.phase==='question'))h+=`<div class="happen" aria-live="off"><b>What's happening</b>${esc(W(st.msg))}</div>`;
   return h+strip(i)}
 
-function btn(a){const isSent=sent===a.k,dis=sent!=null;
-  return `<button class="b ${PRIMARY.has(a.kind)?'main':a.kind==='life'?'life':''} ${isSent?'sent':''}" type="button" data-a="${esc(a.k)}" ${a.col?`style="--sw:${esc(a.col)}"`:''} ${dis?'disabled':''}>${a.col?'<span class="sw"></span>':''}<span>${esc(W(a.label))}${a.sub?`<small>${esc(W(a.sub))}</small>`:''}</span>${isSent?'<span class="tick">Sent ✓</span>':''}</button>`}
+function btn(a){const isSent=sent===a.k,dis=sent!=null;const tick=sentOk?'Sent ✓':'Sending…';
+  return `<button class="b ${PRIMARY.has(a.kind)?'main':a.kind==='life'?'life':''} ${isSent?'sent':''}" type="button" data-a="${esc(a.k)}" ${a.col?`style="--sw:${esc(a.col)}"`:''} ${dis?'disabled':''}>${a.col?'<span class="sw"></span>':''}<span>${esc(W(a.label))}${a.sub?`<small>${esc(W(a.sub))}</small>`:''}</span>${isSent?`<span class="tick">${tick}</span>`:''}</button>`}
 
-function answersHtml(ans){const q=st.card&&(st.card.id+(st.card.table?'v':''));if(selQ!==q){sel=null;selQ=q}
-  if(sel&&!ans.some(a=>a.k===sel))sel=null;
-  return `<div class="acts" role="group" aria-label="${ans[0].kind==='vote'?'Vote for an answer':'Answers'}">${ans.map(a=>{const isSent=sent===a.k;
-    return `<button class="b ${sel===a.k?'sel':''} ${isSent?'sent':''}" type="button" data-a="${esc(a.k)}" aria-pressed="${sel===a.k}" ${sent?'disabled':''}>${a.key?`<kbd>${esc(a.key)}</kbd>`:''}<span>${esc(a.label)}</span>${isSent?'<span class="tick">Sent ✓</span>':''}</button>`}).join('')}</div>`}
-
-function dockHtml(prim,ans){let h='';ans=ans||[];
-  if(ans.length&&!ONE_TAP){const vote=ans[0].kind==='vote';
-    if(sent&&ans.some(a=>a.k===sent))h+=`<button class="b main sent" type="button" disabled><span>${vote?'Vote sent':'Locked in'}</span><span class="tick">Sent ✓</span></button>`;
+function dockHtml(prim,ans,A){let h='';ans=ans||[];
+  if(A&&A.mode==='pa'){const S=A.state();
+    if(S.sentK)h+=`<button class="b main sent" type="button" disabled><span>${S.ok?'Guess locked in':'Sending…'}</span>${S.ok?'<span class="tick">✓</span>':''}</button>`;
+    else if(sel&&sel[0]==='p')h+=`<button class="b main" type="button" data-lock="1"><span>Lock in my guess</span></button>`;
+    else h+=`<button class="b main" type="button" data-hint="1" disabled aria-disabled="true"><span>Play along: tap your guess</span></button>`}
+  else if(ans.length&&!ONE_TAP){const vote=ans[0].kind==='vote';
+    if(sent&&ans.some(a=>a.k===sent))h+=`<button class="b main sent" type="button" disabled><span>${sentOk?(vote?'Vote sent':'Locked in'):'Sending…'}</span>${sentOk?'<span class="tick">✓</span>':''}</button>`;
     else if(sel&&!sent)h+=`<button class="b main" type="button" data-lock="1"><span>${vote?'Send my vote':'Lock it in'}</span></button>`;
     else h+=`<button class="b main" type="button" data-hint="1" disabled aria-disabled="true"><span>${vote?'Tap an answer to vote':'Tap an answer'}</span></button>`}
   const judge=prim.filter(a=>a.kind==='judge'),rest=prim.filter(a=>a.kind!=='judge');
@@ -257,15 +312,18 @@ function guessParts(i,mine){const g=st.guess,have=g.have[i],q=st.card.id;
   const P=st.players,inN=g.have.filter(Boolean).length,n=N();
   const who=P.map((p,j)=>`<span class="pl ${g.have[j]?'up':''}" style="--pc:${esc(p.col)}"><span class="dot sm"></span><span class="nm">${esc(p.n)}</span>${g.have[j]?'✓':'…'}</span>`).join('');
   const main=`<div class="gdisp dk" role="status" aria-label="Your guess">${guess?esc(guess):'<small>Your secret guess</small>'}${g.unit&&guess?` <small>${esc(g.unit)}</small>`:''}</div>
-  <p class="note">${have?`Locked in ✓ Only this phone knows your guess. You can change it until everyone's in.`:'Only you can see this. Nobody else sees it until the reveal.'}</p>
+  <p class="note">${!have&&outbox.some(o=>o.m.k==='guess')?'Sending… ':''}${have?`Locked in ✓ Only this phone knows your guess. You can change it until everyone's in.`:'Only you can see this. Nobody else sees it until the reveal.'}</p>
   <div class="strip" aria-label="Who has guessed">${who}</div>${inN===P.length?'<p class="note">Everyone is in! Revealing…</p>':''}`;
   const lockAll=mine.find(a=>a.kind==='lock');
   const dock=`<div class="pad">${['1','2','3','4','5','6','7','8','9','.','0','⌫'].map(k=>`<button type="button" data-k="${k}" aria-label="${k==='⌫'?'Delete':k==='.'?'Decimal point':k}">${k}</button>`).join('')}</div>
   <button class="b main" type="button" data-guess="1" ${guess?'':'disabled'}><span>${have?'Change my guess':'Lock in my guess'}${guess?`<small>${esc(guess)}${g.unit?' '+esc(g.unit):''}</small>`:''}</span></button>${have&&lockAll?btn({...lockAll,kind:'lockall',label:'Reveal now (lock everyone in)'}):''}`;
   return {main,dock}}
 
-function paint(id,h,force){if(lastPaint[id]===h&&!force)return;lastPaint[id]=h;const el=$(id),y=el.scrollTop;el.innerHTML=h;el.scrollTop=y}
-function paintAll(banner,main,dock,force){paint('banner',banner,force);paint('app',main,force);paint('dock',dock,force)}
+/* a double tap must not land on the button that replaced the one just tapped (Lock it in -> Continue in the same spot) */
+let paintAt=0,tapAt=0,netPaint=false;
+function paint(id,h,force){if(lastPaint[id]===h&&!force)return;lastPaint[id]=h;if(netPaint&&id==='dock')paintAt=Date.now();const el=$(id),y=el.scrollTop;el.innerHTML=h;el.scrollTop=y}
+function paint2(id,h,force){if(lastPaint[id]===h&&!force)return;lastPaint[id]=h;if(netPaint)paintAt=Date.now();$(id).innerHTML=h}
+function paintAll(banner,main,dock,force,A,rest){const app=$('app'),y=app.scrollTop;paint('banner',banner,force);paint2('mTop',main,force);paintAns(A||null);paint2('mRest',rest||'',force);paint('dock',dock,force);app.scrollTop=y}
 
 /* swipe guard: a touch that moved or scrolled the page is not a tap */
 let down=null;
@@ -274,6 +332,7 @@ const wasSwipe=e=>{if(!down||e.detail===0)return false;return Math.abs(e.clientX
 
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||t.disabled)return;
   if(wasSwipe(e))return;
+  {const now=Date.now(),dbl=now-tapAt<700&&now-paintAt<500&&paintAt>tapAt;if(dbl&&!t.dataset.k&&t.id!=='swap')return;tapAt=now}
   if(t.id==='swap'){pickSeat=!pickSeat;confirmSeat=-1;render(true);return}
   if(t.dataset.back){pickSeat=false;render(true);return}
   if(t.dataset.no){confirmSeat=-1;render(true);return}
@@ -281,10 +340,13 @@ document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t||
     if(!t.dataset.yes&&p.dev&&p.dev!==dev){confirmSeat=j;render(true);return}
     buzz(20);post({k:'claim',seat:j,force:p.dev&&p.dev!==dev?1:0});pickSeat=false;confirmSeat=-1;
     p.dev=dev;st.players.forEach((x,k)=>{if(k!==j&&x.dev===dev)x.dev=null});say(`You are ${p.n}`);render(true);return}
+  if(t.dataset.p!=null){if(paMine&&st.pa&&paMine.q===st.pa.id)return;const k='p'+t.dataset.p;sel=sel===k?null:k;buzz(10);if(sel)say(`Selected ${t.textContent.replace(/✓.*$/,'').trim()}. Lock in your secret guess.`);render(true);return}
   if(t.dataset.a!=null){const a=(st.acts||[]).find(x=>x.k===t.dataset.a);if(!a||sent)return;
     if((a.kind==='answer'||a.kind==='vote')&&!ONE_TAP){sel=sel===a.k?null:a.k;buzz(10);if(sel)say(`Selected ${a.label}. Now lock it in.`);render(true);return}
     act(a);return}
-  if(t.dataset.lock){if(sent)return;const a=(st.acts||[]).find(x=>x.k===sel);if(a){act(a);say(a.kind==='vote'?'Vote sent':'Locked in')}return}
+  if(t.dataset.lock){if(sel&&sel[0]==='p'){const P=st.pa;if(!P||P.done||(paMine&&paMine.q===P.id))return;const j=+sel.slice(1);buzz(25);
+      paMine={q:P.id,j,aid:send({k:'pa',id:P.id,o:j})};say('Sending your secret guess');render(true);return}
+    if(sent)return;const a=(st.acts||[]).find(x=>x.k===sel);if(a)act(a);return}
   if(t.dataset.k!=null){const k=t.dataset.k;buzz(8);if(k==='⌫')guess=guess.slice(0,-1);else if(k==='.'){if(!guess.includes('.'))guess=(guess||'0')+'.'}else if(guess.length<12)guess=(guess==='0'?'':guess)+k;render(true);return}
   if(t.dataset.guess){if(!guess)return;buzz(25);try{sessionStorage.setItem(GK,JSON.stringify({q:guessQ,g:guess}))}catch(e){}post({k:'guess',val:guess});say('Guess locked in. It stays secret.');return}
 });
@@ -298,13 +360,15 @@ async function poll(){
       if(s.none&&hadGame)throw 0;
       /* the laptop switched to the Quick-Fire Round: open its phone page (same device id, so no re-join needed) */
       if(s.app==='quickfire'){location.replace('/quickfire-phone.html');return}
-      st=s;v=String(s.v||'');render()}else if(r.status!==204)throw 0;
-    else if(sent&&Date.now()-sentAt>5000)render();
+      st=s;v=String(s.v||'');netPaint=true;try{render()}finally{netPaint=false}}else if(r.status!==204)throw 0;
+    else if(sent||lost)render();
     if(fails){fails=0;net(false);render(true)}}
   catch(e){if(!fails)failSince=Date.now();fails++;if(fails>=2)net(true,Date.now()-failSince>15000)}
-  setTimeout(poll,document.hidden?2000:fails?1200:350)}
+  /* answers open (or a tap still on its way): poll every 150 ms; otherwise every 350 ms */
+  flush();setTimeout(poll,document.hidden?2000:fails?1200:answersOpen()?150:350)}
+function answersOpen(){return outbox.length>0||!!(st&&st.phase==='question'&&st.card&&!st.card.done)}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)v=''});
-window.__phone={get ONE_TAP(){return ONE_TAP},get state(){return st}};
+window.__phone={get ONE_TAP(){return ONE_TAP},get state(){return st},get outbox(){return outbox.map(o=>o.m)},answersOpen,get pollMs(){return answersOpen()?150:350}};
 poll();
 })();
 </script>

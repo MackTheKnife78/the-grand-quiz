@@ -2839,7 +2839,7 @@ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('i
   else if(e.key==='Enter'&&G.phase==='lobby'&&players.length&&!e.target.closest('button,summary')){show()}});
 
 render();
-if(LOCAL)fetch('/api/info',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&d.ok){info=d;if(d.room&&/^[A-Z]{4}$/.test(d.room))room=d.room;render();tick()}}).catch(()=>{render()});
+if(LOCAL)fetch('/api/info',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&d.ok){info=d;{const w=d.word||d.room;if(w&&/^[A-Z]{4}$/i.test(w))room=String(w).toUpperCase()}render();tick()}}).catch(()=>{render()});
 window.__qf={get G(){return G},get players(){return players},get cur(){return cur},get qi(){return qi},get deck(){return deck},get room(){return room},P,QS,LINES,show,snapshot,roundsOf,sfxLog,
   skip:()=>skipWait&&skipWait('next'),toLobby,setFast:f=>{FAST=f}};
 })();
