@@ -176,7 +176,7 @@ function render(force){
       <p class="verdict ${ok?'ok':'no'}">${ok?'You got it!':none?'Missed that one':'Not this time'}</p>
       ${ok?`<p class="gain">${st.practice?'That’s how it works!':'+'+(p.gain||1)+(p.gain===2?' · double!':'')}</p>`:''}
       <p class="note">The answer</p><p class="ans">${st.right!=null?mark(st.right):''}<span>${esc(st.answer)}</span></p>
-      ${st.practice?'<p class="note">Practice round · no points yet</p>':`<p class="rank">${ord(p.rank)}</p><p class="mid">${p.score} point${p.score===1?'':'s'} · ${st.players.length} player${st.players.length===1?'':'s'}</p>`}</div></div>`,force)){
+      ${st.practice?'<p class="note">Practice round · no points yet</p>':`<p class="note">You’re</p><p class="rank">${ord(p.rank)}</p><p class="mid">${p.score} point${p.score===1?'':'s'} · ${st.players.length} player${st.players.length===1?'':'s'}</p>`}</div></div>`,force)){
       buzz(ok?[30,60,30]:80);say(`${ok?'You got it':none?'Missed that one':'Not this time'}. The answer is ${st.answer}.${st.practice?'':` You are ${ord(p.rank)} with ${p.score} points.`}`)}return}
   if(ph==='standings'){banner('Leaderboard',`After round ${st.round}`,p.col);const m=p.move;
     if(screen('stand'+st.round+'|'+p.rank,`<div class="center"><p class="mid">After round ${st.round} you’re</p><p class="rank">${ord(p.rank)}</p><p class="mid">${p.score} point${p.score===1?'':'s'}</p>

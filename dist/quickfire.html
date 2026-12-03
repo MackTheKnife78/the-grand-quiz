@@ -53,7 +53,7 @@ aside h3{margin:0 0 4px;font-size:15px;letter-spacing:.16em;text-transform:upper
 .opt .fill{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,200,58,.34),rgba(255,200,58,.18));transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.3,1,.4,1);pointer-events:none}
 .opt>*{position:relative}
 .mk{flex:none;width:clamp(54px,7vh,92px);height:clamp(54px,7vh,92px);display:grid;place-items:center;background:var(--mc);color:#2b1b27;font:800 clamp(24px,3.2vh,42px)/1 Fredoka,system-ui,sans-serif;text-shadow:none}
-.mk.A{clip-path:polygon(50% 2%,100% 96%,0 96%);padding-top:28%}.mk.B{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.mk.C{border-radius:50%}.mk.D{border-radius:10%;transform:scale(.88)}
+.mk.A{clip-path:polygon(50% 2%,100% 96%,0 96%);padding-top:.5em}.mk.B{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.mk.C{border-radius:50%}.mk.D{border-radius:10%;transform:scale(.88)}
 .opt .ot{flex:1;min-width:0;overflow-wrap:anywhere}
 .opt .ct{display:none;font-size:clamp(24px,3.2vh,44px);color:var(--gold);min-width:1.6em;text-align:right}
 .opts.votes .opt .ct,.opts.rev .opt .ct{display:block}
@@ -92,7 +92,8 @@ aside h3{margin:0 0 4px;font-size:15px;letter-spacing:.16em;text-transform:upper
 .word b{display:grid;place-items:center;width:clamp(52px,8vh,110px);height:clamp(60px,9.5vh,130px);border-radius:14px;background:var(--gold);color:#2b1b27;font:800 clamp(36px,6.4vh,90px)/1 Fredoka,system-ui,sans-serif;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
 .word span{font-size:max(16px,2vh);color:var(--muted);margin-left:1vw;max-width:16em}
 .joined{display:flex;flex-wrap:wrap;gap:12px;min-height:64px;align-items:center}
-.pj{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:4px solid var(--pc);font-size:clamp(22px,3.2vh,44px);font-weight:800;animation:pop .5s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 22px -4px var(--pc)}
+.pj{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:4px solid var(--pc);font-size:clamp(22px,3.2vh,44px);font-weight:800;box-shadow:0 0 22px -4px var(--pc)}
+.pj.new{animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 .pj button{background:none;border:0;color:var(--muted);font-size:18px;width:34px;height:34px;border-radius:50%}
 .pj button:hover,.pj button:focus-visible{background:rgba(255,255,255,.15);color:#fff;outline:none}
 .pj.away{opacity:.5;box-shadow:none}
@@ -2637,15 +2638,15 @@ const mark=j=>`<span class="mk ${LET[j]}" style="--mc:${MARKC[j]}" aria-label="$
 /* "192 · 168 · 1 · 23 : 8777" */
 function addrChunks(url){const m=/^https?:\/\/([\d.]+)(?::(\d+))?/.exec(url||'');if(!m)return '';
   return m[1].split('.').map(esc).join('<i>·</i>')+(m[2]?`<i>:</i>${esc(m[2])}`:'')}
-let setOpen=false;
+let setOpen=false,shownJoin=new Set();
 function renderLobby(){const st=$('stage');$('main').className='solo';$('side').hidden=true;$('qn').textContent='';st.dataset.qk='';
   if(!LOCAL){st.innerHTML=`<div class="center"><div class="err">The Quick-Fire Round needs the phone server. Close this, then double-click <b>Play The Grand Quiz.bat</b> in the game folder and press <b>Quick-Fire</b>.</div></div>`;return}
   const url=info&&info.url,n=players.length;
   st.innerHTML=`<div class="lobby"><div class="qrbox">${url?qrSvg(url)+`<p>Scan with your phone camera</p>`:'<p style="max-width:300px">No Wi-Fi address found on this laptop, so phones can’t join yet. Connect to Wi-Fi and reload.</p>'}</div>
    <div class="lob"><h2>Join the show!</h2>
    ${url?`<div class="addr"><span class="lab">Same Wi-Fi, then scan, or type this into the phone’s browser</span><span class="ip">${addrChunks(url)}</span></div>
-   <div class="word" aria-label="Room word ${room}">${room.split('').map(c=>`<b>${c}</b>`).join('')}<span>Room word: add <b style="all:unset;color:var(--gold);font-weight:800">/${room}</b> after the address</span></div>`:''}
-   <div class="joined" id="joined">${n?players.map(p=>`<span class="pj ${live(p)?'':'away'}" style="--pc:${p.col}">${esc(p.name)}<button type="button" data-kick="${esc(p.dev)}" aria-label="Remove ${esc(p.name)}">✕</button></span>`).join(''):'<span class="empty">Waiting for phones to join…</span>'}</div>
+   <div class="word" aria-label="Room word ${room}">${room.split('').map(c=>`<b>${c}</b>`).join('')}<span>Room word: add <strong style="color:var(--gold)">/${room}</strong> after the address</span></div>`:''}
+   <div class="joined" id="joined">${n?players.map(p=>`<span class="pj ${live(p)?'':'away'} ${shownJoin.has(p.dev)?'':'new'}" style="--pc:${p.col}">${esc(p.name)}<button type="button" data-kick="${esc(p.dev)}" aria-label="Remove ${esc(p.name)}">✕</button></span>`).join(''):'<span class="empty">Waiting for phones to join…</span>'}</div>
    <button class="go" id="startBtn" type="button" ${n?'':'disabled'}>${n?`Everyone in? Start the show`:'Start the show'}</button>
    <details class="opts-set" ${setOpen?'open':''}><summary>Show settings · ${P.count} questions · ${P.secs} s</summary><div class="setg">
      <label>Questions</label>${seg('count',SIZES.map(v=>[v,`${v} (${roundsOf(v).join('+')})`]),P.count)}
@@ -2655,6 +2656,7 @@ function renderLobby(){const st=$('stage');$('main').className='solo';$('side').
      <label>Subjects</label><div class="seg" role="group" aria-label="Subjects">${CATS.map(c=>`<button type="button" class="cat" style="--cc:${c.col}" data-cat="${c.k}" aria-pressed="${P.cats.includes(c.k)}">${esc(c.name)}</button>`).join('')}</div>
    </div></details>
    ${!info?'<p class="hint">Connecting to the phone server…</p>':''}</div></div>`;
+  shownJoin=new Set(players.map(p=>p.dev));
   const d=st.querySelector('details');if(d)d.addEventListener('toggle',()=>{setOpen=d.open})}
 function renderBoard(){const b=$('board');if(!b)return;const r=ranked();
   for(const p of r){let e=b.querySelector(`[data-dev="${CSS.escape(p.dev)}"]`);if(!e){e=document.createElement('div');e.className='row';e.dataset.dev=p.dev;e.innerHTML='<span class="rk"></span><span class="pd"></span><span class="nm"></span><span class="plus"></span><span class="sc"></span>';e.style.transform=`translateY(${r.length*54}px)`;b.appendChild(e)}
@@ -2701,16 +2703,19 @@ function renderStandings(){const st=$('stage');$('main').className='solo';$('sid
       const mv=m==null?'<span class="mv eq"></span>':m>0?`<span class="mv up" aria-label="up ${m}">▲ ${m}</span>`:m<0?`<span class="mv dn" aria-label="down ${-m}">▼ ${-m}</span>`:'<span class="mv eq" aria-label="same place">–</span>';
       return `<div class="st" style="--pc:${p.col};animation-delay:${(r.length-1-i)*.18}s"><span class="rk">${i+1}</span>${mv}<span class="nm">${esc(p.name)}</span><span class="sc">${p.score}</span></div>`}).join('')}</div>
     ${players.length>5?`<p class="sub">…and ${players.length-5} more on their phones</p>`:''}</div>`}
-function renderPodium(){const st=$('stage');$('main').className='solo';$('side').hidden=true;st.dataset.qk='';const fin=G.phase==='final';$('qn').textContent='Final scores';const r=ranked();
-  const top=r.slice(0,3),order=[top[1],top[0],top[2]].filter(Boolean),h={0:'30vh',1:'22vh',2:'16vh'},shown=G.shown||0,topN=top.length;
+function renderPodium(){const st=$('stage');const key='pod|'+G.phase+'|'+players.length;
+  if(G.phase==='podium'&&st.dataset.pod===key){const r=ranked(),topN=Math.min(3,r.length);st.querySelectorAll('.pod').forEach(e=>e.classList.toggle('hid',+e.dataset.place-1<topN-(G.shown||0)));
+    if((G.shown||0)>=topN&&r[0])st.querySelector('.huge').textContent=r[0].name+' wins!';return}
+  st.dataset.pod=key;$('main').className='solo';$('side').hidden=true;st.dataset.qk='';const fin=G.phase==='final';$('qn').textContent='Final scores';const r=ranked();
+  const top=r.slice(0,3),order=[top[1],top[0],top[2]].filter(Boolean),h=fin?{0:'21vh',1:'15vh',2:'11vh'}:{0:'30vh',1:'22vh',2:'16vh'},shown=G.shown||0,topN=top.length;
   const vis=i=>fin||i>=topN-shown;   // rank index i (0 = 1st) is revealed once 'shown' places (from the bottom) are out
   const champ=fin||shown>=topN;
-  st.innerHTML=`<div class="center"><p class="huge">${champ&&r[0]?esc(r[0].name)+' wins!':'And the winners are…'}</p>
+  st.innerHTML=`<div class="center" style="${fin?'justify-content:flex-start;padding-bottom:22vh':''}"><p class="huge">${champ&&r[0]?esc(r[0].name)+' wins!':'And the winners are…'}</p>
     <div class="podium">${order.map(p=>{const i=r.indexOf(p);return `<div class="pod ${vis(i)?'':'hid'}" data-place="${i+1}" style="--pc:${p.col}"><span class="nm">${esc(p.name)}</span><span class="pts">${p.score} point${p.score===1?'':'s'}</span><div class="blk" style="height:${h[i]}">${i+1}</div></div>`}).join('')}</div>
-    ${fin?`<p class="sub">${deck.length} questions${G.tie?' · tie on points, settled by speed':''}</p>
+    ${fin?`<style>.pod .blk{animation:none}</style><p class="sub">${deck.length} questions${G.tie?' · tie on points, settled by speed':''}</p>
     <div style="display:flex;gap:14px"><button class="go" id="againBtn" type="button">Play again</button><button class="go alt" id="lobbyBtn" type="button">Change players</button></div>`:''}</div>`;
   if(fin){const b=$('againBtn');if(b)b.focus()}}
-function render(){const ph=G.phase;
+function render(){const ph=G.phase;if(ph!=='podium'&&ph!=='final')$('stage').dataset.pod='';
   $('pauseBtn').hidden=$('nextBtn').hidden=ph==='lobby'||ph==='final';$('pauseBtn').textContent=paused?'Resume':'Pause';$('paused').hidden=!paused;
   $('voiceBtn').textContent='Voice: '+(P.voice?'on':'off');
   if(ph==='lobby')return renderLobby();if(ph==='intro')return renderIntro();if(ph==='round')return renderRound();if(ph==='ready')return renderReady();
