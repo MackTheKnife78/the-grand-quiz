@@ -27,14 +27,14 @@ function Get-LanIPs {
   $ips = @()
   # best: adapters with a default gateway (the real Wi-Fi/Ethernet), which skips VirtualBox/Hyper-V/VPN host-only adapters
   try {
-    $gw = @(Get-NetIPConfiguration -ErrorAction Stop | Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' -and $_.InterfaceDescription -notmatch 'Virtual|VMware|Hyper-V|TAP|VPN|Tailscale|ZeroTier' } |
+    $gw = @(Get-NetIPConfiguration -ErrorAction Stop | Where-Object { $_.IPv4DefaultGateway -and $_.NetAdapter.Status -eq 'Up' -and $_.NetAdapter.HardwareInterface -and $_.InterfaceDescription -notmatch 'Virtual|VMware|Hyper-V|TAP|VPN|Tailscale|ZeroTier|Mullvad|Tunnel|WireGuard|Wintun|OpenVPN' } |
       ForEach-Object { $_.IPv4Address | ForEach-Object { $_.IPAddress } } | Where-Object { $_ -and $_ -notlike '169.254.*' })
     if ($gw.Count -gt 0) { return $gw }
   } catch { }
   try {
     $ips = @(Get-NetIPAddress -AddressFamily IPv4 -ErrorAction Stop | Where-Object {
       $_.IPAddress -notlike '127.*' -and $_.IPAddress -notlike '169.254.*' -and $_.IPAddress -notlike '192.168.56.*' -and $_.PrefixOrigin -ne 'WellKnown' -and
-      $_.InterfaceAlias -notmatch 'vEthernet|VirtualBox|VMware|Hyper-V|Loopback|WSL|Bluetooth|Tailscale|ZeroTier' } |
+      $_.InterfaceAlias -notmatch 'vEthernet|VirtualBox|VMware|Hyper-V|Loopback|WSL|Bluetooth|Tailscale|ZeroTier|Mullvad|WireGuard|Wintun|OpenVPN|Tunnel' } |
       ForEach-Object { $_.IPAddress })
   } catch {
     $ips = @([System.Net.Dns]::GetHostAddresses([System.Net.Dns]::GetHostName()) | Where-Object { $_.AddressFamily -eq 'InterNetwork' -and -not $_.ToString().StartsWith('127.') } | ForEach-Object { $_.ToString() })
