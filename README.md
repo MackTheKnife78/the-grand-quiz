@@ -12,6 +12,10 @@ The game is a single HTML file. Double-click `laptop/Play The Grand Quiz.bat` (W
 - `docs/soundcheck/` proposed game-show music and effects, not installed yet. `docs/dev/` design notes and earlier review passes.
 - Tests: Playwright scripts in the root and `tests/`.
 
+## Quick-Fire Round (phones)
+A second mode: everyone answers the same question on their own phone at once. One point per right answer; the fastest right answers break a tie. Start the game with `laptop/Play The Grand Quiz.bat`, then press **Quick-Fire Round** on the setup screen (or open `http://localhost:8777/quickfire.html`). Phones scan the QR code, type a name and play. Phones already on the board game follow the laptop between modes.
+Files: `build/quickfire.html` (big screen), `build/quickfire-phone.html` (phone); host lines to record are in `laptop/data/lines-quickfire.tsv`. Test: `tests/quickfire-e2e.js`.
+
 ## Build and test
 ```
 python3 build/build.py checked GEHASP          # dist/index.html

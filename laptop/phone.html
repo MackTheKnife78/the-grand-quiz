@@ -119,7 +119,7 @@ body.ingame .ver{display:none}
 <div id="wrap"><div id="left"><div id="banner"></div><main id="app"><div class="wait grow"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p>Connecting to the game…</p></div></main></div><div id="dock"></div></div>
 <div id="net" hidden role="status"></div>
 <div id="sr" class="sr" role="status" aria-live="polite"></div>
-<div class="ver">The Grand Quiz 1.3.0+180b215</div>
+<div class="ver">The Grand Quiz 1.3.0+71f00d7</div>
 <script>
 (()=>{
 /* One-tap answering: false = tap an answer to select it, then "Lock it in" (swipe-safe). Set true to answer on the first tap. */
@@ -296,6 +296,8 @@ async function poll(){
     if(r.status===200){const s=await r.json();
       /* a restarted server is empty until the laptop sends the game again: keep the last screen and wait */
       if(s.none&&hadGame)throw 0;
+      /* the laptop switched to the Quick-Fire Round: open its phone page (same device id, so no re-join needed) */
+      if(s.app==='quickfire'){location.replace('/quickfire-phone.html');return}
       st=s;v=String(s.v||'');render()}else if(r.status!==204)throw 0;
     else if(sent&&Date.now()-sentAt>5000)render();
     if(fails){fails=0;net(false);render(true)}}
