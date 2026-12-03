@@ -4,12 +4,12 @@
 <meta name="theme-color" content="#170f1d"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes">
 <title>The Grand Quiz · Quick-Fire</title>
 <style>
-:root{--bg:#170f1d;--card:#2a2034;--ink:#f5ece4;--muted:#c4b5c1;--line:#4a3d56;--gold:#ffc83a;--hot:#ff3d7f;--ok:#2fbf71;--bad:#e5484d;--pc:#ffc83a;--cc:#ffc83a;
-  --oA:#e5484d;--oB:#2a8cff;--oC:#e8a800;--oD:#24a55a;
+/* Quick-Fire phone. Silent by design (the big screen has the sound); vibration only. */
+:root{--bg:#170f1d;--card:#2a2034;--ink:#f5ece4;--muted:#c4b5c1;--line:#4a3d56;--gold:#ffc83a;--cream:#f7e8c8;--hot:#ff3d7f;--pc:#ffc83a;--cc:#ffc83a;--plum:#2a1c36;
   --sl:env(safe-area-inset-left);--sr:env(safe-area-inset-right);--sb:env(safe-area-inset-bottom);--st:env(safe-area-inset-top)}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:17px/1.35 "Arial Rounded MT Bold",Fredoka,Nunito,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overscroll-behavior:none;overflow:hidden;touch-action:manipulation}
-body{height:100dvh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;background:radial-gradient(120% 60% at 50% -10%,#3a1840 0%,transparent 60%),var(--bg)}
+body{height:100dvh;display:flex;flex-direction:column;-webkit-user-select:none;user-select:none;-webkit-text-size-adjust:100%;background:radial-gradient(120% 60% at 50% -10%,#3a1840 0%,transparent 60%),var(--bg);transition:background-color .3s}
 button,input{font:inherit;color:inherit;touch-action:manipulation}
 button{cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -20,30 +20,41 @@ header .me{flex:1;min-width:0;display:flex;align-items:center;justify-content:fl
 header .me .nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 header .me .sc{color:var(--gold);white-space:nowrap}
 .dot{width:24px;height:24px;border-radius:50%;background:var(--pc);flex:none;box-shadow:0 0 0 3px rgba(255,255,255,.15)}
-.banner{flex:none;margin:0;padding:8px 14px;background:var(--cc);color:#fff;font-weight:900;font-size:18px;letter-spacing:.04em;text-transform:uppercase;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.45);
-  background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.16) 0 10px,transparent 10px 20px)}
-.banner small{font-size:13px;font-weight:700;text-transform:none;letter-spacing:0;margin-left:6px;opacity:.9}
-main{flex:1;min-height:0;overflow-y:auto;padding:14px calc(14px + var(--sr)) calc(14px + var(--sb)) calc(14px + var(--sl));display:flex;flex-direction:column;gap:12px}
+.banner{flex:none;margin:0;padding:8px 14px;background:var(--cc);color:#fff;font-weight:900;font-size:18px;letter-spacing:.04em;text-transform:uppercase;text-align:center;text-shadow:0 1px 3px rgba(0,0,0,.55)}
+.banner small{font-size:13px;font-weight:700;text-transform:none;letter-spacing:0;margin-left:6px;opacity:.95}
+main{flex:1;min-height:0;overflow-y:auto;padding:12px calc(12px + var(--sr)) calc(12px + var(--sb)) calc(12px + var(--sl));display:flex;flex-direction:column;gap:10px}
 .center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px}
 .big{font-size:30px;font-weight:800;margin:0;line-height:1.15}
 .mid{font-size:20px;font-weight:700;margin:0}
 .note{font-size:16px;color:var(--muted);margin:0}
-.qt{font-size:20px;font-weight:700;margin:0;line-height:1.3;background:var(--card);border-radius:18px;padding:12px 14px;border-top:6px solid var(--cc)}
-.timer{height:12px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden;flex:none}.timer i{display:block;height:100%;background:linear-gradient(90deg,var(--hot),var(--gold));transition:width .4s linear}
-.opts{display:grid;gap:10px;flex:1 0 auto;grid-auto-rows:minmax(60px,1fr)}
-.o{display:flex;align-items:center;gap:12px;padding:10px 14px;border-radius:18px;border:4px solid transparent;background:var(--oc);color:#fff;font-size:20px;font-weight:800;text-align:left;text-shadow:0 1px 3px rgba(0,0,0,.4);box-shadow:inset 0 -5px 0 rgba(0,0,0,.2);transition:transform .08s,opacity .2s}
-.o:active{transform:scale(.97)}
-.o kbd{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:rgba(0,0,0,.25);font:800 20px inherit}
-.o span{flex:1;min-width:0;overflow-wrap:anywhere}
-.opts.picked .o{opacity:.45}.opts.picked .o.sel{opacity:1;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.35),inset 0 -5px 0 rgba(0,0,0,.2)}
-.o.sel kbd{background:#fff;color:#2b1b27;text-shadow:none}
-.lock{flex:none;position:sticky;bottom:0;z-index:2;min-height:68px;border-radius:18px;border:3px solid #ffe39a;background:linear-gradient(180deg,#ffd75e,#ffb703);color:#2b1b27;font-size:24px;font-weight:900;box-shadow:0 4px 0 #b37a00}
-.lock:disabled{background:#2a2034;border-color:var(--line);color:var(--muted);box-shadow:0 4px 0 #120a17}
+.qt{flex:none;font-size:19px;font-weight:700;margin:0;line-height:1.3;background:var(--card);border-radius:16px;padding:10px 14px;border-top:6px solid var(--cc)}
+.timer{flex:none;height:12px;border-radius:999px;background:rgba(255,255,255,.1);overflow:hidden}.timer i{display:block;height:100%;width:100%;background:linear-gradient(90deg,var(--hot),var(--gold));transform-origin:left;transition:transform .45s linear}
+.stat{flex:none;min-height:30px;display:flex;align-items:center;justify-content:center;gap:8px;font-size:18px;font-weight:800;color:var(--muted);text-align:center}
+.stat.ok{color:#8ff5bd}.stat.wait{color:var(--gold)}
+/* four big answer buttons, letters in shapes (A ▲ B ◆ C ● D ■), gold and cream */
+.opts{flex:1 1 0;min-height:0;display:grid;gap:6px;grid-auto-rows:minmax(0,1fr)}
+.o{position:relative;display:flex;align-items:center;gap:12px;min-height:0;padding:6px 14px 6px 8px;border-radius:18px;border:3px solid rgba(247,232,200,.3);background:linear-gradient(180deg,#3b2749,var(--plum));color:var(--cream);font-size:21px;font-weight:800;text-align:left;text-shadow:0 1px 3px rgba(0,0,0,.4);transition:transform .08s,opacity .2s,border-color .15s,background-color .15s}
+.o:active{transform:scale(.98)}
+.o:disabled{cursor:default}
+.opts.locked .o{opacity:.55}.opts.locked .o.sel{opacity:1}
+.mk{flex:none;width:46px;height:46px;display:grid;place-items:center;background:var(--mc);color:#2b1b27;font:800 21px/1 inherit;text-shadow:none}
+.mk.A{clip-path:polygon(50% 2%,100% 96%,0 96%);padding-top:14px}.mk.B{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.mk.C{border-radius:50%}.mk.D{border-radius:10%;transform:scale(.88)}
+.o .ot{flex:1;min-width:0;overflow-wrap:anywhere}
+.o .selm{display:none;flex:none;align-items:center;gap:4px;padding:4px 10px;border-radius:999px;background:var(--gold);color:#2b1b27;font-size:15px;font-weight:900;text-shadow:none}
+.o.sel{border-color:var(--gold);background:linear-gradient(180deg,#5a3a20,#3a2616);box-shadow:0 0 0 3px rgba(255,200,58,.35)}
+.o.sel .selm{display:inline-flex}
+.lock{flex:none;min-height:64px;border-radius:18px;border:3px solid #ffe39a;background:linear-gradient(180deg,#ffd75e,#ffb703);color:#2b1b27;font-size:22px;font-weight:900;box-shadow:0 4px 0 #b37a00}
 .b2{min-height:56px;border-radius:16px;border:2px solid var(--line);background:#33283f;font-size:18px;font-weight:700;padding:0 18px}
-.verdict{width:100%;font-size:36px;font-weight:900;padding:18px 10px;border-radius:22px}
-.verdict.ok{background:rgba(47,191,113,.25);color:#8ff5bd}.verdict.no{background:rgba(229,72,77,.22);color:#ffc0c2}.verdict.mid{background:rgba(255,255,255,.08);color:var(--muted)}
-.ans{font-size:22px;font-weight:800;color:var(--gold);margin:0}
-.rank{font-size:64px;font-weight:900;color:var(--gold);line-height:1;margin:0;text-shadow:0 0 24px rgba(255,200,58,.4)}
+/* the spotlight: at each reveal the phone fills with the player's colour */
+body.spot{background:var(--pc)}
+body.spot header{background:rgba(0,0,0,.35);border-color:transparent}
+.spotc{width:100%;max-width:440px;background:rgba(20,10,24,.82);border-radius:26px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.verdict{font-size:38px;font-weight:900;line-height:1.1;margin:0}
+.verdict.ok{color:#8ff5bd}.verdict.no{color:var(--cream)}
+.gain{font-size:30px;font-weight:900;color:var(--gold);margin:0}
+.ans{display:flex;align-items:center;gap:10px;font-size:22px;font-weight:800;color:var(--cream);margin:0}
+.ans .mk{width:38px;height:38px;font-size:18px}.ans .mk.A{padding-top:11px}
+.rank{font-size:60px;font-weight:900;color:var(--gold);line-height:1;margin:0;text-shadow:0 0 24px rgba(255,200,58,.4)}
 form{display:flex;flex-direction:column;gap:12px;width:100%;max-width:420px}
 input[type=text]{width:100%;min-height:60px;border-radius:16px;border:3px solid var(--line);background:#0f0914;padding:0 16px;font-size:24px;font-weight:700;-webkit-user-select:text;user-select:text}
 input[type=text]:focus{outline:none;border-color:var(--gold)}
@@ -52,10 +63,11 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 .list{width:100%;max-width:420px;display:flex;flex-direction:column;gap:6px}
 .list div{display:flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:rgba(255,255,255,.06);font-weight:700}
 .list div.me{background:rgba(255,200,58,.18)}.list i{width:14px;height:14px;border-radius:50%;background:var(--pc);flex:none}.list .n{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.list b{color:var(--gold)}
+.mv.up{color:#8ff5bd}.mv.dn{color:#ffb0b8}
 #net{position:fixed;left:50%;top:calc(8px + var(--st));transform:translateX(-50%);z-index:9;background:#3a1520;color:#fff;border:2px solid var(--hot);border-radius:999px;padding:8px 16px;font-weight:800;font-size:15px;max-width:calc(100% - 20px);text-align:center}
-@media (max-height:700px){.qt{font-size:17px;padding:8px 12px}.opts{gap:8px;grid-auto-rows:minmax(52px,1fr)}.o{font-size:18px;padding:6px 12px}.o kbd{width:34px;height:34px}.lock{min-height:56px;font-size:21px}main{gap:8px;padding-top:10px}}
-@media (orientation:landscape) and (max-height:560px){.opts{grid-template-columns:1fr 1fr;grid-auto-rows:minmax(54px,1fr)}.qt{font-size:17px;padding:8px 12px}.lock{min-height:54px}}
-@media(prefers-reduced-motion:reduce){.bulbs i{animation:none;opacity:.85}.o{transition:none}.o:active{transform:none}}
+@media (max-height:640px){.qt{font-size:16px;padding:7px 12px}.o{font-size:18px}.mk{width:38px;height:38px;font-size:18px}.mk.A{padding-top:11px}main{gap:6px;padding-top:8px}.stat{min-height:24px;font-size:16px}}
+@media (orientation:landscape) and (max-height:520px){.opts{grid-template-columns:1fr 1fr}}
+@media(prefers-reduced-motion:reduce){.bulbs i{animation:none;opacity:.85}.o,.timer i,body{transition:none}.o:active{transform:none}}
 </style></head>
 <body>
 <header><div class="brand">THE GRAND QUIZ<small>QUICK-FIRE</small></div><div class="me" id="me"></div></header>
@@ -68,78 +80,114 @@ input[type=text]:focus{outline:none;border-color:var(--gold)}
 'use strict';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const LET=['A','B','C','D'];
+const LET=['A','B','C','D'],MARKC=['var(--gold)','var(--cream)','var(--gold)','var(--cream)'];
+const mark=j=>`<span class="mk ${LET[j]}" style="--mc:${MARKC[j]}" aria-hidden="true">${LET[j]}</span>`;
 /* same device id as the board-game phone page, so switching modes keeps the player */
 const DK='grandquiz-phone-dev',NK='grandquiz-quickfire-name';
 let dev=null;try{dev=localStorage.getItem(DK)}catch(e){}
 if(!dev){dev='p'+Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4);try{localStorage.setItem(DK,dev)}catch(e){}}
 let myName='';try{myName=localStorage.getItem(NK)||''}catch(e){}
-let st=null,v='',fails=0,failSince=0,sel=null,selQ=0,sent=null,sentAt=0,joining=0,editing=false,lastSay='',paintKey='',left=null,leftAt=0;
+let st=null,v='',fails=0,failSince=0,joining=0,editing=false,lastSay='',paintKey='',left=null,leftAt=0;
+/* the answer this phone has picked for the current question: {qk,o,aid,el,sentAt,tries} */
+let pick=null,unlockQk='',unlockAt=0,drawnQk='';
 const buzz=ms=>{try{navigator.vibrate&&navigator.vibrate(ms)}catch(e){}};
 const say=t=>{if(!t||t===lastSay)return;lastSay=t;const r=$('sr');r.textContent='';setTimeout(()=>{r.textContent=t},30)};
-async function post(m){m.dev=dev;try{await fetch('/api/act',{method:'POST',body:JSON.stringify(m),headers:{'Content-Type':'text/plain'}})}catch(e){}}
+async function post(m){m.dev=dev;try{const r=await fetch('/api/act',{method:'POST',body:JSON.stringify(m),headers:{'Content-Type':'text/plain'}});return r.ok}catch(e){return false}}
 const meP=()=>st&&st.players?st.players.find(p=>p.dev===dev):null;
 const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
+const newId=()=>Math.random().toString(36).slice(2,9)+(Date.now()%1e5).toString(36);
 
 function header(){const p=meP(),m=$('me');document.documentElement.style.setProperty('--pc',p?p.col:'#ffc83a');
   m.innerHTML=p?`<span class="dot"></span><span class="nm">${esc(p.name)}</span><span class="sc">${p.score} pt${p.score===1?'':'s'}</span>`:''}
-function banner(t,sub,col){const b=$('banner');if(!t){b.innerHTML='';return}b.innerHTML=`<p class="banner" style="--cc:${col||'#ffc83a'}">${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</p>`}
+let lastBanner='';
+function banner(t,sub,col){const h=t?`<p class="banner" style="--cc:${col||'#c88a07'}">${esc(t)}${sub?`<small>${esc(sub)}</small>`:''}</p>`:'';if(h!==lastBanner){lastBanner=h;$('banner').innerHTML=h}}
+function spot(on){document.body.classList.toggle('spot',!!on)}
 
-function joinForm(msg){banner('');$('app').innerHTML=`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-  <p class="big">Quick-Fire Round</p><p class="note">${esc(msg||'Type your name to join. Everyone answers the same question at once.')}</p>
+function joinForm(msg){banner('');spot(false);drawnQk='';$('app').innerHTML=`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="big">Join the show!</p><p class="note">${esc(msg||'Type your name. Everyone answers the same question at once.')}</p>
   <form id="jf" autocomplete="off"><input type="text" id="nm" maxlength="16" placeholder="Your name" value="${esc(myName)}" aria-label="Your name" enterkeyhint="go" autocapitalize="words">
   <button class="lock" type="submit">Join the game</button></form></div>`;
   const f=$('jf'),i=$('nm');f.addEventListener('submit',e=>{e.preventDefault();const n=i.value.replace(/\s+/g,' ').trim().slice(0,16);if(!n){i.focus();return}
-    myName=n;try{localStorage.setItem(NK,n)}catch(e){}editing=false;joining=Date.now();i.blur();buzz(20);post({k:'join',name:n});paint(true)});
+    myName=n;try{localStorage.setItem(NK,n)}catch(e){}editing=false;joining=Date.now();i.blur();buzz(20);post({k:'join',name:n});render(true)});
   if(!myName)setTimeout(()=>i.focus(),50)}
+function screen(key,html,force){if(key===paintKey&&!force)return false;paintKey=key;drawnQk='';$('app').innerHTML=html;return true}
+const qLabel=()=>st.practice?'Practice · no points':`Question ${st.n} of ${st.total}`;
+
+/* ---------- the answer screen: drawn ONCE per question; taps, clock and status update it in place ---------- */
+function drawAsk(q){drawnQk=st.qk;paintKey='ask'+st.qk;
+  $('app').innerHTML=`<p class="qt" style="--cc:${q.col}">${esc(q.text)}</p><div class="timer" aria-hidden="true"><i id="tb"></i></div><p class="stat" id="stat" role="status"></p>
+    <div class="opts" id="opts" role="group" aria-label="Answers">${q.opts.map((o,j)=>`<button type="button" class="o" data-o="${j}" aria-pressed="false" disabled>${mark(j)}<span class="ot">${esc(o)}</span><span class="selm">✓ Selected</span></button>`).join('')}</div>`;
+  $('opts').addEventListener('click',e=>{const b=e.target.closest('.o');if(!b||b.disabled)return;tapAnswer(+b.dataset.o)})}
+function canAnswer(){return st&&st.phase==='ask'&&st.open&&st.qk===drawnQk}
+function tapAnswer(o){if(!canAnswer())return;const qk=st.qk;
+  if(pick&&pick.qk===qk&&pick.o===o)return;               // same answer again: nothing to change
+  const el=Math.max(0,Math.round(performance.now()-unlockAt));
+  pick={qk,o,aid:newId(),el,sentAt:Date.now(),tries:1};buzz(15);
+  post({k:'ans',qk,o,aid:pick.aid,el});
+  say(`Selected ${LET[o]}, ${st.q.opts[o]}.`);updateAsk()}
+function confirmed(){const p=meP();return !!(pick&&p&&pick.qk===st.qk&&p.aid===pick.aid)}
+function updateAsk(){const q=st.q,p=meP(),ops=$('opts');if(!ops)return;
+  const open=canAnswer();
+  if(open&&unlockQk!==st.qk){unlockQk=st.qk;unlockAt=performance.now();buzz(25);say('Answers open. Tap your answer.')}
+  const mine=pick&&pick.qk===st.qk?pick.o:null;
+  ops.classList.toggle('locked',!open&&mine!=null);
+  ops.querySelectorAll('.o').forEach(b=>{const j=+b.dataset.o,s=mine===j;if(b.disabled===open)b.disabled=!open;b.classList.toggle('sel',s);b.setAttribute('aria-pressed',String(s))});
+  /* status: "Locked in" only once the laptop's state shows it has THIS answer */
+  const s=$('stat');let txt,cls='';
+  if(st.phase==='votes'||(st.phase==='ask'&&!st.open&&unlockQk===st.qk)){txt=mine==null?'Time’s up!':confirmed()||(p&&p.in)?'Time’s up! Locked in ✓':'Time’s up!';cls=''}
+  else if(!open){txt='🔊 Listen to the question…';cls='wait'}
+  else if(mine==null){txt='Tap your answer';cls='wait'}
+  else if(confirmed()){txt='Locked in ✓ · tap another to change';cls='ok'}
+  else{txt='Sending…';cls=''}
+  if(s.textContent!==txt)s.textContent=txt;s.className='stat '+cls;
+  if(confirmed()&&!pick.ack){pick.ack=1;buzz([20,40,20]);say('Locked in')}
+  /* resend the same answer id until the laptop confirms it (never counted twice) */
+  if(open&&pick&&pick.qk===st.qk&&!confirmed()&&Date.now()-pick.sentAt>800){pick.sentAt=Date.now();pick.tries++;post({k:'ans',qk:pick.qk,o:pick.o,aid:pick.aid,el:pick.el})}
+  /* clock bar */
+  if(st.open&&st.left!=null){if(st.left!==left){left=st.left;leftAt=Date.now()}}else left=null;
+  const tb=$('tb');if(tb){const f=left==null?(st.phase==='ask'&&!st.open&&unlockQk!==st.qk?1:0):Math.max(0,Math.min(1,(left-(Date.now()-leftAt)/1000)/(st.secs||20)));tb.style.transform=`scaleX(${f})`}}
 
 function render(force){
-  if(!st||st.none){banner('');$('app').innerHTML=`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="mid">Waiting for the laptop…</p><p class="note">Open the Quick-Fire Round on the laptop.</p></div>`;return}
-  const p=meP();header();document.body.classList.toggle('paused',!!st.paused);
-  if(editing){return}
-  if(!p){if(st.phase==='final'){banner('');$('app').innerHTML=`<div class="center"><p class="big">Game over</p><p class="note">You can join the next game when the laptop goes back to the lobby or starts again.</p></div>`;return}
-    if(joining&&Date.now()-joining<4000){banner('');$('app').innerHTML=`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="mid">Joining…</p></div>`;return}
+  if(!st||st.none){spot(false);banner('');screen('none',`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="mid">Waiting for the laptop…</p><p class="note">Open the Quick-Fire Round on the laptop.</p></div>`,force);return}
+  const p=meP();header();
+  if(editing)return;
+  if(!p){spot(false);if(st.phase==='final'||st.phase==='podium'){banner('');screen('over',`<div class="center"><p class="big">Game over</p><p class="note">You can join the next game when the laptop goes back to the lobby or starts again.</p></div>`,force);return}
+    if(joining&&Date.now()-joining<4000){banner('');screen('joining',`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="mid">Joining…</p></div>`,force);return}
     if(paintKey!=='join'||force){paintKey='join';joinForm(joining?'That didn’t go through (the game may be full). Try again.':'')}return}
   joining=0;
   const ph=st.phase,q=st.q;
-  if(ph==='lobby'){banner('You’re in!','',p.col);const key='lobby|'+p.name+'|'+st.players.length;if(key===paintKey&&!force)return;paintKey=key;
-    $('app').innerHTML=`<div class="center"><span class="dot" style="width:64px;height:64px"></span><p class="big">${esc(p.name)}</p><p class="mid">Watch the big screen. The game starts when the host presses Start.</p>
-      <p class="note">${st.players.length} player${st.players.length===1?'':'s'} in</p><div style="display:flex;gap:10px"><button class="b2" id="rename" type="button">Change name</button><button class="b2" id="leave" type="button">Leave</button></div></div>`;
-    $('rename').onclick=()=>{editing=true;paintKey='';joinForm('Type a new name.');};$('leave').onclick=()=>{post({k:'leave'});myName='';try{localStorage.removeItem(NK)}catch(e){}paintKey='';joining=0;render(true)};say('You are in. Watch the big screen.');return}
-  if(ph==='intro'){banner('Get ready','',p.col);if(paintKey==='intro'&&!force)return;paintKey='intro';
-    $('app').innerHTML=`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="big">Here we go!</p><p class="mid">${st.total} questions · one point each</p></div>`;buzz(40);return}
-  if(ph==='ready'&&q){banner(q.subj,`Question ${st.n} of ${st.total}`,q.col);const key='ready'+st.n;if(key===paintKey&&!force)return;paintKey=key;sel=null;sent=null;
-    $('app').innerHTML=`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="big">Get ready…</p><p class="mid">Question ${st.n} of ${st.total}${st.n===st.total?' · the last one!':''}</p></div>`;say(`Question ${st.n}. ${q.subj}.`);return}
-  if(ph==='ask'&&q){banner(q.subj,`Question ${st.n} of ${st.total}`,q.col);
-    if(selQ!==st.n){selQ=st.n;sel=null;sent=null}
-    const locked=p.in||sent!=null;
-    const key=['ask',st.n,locked?1:0,sel,sent].join('|');
-    if(key!==paintKey||force){paintKey=key;
-      if(locked){const o=sent!=null?sent:null;
-        $('app').innerHTML=`<p class="qt" style="--cc:${q.col}">${esc(q.text)}</p><div class="center"><p class="big">Locked in!</p>${o!=null&&q.opts[o]!=null?`<p class="mid">${LET[o]} · ${esc(q.opts[o])}</p>`:''}<p class="note" id="waitN"></p></div><div class="timer"><i id="tb"></i></div>`}
-      else{$('app').innerHTML=`<p class="qt" style="--cc:${q.col}">${esc(q.text)}</p><div class="timer"><i id="tb"></i></div>
-        <div class="opts ${sel!=null?'picked':''}" role="group" aria-label="Answers">${q.opts.map((o,j)=>`<button type="button" class="o ${sel===j?'sel':''}" style="--oc:var(--o${LET[j]})" data-o="${j}" aria-pressed="${sel===j}"><kbd>${LET[j]}</kbd><span>${esc(o)}</span></button>`).join('')}</div>
-        <button class="lock" id="lockBtn" type="button" ${sel==null?'disabled':''}>${sel==null?'Tap an answer':'Lock it in'}</button>`;
-        $('app').querySelectorAll('.o').forEach(b=>b.onclick=()=>{const j=+b.dataset.o;sel=sel===j?null:j;buzz(10);if(sel!=null)say(`Selected ${LET[j]}, ${q.opts[j]}. Now lock it in.`);render(true)});
-        $('lockBtn').onclick=()=>{if(sel==null)return;sent=sel;sentAt=Date.now();buzz([20,40,20]);post({k:'ans',qn:st.n-1,o:sel});say('Locked in');render(true)}}}
-    if(st.left!=null&&st.left!==left){left=st.left;leftAt=Date.now()}if(st.left==null)left=null;
-    const tb=$('tb');if(tb)tb.style.width=left==null?'100%':Math.max(0,Math.min(100,left/(st.secs||20)*100))+'%';
-    const w=$('waitN');if(w){const n=st.players.filter(x=>!x.in).length;w.textContent=st.left==null?'Jackpot Jack is reading the question…':n?`Waiting for ${n} more player${n===1?'':'s'}…`:'Everyone’s in!'}
-    /* the laptop didn't get the answer (dropped on the way): send it again */
-    if(sent!=null&&!p.in&&Date.now()-sentAt>1500){sentAt=Date.now();post({k:'ans',qn:st.n-1,o:sent})}
-    return}
-  if(ph==='reveal'&&q){const key='rev'+st.n+'|'+p.ok+'|'+p.rank;banner(q.subj,`Question ${st.n} of ${st.total}`,q.col);if(key===paintKey&&!force)return;paintKey=key;
-    const ok=p.ok===true,none=p.pick==null;
-    $('app').innerHTML=`<div class="center"><div class="verdict ${ok?'ok':none?'mid':'no'}">${ok?'Correct! +1':none?'No answer':'Not this time'}</div>
-      <p class="note">The answer:</p><p class="ans">${esc(st.answer)}</p><p class="rank">${ord(p.rank)}</p><p class="mid">${p.score} point${p.score===1?'':'s'} · ${st.players.length} player${st.players.length===1?'':'s'}</p></div>`;
-    buzz(ok?[30,60,30]:120);say(`${ok?'Correct':'Not this time'}. The answer is ${st.answer}. You are ${ord(p.rank)} with ${p.score} points.`);return}
-  if(ph==='final'){const key='final|'+p.rank+'|'+p.score;banner('Final scores','',p.col);if(key===paintKey&&!force)return;paintKey=key;
-    const r=st.players.slice().sort((a,b)=>a.rank-b.rank);
-    $('app').innerHTML=`<div class="center"><p class="mid">${p.rank===1?'You win!':'You finished'}</p><p class="rank">${ord(p.rank)}</p><p class="mid">${p.score} point${p.score===1?'':'s'}</p>
+  if(ph!=='reveal')spot(false);
+  if(ph==='lobby'){banner('You’re in!','',p.col);
+    if(screen('lobby|'+p.name+'|'+st.players.length,`<div class="center"><span class="dot" style="width:64px;height:64px"></span><p class="big">${esc(p.name)}</p><p class="mid">Watch the big screen. The show starts when the host presses Start.</p>
+      <p class="note">${st.players.length} player${st.players.length===1?'':'s'} in</p><div style="display:flex;gap:10px"><button class="b2" id="rename" type="button">Change name</button><button class="b2" id="leave" type="button">Leave</button></div></div>`,force)){
+      $('rename').onclick=()=>{editing=true;paintKey='';joinForm('Type a new name.')};$('leave').onclick=()=>{post({k:'leave'});myName='';try{localStorage.removeItem(NK)}catch(e){}paintKey='';joining=0;render(true)};say('You are in. Watch the big screen.')}return}
+  if(ph==='intro'){banner('Get ready','',p.col);if(screen('intro',`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="big">Here we go!</p><p class="mid">${st.total} questions · ${st.rounds} rounds</p><p class="note">Final round counts double</p></div>`,force))buzz(40);return}
+  if(ph==='round'){const fin=st.round===st.rounds;banner(fin?'Final round':'Round '+st.round,fin?'Double points':'',p.col);
+    if(screen('round'+st.round,`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="big">${fin?'Final round!':'Round '+st.round}</p><p class="mid">${fin?'Double points: 2 for every right answer':'1 point for every right answer'}</p></div>`,force)){buzz(fin?[40,60,40]:30);say(fin?'Final round, double points':'Round '+st.round)}return}
+  if(ph==='ready'&&q){banner(q.subj,qLabel(),q.col);
+    if(screen('ready'+st.qk,`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="big">${st.practice?'Practice question':'Get ready…'}</p><p class="mid">${st.practice?'Just for fun · no points':`Question ${st.n} of ${st.total}${st.n===st.total?' · the last one!':''}`}</p>${st.dbl&&!st.practice?'<p class="mid" style="color:var(--gold)">Double points</p>':''}</div>`,force))say(st.practice?'Practice question.':`Question ${st.n}. ${q.subj}.`);return}
+  if((ph==='ask'||ph==='votes')&&q&&q.opts){banner(q.subj,qLabel()+(st.dbl&&!st.practice?' · ×2':''),q.col);
+    if(drawnQk!==st.qk||force)drawAsk(q);
+    updateAsk();return}
+  if(ph==='reveal'&&q){banner(q.subj,qLabel(),q.col);
+    const ok=p.ok===true,none=p.pick==null,key='rev'+st.qk+'|'+p.ok+'|'+p.rank+'|'+p.score;
+    spot(true);
+    if(screen(key,`<div class="center"><div class="spotc">
+      <p class="verdict ${ok?'ok':'no'}">${ok?'You got it!':none?'Missed that one':'Not this time'}</p>
+      ${ok?`<p class="gain">${st.practice?'That’s how it works!':'+'+(p.gain||1)+(p.gain===2?' · double!':'')}</p>`:''}
+      <p class="note">The answer</p><p class="ans">${st.right!=null?mark(st.right):''}<span>${esc(st.answer)}</span></p>
+      ${st.practice?'<p class="note">Practice round · no points yet</p>':`<p class="rank">${ord(p.rank)}</p><p class="mid">${p.score} point${p.score===1?'':'s'} · ${st.players.length} player${st.players.length===1?'':'s'}</p>`}</div></div>`,force)){
+      buzz(ok?[30,60,30]:80);say(`${ok?'You got it':none?'Missed that one':'Not this time'}. The answer is ${st.answer}.${st.practice?'':` You are ${ord(p.rank)} with ${p.score} points.`}`)}return}
+  if(ph==='standings'){banner('Leaderboard',`After round ${st.round}`,p.col);const m=p.move;
+    if(screen('stand'+st.round+'|'+p.rank,`<div class="center"><p class="mid">After round ${st.round} you’re</p><p class="rank">${ord(p.rank)}</p><p class="mid">${p.score} point${p.score===1?'':'s'}</p>
+      ${m?`<p class="mid mv ${m>0?'up':'dn'}">${m>0?'▲ up '+m:'▼ down '+(-m)} place${Math.abs(m)===1?'':'s'}</p>`:''}<p class="note">Watch the big screen</p></div>`,force)){buzz(30);say(`After round ${st.round}, you are ${ord(p.rank)} with ${p.score} points.`)}return}
+  if(ph==='podium'){banner('And the winners are…','',p.col);const mine=p.rank<=st.top&&p.rank>st.top-st.shown;
+    if(screen('pod'+st.shown+'|'+mine,`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>${mine?`<p class="mid">${p.rank===1?'You win!':'You’re on the podium!'}</p><p class="rank">${ord(p.rank)}</p>`:'<p class="big">Drumroll please…</p><p class="mid">Eyes on the big screen!</p>'}</div>`,force)&&mine){buzz(p.rank===1?[60,80,60,80,200]:60);say(`You are ${ord(p.rank)}!`)}return}
+  if(ph==='final'){banner('Final scores','',p.col);const r=st.players.slice().sort((a,b)=>a.rank-b.rank);
+    if(screen('final|'+p.rank+'|'+p.score+'|'+r.length,`<div class="center"><p class="mid">${p.rank===1?'You win!':'You finished'}</p><p class="rank">${ord(p.rank)}</p><p class="mid">${p.score} point${p.score===1?'':'s'}</p>
       <div class="list">${r.map(x=>`<div class="${x.dev===dev?'me':''}" style="--pc:${x.col}"><span>${x.rank}</span><i></i><span class="n">${esc(x.name)}</span><b>${x.score}</b></div>`).join('')}</div>
-      <p class="note">Wait for the host to start the next game.</p></div>`;buzz(p.rank===1?[60,80,60,80,200]:60);say(`Final scores. You are ${ord(p.rank)} with ${p.score} points.`);return}
+      <p class="note">Wait for the host to start the next game.</p></div>`,force))say(`Final scores. You are ${ord(p.rank)} with ${p.score} points.`);return}
 }
-function paint(f){render(f)}
 function net(on,long){$('net').hidden=!on;if(on)$('net').textContent=long?'Reconnecting… Is the game still open on the laptop, and is this phone on the same Wi-Fi?':'Reconnecting…'}
 async function poll(){
   try{const r=await fetch('/api/state?d='+dev+'&v='+encodeURIComponent(v),{cache:'no-store'});
@@ -149,9 +197,11 @@ async function poll(){
       if(!(s.none&&st)){st=s;v=String(s.v||'');render()}}else if(r.status!==204)throw 0;else render();
     if(fails){fails=0;net(false)}}
   catch(e){if(!fails)failSince=Date.now();fails++;if(fails>=2)net(true,Date.now()-failSince>15000)}
-  setTimeout(poll,document.hidden?2000:fails?1200:300)}
+  setTimeout(poll,document.hidden?2000:fails?1200:st&&st.phase==='ask'?200:300)}
+/* the clock bar keeps moving smoothly between polls */
+setInterval(()=>{if(st&&st.phase==='ask'&&drawnQk===st.qk)updateAsk()},250);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)v=''});
-window.__qfp={get state(){return st},get dev(){return dev}};
+window.__qfp={get state(){return st},get dev(){return dev},get pick(){return pick},get drawnQk(){return drawnQk}};
 poll();
 })();
 </script>

@@ -4,32 +4,35 @@
 <title>The Grand Quiz · Quick-Fire</title>
 <style>
 /* Quick-Fire: everyone answers the same question on their phone at once. Big-screen (laptop or TV) side.
-   Served by the phone server (tools/server.ps1 on Windows, tools/phone-server.js elsewhere) at /quickfire.html. */
+   Served by the phone server (tools/server.ps1 on Windows, tools/phone-server.js elsewhere) at /quickfire.html.
+   Sizes on the big screen use vh so text stays readable from the sofa whatever the Windows scaling is
+   (questions and answers are at least 26 px at 1080p). */
 @font-face{font-family:Fredoka;font-weight:400 800;src:local("Fredoka"),local("Fredoka SemiBold"),local("Arial Rounded MT Bold"),local("Varela Round"),local("Nunito")}
-:root{--bg:#170f1d;--card:#2a2034;--ink:#f5ece4;--muted:#c4b5c1;--line:#4a3d56;--gold:#ffc83a;--hot:#ff3d7f;--ok:#2fbf71;--bad:#e5484d;--cc:#ffc83a;
-  --oA:#e5484d;--oB:#2a8cff;--oC:#e8a800;--oD:#24a55a}
+:root{--bg:#170f1d;--card:#2a2034;--ink:#f5ece4;--muted:#c4b5c1;--line:#4a3d56;--gold:#ffc83a;--cream:#f7e8c8;--hot:#ff3d7f;--ok:#2fbf71;--cc:#ffc83a;--plum:#2a1c36}
 *{box-sizing:border-box}
 html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font:20px/1.35 Fredoka,"Arial Rounded MT Bold",Nunito,system-ui,"Segoe UI",Roboto,sans-serif;overflow:hidden}
 body{display:flex;flex-direction:column;background:radial-gradient(120% 70% at 50% -10%,#45184a 0%,transparent 60%),var(--bg)}
 button{font:inherit;color:inherit;cursor:pointer}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-header{flex:none;display:flex;align-items:center;gap:16px;padding:10px 22px;background:linear-gradient(180deg,#2a1230,#170f1d);border-bottom:3px solid #3a2a46;position:relative}
-header::after{content:"";position:absolute;left:0;right:0;bottom:-3px;height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 22px);opacity:.8;animation:march 1.2s linear infinite}
-@keyframes march{to{background-position:22px 0}}
+header{flex:none;display:flex;align-items:center;gap:16px;padding:10px 22px;background:linear-gradient(180deg,#2a1230,#170f1d);border-bottom:3px solid #3a2a46;position:relative;overflow:hidden}
+/* gold marquee lights: a wider strip slides with transform (cheap, no repaint) */
+header::after{content:"";position:absolute;left:-22px;right:0;bottom:0;height:3px;background:repeating-linear-gradient(90deg,var(--gold) 0 6px,transparent 6px 22px);opacity:.8;animation:march 1.2s linear infinite;will-change:transform}
+@keyframes march{to{transform:translateX(22px)}}
 .brand{font-weight:800;letter-spacing:.08em;color:var(--gold);font-size:26px;text-shadow:0 0 14px rgba(255,200,58,.45)}
 .brand small{display:block;font-size:14px;letter-spacing:.3em;color:var(--hot);text-shadow:0 0 10px rgba(255,61,127,.5)}
 header .sp{flex:1}
 .hb{background:none;border:2px solid var(--line);border-radius:999px;padding:8px 16px;font-size:16px;font-weight:700;color:var(--muted)}
 .hb:hover,.hb:focus-visible{border-color:var(--gold);color:var(--ink);outline:none}
-#qn{font-weight:800;font-size:20px;color:var(--muted)}
-main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:22px;padding:22px}
+#qn{font-weight:800;font-size:max(20px,2.2vh);color:var(--muted)}
+#qn .dbl{color:#2b1b27;background:var(--gold);border-radius:999px;padding:2px 12px;margin-left:8px}
+main{flex:1;min-height:0;display:grid;grid-template-columns:minmax(0,1fr) min(330px,24vw);gap:22px;padding:22px}
 main.solo{grid-template-columns:minmax(0,1fr)}
 aside[hidden]{display:none}
-#stage{min-height:0;display:flex;flex-direction:column;gap:18px;padding-bottom:78px}
+#stage{min-height:0;display:flex;flex-direction:column;gap:2vh;padding-bottom:70px}
 aside{min-height:0;background:rgba(255,255,255,.04);border-radius:22px;padding:14px;display:flex;flex-direction:column;gap:8px;overflow:hidden}
 aside h3{margin:0 0 4px;font-size:15px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
 #board{position:relative;flex:1}
-.row{position:absolute;left:0;right:0;height:46px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:14px;background:rgba(255,255,255,.06);transition:top .6s cubic-bezier(.3,1.4,.5,1),background .3s;font-weight:700}
+.row{position:absolute;left:0;right:0;top:0;height:46px;display:flex;align-items:center;gap:10px;padding:0 12px;border-radius:14px;background:rgba(255,255,255,.06);transition:transform .6s cubic-bezier(.3,1.4,.5,1);font-weight:700;font-size:max(19px,2vh)}
 .row .rk{width:26px;text-align:center;color:var(--muted);font-size:17px}
 .row .pd{width:22px;height:22px;border-radius:50%;background:var(--pc);flex:none}
 .row .nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -37,75 +40,96 @@ aside h3{margin:0 0 4px;font-size:15px;letter-spacing:.16em;text-transform:upper
 .row .plus{color:#8ff5bd;font-size:16px;font-weight:800;opacity:0;transition:opacity .3s}
 .row.got .plus{opacity:1}.row.got{background:rgba(47,191,113,.18)}
 .row.away{opacity:.5}
-.card{background:var(--card);border-radius:26px;padding:22px 28px;border-top:10px solid var(--cc);box-shadow:0 10px 40px rgba(0,0,0,.35)}
-.chips{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
-.chip{display:inline-flex;align-items:center;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:15px;font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+/* question card */
+.card{position:relative;background:var(--card);border-radius:26px;padding:2vh 28px;border-top:10px solid var(--cc);box-shadow:0 10px 40px rgba(0,0,0,.35)}
+.chips{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:1vh}
+.chip{display:inline-flex;align-items:center;padding:4px 14px;border-radius:999px;background:rgba(255,255,255,.1);font-size:max(15px,1.6vh);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .chip.subj{background:var(--cc);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5)}
-.qt{font-size:clamp(28px,3.4vw,48px);font-weight:800;line-height:1.2;margin:0}
-.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px;flex:1;min-height:0;align-content:start}
-.opt{position:relative;display:flex;align-items:center;gap:16px;padding:18px 22px;min-height:96px;border-radius:22px;background:var(--oc);color:#fff;font-size:clamp(22px,2.4vw,34px);font-weight:800;text-shadow:0 2px 3px rgba(0,0,0,.35);box-shadow:inset 0 -6px 0 rgba(0,0,0,.22);transition:opacity .4s,transform .4s,filter .4s}
-.opt kbd{flex:none;width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(0,0,0,.22);font:800 30px Fredoka,system-ui,sans-serif}
+.chip.dbl{background:var(--gold);color:#2b1b27}
+.qt{font-size:clamp(28px,4.4vh,66px);font-weight:800;line-height:1.18;margin:0}
+/* answers: letters in shapes, gold and cream (A ▲ B ◆ C ● D ■) */
+.opts{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:1.6vh 18px;flex:1;min-height:0;max-height:44vh}
+.opt{position:relative;overflow:hidden;display:flex;align-items:center;gap:18px;padding:1.2vh 22px 1.2vh 14px;border-radius:22px;background:linear-gradient(180deg,#3b2749,var(--plum));border:3px solid rgba(247,232,200,.28);color:var(--cream);font-size:clamp(26px,3.5vh,52px);font-weight:800;text-shadow:0 2px 3px rgba(0,0,0,.35);transition:opacity .4s,transform .4s}
+.opt .fill{position:absolute;inset:0;background:linear-gradient(90deg,rgba(255,200,58,.34),rgba(255,200,58,.18));transform-origin:left;transform:scaleX(0);transition:transform .8s cubic-bezier(.3,1,.4,1);pointer-events:none}
+.opt>*{position:relative}
+.mk{flex:none;width:clamp(54px,7vh,92px);height:clamp(54px,7vh,92px);display:grid;place-items:center;background:var(--mc);color:#2b1b27;font:800 clamp(24px,3.2vh,42px)/1 Fredoka,system-ui,sans-serif;text-shadow:none}
+.mk.A{clip-path:polygon(50% 2%,100% 96%,0 96%);padding-top:28%}.mk.B{clip-path:polygon(50% 0,100% 50%,50% 100%,0 50%)}.mk.C{border-radius:50%}.mk.D{border-radius:10%;transform:scale(.88)}
 .opt .ot{flex:1;min-width:0;overflow-wrap:anywhere}
-.opt .who{display:flex;gap:4px;flex-wrap:wrap;max-width:40%;justify-content:flex-end}
-.opt .who i{width:22px;height:22px;border-radius:50%;background:var(--pc);border:3px solid #fff;box-shadow:0 0 0 2px rgba(0,0,0,.35)}
-.opt .ct{font-size:22px;background:rgba(0,0,0,.25);border-radius:999px;padding:2px 12px}
-.opts.rev .opt.no{opacity:.28;filter:grayscale(.7);transform:scale(.97)}
-.opts.rev .opt.yes{box-shadow:0 0 0 6px #fff,0 0 40px 8px rgba(255,255,255,.45);transform:scale(1.02)}
-.opt.yes::after{content:"✓";position:absolute;top:-16px;right:-12px;width:44px;height:44px;border-radius:50%;background:#fff;color:var(--ok);display:grid;place-items:center;font-size:28px;text-shadow:none}
-.foot{display:flex;align-items:center;gap:18px}
+.opt .ct{display:none;font-size:clamp(24px,3.2vh,44px);color:var(--gold);min-width:1.6em;text-align:right}
+.opts.votes .opt .ct,.opts.rev .opt .ct{display:block}
+.opts.rev .opt.no{opacity:.3;transform:scale(.97)}
+.opts.rev .opt.yes{border-color:var(--gold);transform:scale(1.03);box-shadow:0 0 0 4px rgba(255,200,58,.5)}
+.opt .yesm{display:none;position:absolute;top:6px;right:8px;font-size:max(16px,1.8vh);font-weight:800;color:#2b1b27;background:var(--gold);border-radius:999px;padding:2px 12px;text-shadow:none}
+.opts.rev .opt.yes .yesm{display:block}
+.foot{display:flex;align-items:center;gap:18px;min-height:96px}
 .locks{flex:1;display:flex;flex-wrap:wrap;gap:8px}
-.lk{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.07);font-size:17px;font-weight:700;border:2px solid transparent;transition:all .25s}
+.lk{display:flex;align-items:center;gap:6px;padding:6px 14px;border-radius:999px;background:rgba(255,255,255,.07);font-size:max(17px,2vh);font-weight:700;border:2px solid transparent;transition:background .25s,border-color .25s}
 .lk i{width:14px;height:14px;border-radius:50%;background:var(--pc)}
 .lk.in{border-color:var(--pc);background:rgba(255,255,255,.14)}.lk.in::after{content:"✓";color:#8ff5bd}
-.lk.ok{background:rgba(47,191,113,.3)}.lk.bad{opacity:.55}
-.ring{flex:none;width:96px;height:96px;position:relative}
+.ring{flex:none;width:clamp(96px,11vh,140px);height:clamp(96px,11vh,140px);position:relative}
 .ring svg{width:100%;height:100%;transform:rotate(-90deg)}
-.ring circle{fill:none;stroke-width:9}.ring .bg{stroke:rgba(255,255,255,.12)}.ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .25s linear,stroke .3s}
+.ring circle{fill:none;stroke-width:9}.ring .bg{stroke:rgba(255,255,255,.12)}.ring .fg{stroke:var(--gold);stroke-linecap:round;transition:stroke-dashoffset .25s linear}
 .ring.hurry .fg{stroke:var(--hot)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:36px;font-weight:800}
-.ring.wait b{font-size:15px;color:var(--muted);text-align:center;line-height:1.1}
-.fact{font-size:22px;color:var(--muted);margin:0}
-.verdict{font-size:26px;font-weight:800;color:var(--gold)}
-.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;text-align:center}
-.huge{font-size:clamp(40px,6vw,86px);font-weight:800;line-height:1.05;margin:0;color:var(--gold);text-shadow:0 0 30px rgba(255,200,58,.35)}
-.sub{font-size:26px;color:var(--muted);margin:0}
-/* lobby */
-.lobby{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:28px;align-items:start;min-height:0}
-.qrbox{background:#fff;color:#2b1b27;border-radius:26px;padding:18px;text-align:center;box-shadow:0 14px 50px rgba(0,0,0,.45)}
-.qrbox svg{display:block;width:min(34vh,320px);height:min(34vh,320px);margin:0 auto}
-.qrbox .u{font:800 22px/1.2 ui-monospace,Consolas,monospace;margin-top:10px;word-break:break-all}
-.qrbox p{margin:6px 0 0;font-size:16px;font-weight:700}
-.lob{display:flex;flex-direction:column;gap:16px;min-height:0}
-.lob h2{margin:0;font-size:34px}
-.joined{display:flex;flex-wrap:wrap;gap:10px;min-height:52px}
-.pj{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 16px;border-radius:999px;background:rgba(255,255,255,.08);border:3px solid var(--pc);font-size:20px;font-weight:800;animation:pop .4s cubic-bezier(.3,1.6,.5,1)}
-.pj button{background:none;border:0;color:var(--muted);font-size:18px;width:32px;height:32px;border-radius:50%}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:clamp(36px,4.6vh,60px);font-weight:800}
+.ring.wait b{font-size:max(15px,1.8vh);color:var(--muted);text-align:center;line-height:1.1}
+.verdict{font-size:clamp(26px,3.4vh,46px);font-weight:800;color:var(--gold);margin:0}
+.fact{font-size:clamp(22px,2.8vh,38px);color:var(--muted);margin:.4vh 0 0}
+.center{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh;text-align:center}
+.huge{font-size:clamp(40px,8vh,120px);font-weight:800;line-height:1.05;margin:0;color:var(--gold);text-shadow:0 0 30px rgba(255,200,58,.35)}
+.sub{font-size:clamp(24px,3.2vh,44px);color:var(--muted);margin:0}
+/* lobby: "Join the show" */
+.lobby{flex:1;display:grid;grid-template-columns:auto minmax(0,1fr);gap:3vw;align-items:start;min-height:0}
+.qrbox{background:#fff;color:#2b1b27;border-radius:26px;padding:2vh;text-align:center;box-shadow:0 14px 50px rgba(0,0,0,.45),0 0 0 6px var(--gold)}
+.qrbox svg{display:block;width:40vh;height:40vh;margin:0 auto}
+.qrbox p{margin:1vh 0 0;font-size:max(16px,2vh);font-weight:800}
+.lob{display:flex;flex-direction:column;gap:2vh;min-height:0}
+.lob h2{margin:0;font-size:clamp(36px,6.4vh,90px);color:var(--gold);line-height:1;text-shadow:0 0 24px rgba(255,200,58,.35)}
+.addr{display:flex;flex-direction:column;gap:.6vh}
+.addr .lab{font-size:max(16px,2vh);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.addr .ip{font:800 clamp(30px,5.4vh,76px)/1.05 ui-monospace,Consolas,"Cascadia Mono",monospace;color:var(--cream);letter-spacing:.02em}
+.addr .ip i{font-style:normal;color:var(--gold);margin:0 .18em}
+.word{display:flex;gap:.8vh;align-items:center}
+.word b{display:grid;place-items:center;width:clamp(52px,8vh,110px);height:clamp(60px,9.5vh,130px);border-radius:14px;background:var(--gold);color:#2b1b27;font:800 clamp(36px,6.4vh,90px)/1 Fredoka,system-ui,sans-serif;box-shadow:inset 0 -6px 0 rgba(0,0,0,.18)}
+.word span{font-size:max(16px,2vh);color:var(--muted);margin-left:1vw;max-width:16em}
+.joined{display:flex;flex-wrap:wrap;gap:12px;min-height:64px;align-items:center}
+.pj{display:flex;align-items:center;gap:8px;padding:6px 8px 6px 18px;border-radius:999px;background:rgba(255,255,255,.08);border:4px solid var(--pc);font-size:clamp(22px,3.2vh,44px);font-weight:800;animation:pop .5s cubic-bezier(.3,1.6,.5,1);box-shadow:0 0 22px -4px var(--pc)}
+.pj button{background:none;border:0;color:var(--muted);font-size:18px;width:34px;height:34px;border-radius:50%}
 .pj button:hover,.pj button:focus-visible{background:rgba(255,255,255,.15);color:#fff;outline:none}
-.pj.away{opacity:.5}
+.pj.away{opacity:.5;box-shadow:none}
 @keyframes pop{0%{transform:scale(.3);opacity:0}100%{transform:none;opacity:1}}
-.empty{color:var(--muted);font-size:20px;padding:10px 0}
-.opts-set{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:center;background:rgba(255,255,255,.04);padding:14px 18px;border-radius:20px}
-.opts-set label{font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.empty{color:var(--muted);font-size:max(20px,2.6vh);padding:10px 0}
+details.opts-set{background:rgba(255,255,255,.04);padding:10px 18px;border-radius:20px}
+details.opts-set summary{cursor:pointer;font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.setg{display:grid;grid-template-columns:auto 1fr;gap:10px 16px;align-items:center;margin-top:10px}
+.setg label{font-size:16px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
 .seg{display:flex;flex-wrap:wrap;gap:8px}
 .seg button{border:2px solid var(--line);background:#33283f;border-radius:999px;padding:6px 16px;font-size:17px;font-weight:700}
 .seg button[aria-pressed=true]{background:var(--gold);color:#2b1b27;border-color:var(--gold)}
 .seg button.cat[aria-pressed=true]{background:var(--cc);border-color:var(--cc);color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.4)}
 .seg button:focus-visible{outline:3px solid #fff;outline-offset:2px}
-.go{align-self:flex-start;border:0;border-radius:20px;padding:16px 38px;font-size:28px;font-weight:800;background:linear-gradient(180deg,#ffd75e,#ffb703);color:#2b1b27;box-shadow:0 5px 0 #b37a00}
+.go{align-self:flex-start;border:0;border-radius:22px;padding:2vh 4vh;font-size:clamp(26px,4.2vh,58px);font-weight:800;background:linear-gradient(180deg,#ffd75e,#ffb703);color:#2b1b27;box-shadow:0 6px 0 #b37a00}
 .go:disabled{opacity:.45;cursor:default}
 .go:focus-visible{outline:4px solid #fff;outline-offset:3px}
-.hint{font-size:16px;color:var(--muted);margin:0}
+.go.alt{background:#33283f;color:var(--ink);box-shadow:0 5px 0 #1d1424;font-size:clamp(22px,3vh,40px)}
+.hint{font-size:max(16px,2vh);color:var(--muted);margin:0}
 .bulbs{display:flex;gap:12px;justify-content:center}.bulbs i{width:16px;height:16px;border-radius:50%;background:var(--gold);box-shadow:0 0 12px var(--gold);animation:bl 1.2s infinite}.bulbs i:nth-child(2){animation-delay:.2s}.bulbs i:nth-child(3){animation-delay:.4s}.bulbs i:nth-child(4){animation-delay:.6s}.bulbs i:nth-child(5){animation-delay:.8s}
 @keyframes bl{0%,100%{opacity:.25}50%{opacity:1}}
-/* final */
-.podium{display:flex;align-items:flex-end;justify-content:center;gap:18px;margin-top:10px}
-.pod{width:200px;display:flex;flex-direction:column;align-items:center;gap:8px}
-.pod .nm{font-size:26px;font-weight:800;max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pod .blk{width:100%;border-radius:18px 18px 6px 6px;background:var(--pc);display:grid;place-items:center;font-size:44px;font-weight:800;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.4);box-shadow:inset 0 -8px 0 rgba(0,0,0,.2);animation:rise .9s cubic-bezier(.3,1.3,.5,1) both}
-.pod .pts{font-size:20px;color:var(--gold);font-weight:800}
-@keyframes rise{from{transform:scaleY(0);transform-origin:bottom}to{transform:none}}
-#cap{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(900px,90vw);background:rgba(16,8,18,.88);border:2px solid var(--gold);border-radius:18px;padding:10px 20px;font-size:21px;font-weight:700;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:5}
-#cap.on{opacity:1}#cap b{color:var(--gold);letter-spacing:.08em;font-size:14px;display:block}
+/* round standings (top 5) */
+.stand{width:min(900px,90%);display:flex;flex-direction:column;gap:1.2vh}
+.st{display:flex;align-items:center;gap:18px;padding:1.2vh 22px;border-radius:18px;background:rgba(255,255,255,.07);border-left:10px solid var(--pc);font-size:clamp(26px,3.8vh,52px);font-weight:800;animation:pop .5s both}
+.st .rk{width:1.6em;color:var(--muted)}.st .nm{flex:1;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.st .sc{color:var(--gold)}
+.st .mv{width:2.6em;font-size:.7em;text-align:center}.st .mv.up{color:#8ff5bd}.st .mv.dn{color:#ffb0b8}.st .mv.eq{color:var(--muted)}
+/* podium, revealed 3rd, 2nd, then 1st */
+.podium{display:flex;align-items:flex-end;justify-content:center;gap:2vw;margin-top:1vh}
+.pod{width:clamp(180px,22vh,300px);display:flex;flex-direction:column;align-items:center;gap:1vh}
+.pod .nm{font-size:clamp(26px,4vh,56px);font-weight:800;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pod .blk{width:100%;border-radius:18px 18px 6px 6px;background:var(--pc);display:grid;place-items:center;font-size:clamp(44px,6vh,80px);font-weight:800;color:#fff;text-shadow:0 2px 4px rgba(0,0,0,.5);box-shadow:inset 0 -8px 0 rgba(0,0,0,.2);transform-origin:bottom;animation:rise .9s cubic-bezier(.3,1.3,.5,1) both}
+.pod .pts{font-size:clamp(20px,2.8vh,38px);color:var(--gold);font-weight:800}
+.pod.hid{visibility:hidden}
+.pod.hid .blk{animation:none}
+@keyframes rise{from{transform:scaleY(0)}to{transform:none}}
+#cap{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);max-width:min(1100px,90vw);background:rgba(16,8,18,.9);border:2px solid var(--gold);border-radius:18px;padding:10px 22px;font-size:clamp(21px,3vh,40px);font-weight:700;text-align:center;opacity:0;transition:opacity .25s;pointer-events:none;z-index:5}
+#cap.on{opacity:1}#cap b{color:var(--gold);letter-spacing:.08em;font-size:max(14px,1.6vh);display:block}
 #paused{position:fixed;top:84px;left:50%;transform:translateX(-50%);background:var(--hot);color:#fff;font-weight:800;padding:6px 18px;border-radius:999px;z-index:6}
 .err{background:#3a1520;border-radius:20px;padding:22px;color:#ffc0c2;font-size:22px;max-width:760px}
 @media(max-width:1000px){main{grid-template-columns:1fr}aside{display:none}.lobby{grid-template-columns:1fr}.opts{grid-template-columns:1fr}}
@@ -129,45 +153,68 @@ __QRCODE__
 (()=>{
 'use strict';
 /* ---------- settings the family can't break ---------- */
-const HOST='Jackpot Jack';
 const COLS=['#ff4d5a','#2ab0ff','#ffd02e','#6fe07a','#c38bff','#ff9d1a','#ff7ad1','#33e0d0','#b5e85a','#ffffff','#a0a8ff','#ff6f3c'];
 const MAXP=12;
 const CATS=[{k:'G',name:'Places',col:'#1b8ac2'},{k:'E',name:'Screen & Sound',col:'#df3f78'},{k:'H',name:'History',col:'#c88a07'},
   {k:'A',name:'Arts & Letters',col:'#8752cf'},{k:'S',name:'Science & Nature',col:'#24944f'},{k:'P',name:'Sports & Games',col:'#e8701d'}];
-const LET=['A','B','C','D'];
-/* fixed host lines. Keys match data/lines-quickfire.tsv so the recorded voice is used once rendered; until then the browser voice reads the text */
+const PRACTICE_CAT={name:'Practice',col:'#c88a07'};
+const LET=['A','B','C','D'],SHAPE=['▲','◆','●','■'],MARKC=['var(--gold)','var(--cream)','var(--gold)','var(--cream)'];
+const SIZES=[8,12,20],ROUNDS=3;
+/* Host lines. Keys match data/lines-quickfire.tsv / data/lines-studio.tsv, so a recorded clip plays once one exists;
+   until then the browser voice reads the text (and the caption always shows it). Crowd lines are name-free, so the
+   recorded voice works for every family; names only ever appear on screen. */
 const LINES={
-  'qf-open':"Welcome to the Quick-Fire Round! Everybody gets the same question on their phone. Every right answer is worth one point, and the fastest finger breaks a tie.",
-  'qf-first':"Here comes question number one!",
-  'qf-next-1':"Next question!",'qf-next-2':"Here's another one!",'qf-next-3':"Fingers ready!",'qf-next-4':"Keep it coming!",
-  'qf-last':"Last question! Make it count.",
-  'qf-time':"Time's up!",'qf-allin':"Everybody's locked in!",
-  'qf-all':"Ding, ding, ding! Everybody got that one!",'qf-none':"Ooh! Nobody got that one.",'qf-one':"Only one player got that right!",
+  'qf-hello':"Welcome to the Quick-Fire Round! Phones at the ready.",
+  'qf-practice':"First, a practice question. It doesn't count, so have a go!",
+  'qf-practice-done':"That's how it works! Now, for real.",
+  'qf-final-double':"Final round, double points!",
+  'qf-split':"The room is split right down the middle!",
+  'qf-only-one':"Only one of you got it!",
+  'qf-sweep':"Clean sweep, every single one of you!",
+  'qf-sweep-2':"Every single one of you! Was that too easy? I'll have a word with the question writers.",
+  'qf-nobody':"Nobody got it! That question was sneakier than my bow tie.",
+  'qf-nobody-2':"Not a single one! Don't worry, I had to peek at the answer card myself.",
+  'qf-most':"Most of you nailed that one!",
+  'qf-few':"Ooh, that one fooled most of the room. Sneaky question!",
+  'qf-fastest':"Fastest fingers in the house!",
+  'qf-waiting-one':"Everybody's locked in except one...",
+  'qf-standings':"Let's look at the leaderboard!",
+  'qf-standings-2':"Here's how the scores stand!",
+  'qf-podium-3':"In third place...",
+  'qf-podium-2':"In second place...",
+  'qf-podium-1':"And our Quick-Fire champion is...",
   'qf-tie':"It's a tie on points! The faster answers win it.",
-  'qf-win':"And that's the game! Give it up for our Quick-Fire champion!",
-  'qf-again':"Want to go again? Press Play again on the big screen."};
+  'h-signoff-0':"That's our show, everybody! Wear those badges with pride, and keep on quizzing. I'm Jackpot Jack. Goodnight!"};
+const ROOM_WORDS=['JACK','QUIZ','STAR','GOLD','BAND','GLOW','WINK','ZOOM','DISK','HOOT','JAZZ','DRUM','LAMP','TUBA','MOON','CAKE'];
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const ord=n=>n+(['th','st','nd','rd'][(n%100-20)%10]||['th','st','nd','rd'][n%100]||'th');
 const LOCAL=location.protocol==='http:';
 const T0=performance.now(),now=()=>performance.now()-T0;
+let FAST=1;const W=ms=>Math.round(ms*FAST);   /* tests speed the show up; families never see this */
 
 /* ---------- questions: id|type|level|subtopic|q|a|w1|w2|w3|fact, grouped by subject ---------- */
 const QS=(()=>{let raw=[];try{raw=JSON.parse($('qfqs').textContent)}catch(e){}return raw.map(l=>{const p=l.split('|');
   return {id:p[0],c:CATS.findIndex(c=>c.k===p[0][0]),t:p[1],d:+p[2]||2,q:p[4],a:p[5],w:p.slice(6,9).filter(Boolean),f:p[9]||''}}).filter(q=>q.c>=0)})();
+const PRACTICE={id:'qf-practice-q',c:-1,t:'mc',d:1,q:'What colour is a ripe banana?',a:'Yellow',w:['Blue','Purple','Red'],f:''};
+const catOf=q=>q.c<0?PRACTICE_CAT:CATS[q.c];
 
 /* ---------- saved preferences ---------- */
 const PK='grandquiz-quickfire';
-let P={count:10,secs:20,level:'mix',cats:'GEHASP',voice:true};
+let P={count:12,secs:20,level:'mix',cats:'GEHASP',voice:true,practice:true};
 try{Object.assign(P,JSON.parse(localStorage.getItem(PK)||'{}'))}catch(e){}
+if(!SIZES.includes(+P.count))P.count=12;if(![10,20,30].includes(+P.secs))P.secs=20;
 const saveP=()=>{try{localStorage.setItem(PK,JSON.stringify(P))}catch(e){}};
 const USED='grandquiz-quickfire-used';let used=[];try{used=JSON.parse(localStorage.getItem(USED)||'[]')}catch(e){}
+let room='';try{room=localStorage.getItem('grandquiz-room-word')||''}catch(e){}
+if(!/^[A-Z]{4}$/.test(room)){room=ROOM_WORDS[Math.random()*ROOM_WORDS.length|0];try{localStorage.setItem('grandquiz-room-word',room)}catch(e){}}
 
 /* ---------- game state ---------- */
-let players=[];      // {dev,name,col,score,time,streak,ans,at,ok}
-let G={phase:'lobby'};  // phase: lobby | intro | ready | ask | reveal | final
-let deck=[],qi=-1,cur=null,openAt=0,clockAt=0,deadline=0,paused=false,skipWait=null,info=null,seen={},online=false;
+let players=[];      // {dev,name,col,score,time,ans,aid,el,ok,gain,prev,move}
+let G={phase:'lobby'};  // phase: lobby | intro | round | ready | ask | votes | reveal | standings | podium | final
+let deck=[],qi=-1,cur=null,clockAt=0,deadline=0,closedAt=0,paused=false,skipWait=null,info=null,seen={},online=false,qseq=0,lastLine='',lastFact=-9,factGap=2;
 
 function pickDeck(){
   const cats=new Set(P.cats.split('')),lv=P.level;
@@ -182,7 +229,8 @@ function pickDeck(){
   /* mixed level: easier first, harder towards the end */
   if(lv==='mix'){const n=out.length;out.sort((a,b)=>a.d-b.d);for(let i=0;i<n-1;i++)if(Math.random()<.35&&out[i].d===out[i+1].d)[out[i],out[i+1]]=[out[i+1],out[i]]}
   return out}
-function optsOf(q){if(q.t==='tf')return['True','False'];return shuffle([q.a,...q.w])}
+/* 12 -> 4,4,4 · 8 -> 2,3,3 · 20 -> 6,7,7 (the double-points final round is never the short one) */
+function roundsOf(n){const b=Math.floor(n/ROUNDS),r=n-ROUNDS*b;return [b,b+(r>1?1:0),b+(r>0?1:0)]}
 
 /* ---------- voice: recorded clips when present (window.POLY_CLIPS from data/manifest.js), else the browser voice ---------- */
 const SS=window.speechSynthesis||null;
@@ -192,17 +240,17 @@ if(SS)SS.onvoiceschanged=()=>{};
 let vgen=0,audio=null;
 const CL=()=>window.POLY_CLIPS||{};
 function stopVoice(){vgen++;if(audio){try{audio.pause()}catch(e){}audio=null}try{SS&&SS.cancel()}catch(e){}}
-function playClip(k,g){return new Promise(res=>{const a=new Audio(CL()[k]);audio=a;let d=false;const fin=ok=>{if(!d){d=true;clearTimeout(t);res(ok)}};
+function playClip(k){return new Promise(res=>{const a=new Audio(CL()[k]);audio=a;let d=false;const fin=ok=>{if(!d){d=true;clearTimeout(t);res(ok)}};
   let t=setTimeout(()=>fin(true),12000);a.onloadedmetadata=()=>{if(isFinite(a.duration)){clearTimeout(t);t=setTimeout(()=>fin(true),a.duration*1000+1200)}};
   a.onended=()=>fin(true);a.onerror=()=>fin(false);const p=a.play();if(p&&p.catch)p.catch(()=>fin(false))})}
 function speakB(text,g){return new Promise(res=>{if(!SS||g!==vgen)return res();const u=new SpeechSynthesisUtterance(text);const v=bVoice();if(v)u.voice=v;u.rate=1.02;
   let d=false;const fin=()=>{if(!d){d=true;clearTimeout(t);res()}};const t=setTimeout(fin,Math.max(2500,text.split(/\s+/).length*480+2500));u.onend=fin;u.onerror=fin;SS.speak(u)})}
 let capT=0;function caption(t){const c=$('cap');c.querySelector('span').textContent=t;c.classList.add('on');clearTimeout(capT);capT=setTimeout(()=>c.classList.remove('on'),Math.max(2600,t.length*65))}
 /* say(text, clip keys): plays the clip chain if every clip exists, else reads the text */
-async function say(text,keys,quiet){if(!quiet)caption(text);if(!P.voice){await sleep(Math.min(2400,500+text.length*35));return}
+async function say(text,keys,quiet){if(!quiet)caption(text);if(!P.voice){await sleep(W(Math.min(2400,500+text.length*35)));return}
   try{if(audio){audio.pause();audio=null}if(SS&&(SS.speaking||SS.pending))SS.cancel()}catch(e){}
   const g=++vgen;keys=(keys||[]).filter(Boolean);
-  if(keys.length&&keys.every(k=>CL()[k])){for(const k of keys){if(g!==vgen)return;const ok=await playClip(k,g);if(!ok){if(g===vgen)await speakB(text,g);return}await sleep(k.startsWith('x-')?40:140)}return}
+  if(keys.length&&keys.every(k=>CL()[k])){for(const k of keys){if(g!==vgen)return;const ok=await playClip(k);if(!ok){if(g===vgen)await speakB(text,g);return}await sleep(k.startsWith('x-')?40:140)}return}
   await speakB(text,g)}
 const line=k=>say(LINES[k],[k]);
 const optKey=t=>'o-'+String(t).toLowerCase().normalize('NFKD').replace(/[̀-ͯ]/g,'').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'').slice(0,60);
@@ -212,12 +260,17 @@ function askChain(q,opts){const k=q.id+'-ask';if(q.t==='tf'||q.t==='first')retur
 function askText(q,opts){if(q.t==='tf')return 'True or false: '+q.q;if(q.t==='first')return q.q;
   return `${q.q} Is it ${opts.map((x,j)=>`${LET[j]}, ${x}`).slice(0,-1).join('; ')}; or ${LET[opts.length-1]}, ${opts[opts.length-1]}?`}
 
-/* ---------- little sounds (WebAudio blips, quiet) ---------- */
+/* ---------- sound: recorded cues from window.GQ_SFX (the studio sound kit) when it is loaded.
+   Without it, only the few quiet blips this page always had play, everything else stays silent. ---------- */
 let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
 function tone(f,d,type='sine',v=.08,at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05)}
-const SFX={tick:()=>tone(1200,.06,'square',.03),lock:()=>{tone(660,.08,'triangle',.07);tone(990,.1,'triangle',.06,.06)},
-  ding:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,.5,'triangle',.07,i*.08))},buzz:()=>tone(130,.45,'sawtooth',.05),
-  join:()=>{tone(523,.1,'triangle',.07);tone(784,.16,'triangle',.07,.08)},fan:()=>{[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.07,i*.14))}};
+const OLD={tick:()=>tone(1200,.06,'square',.03),lock:()=>{tone(660,.08,'triangle',.07);tone(990,.1,'triangle',.06,.06)},
+  reveal:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,.5,'triangle',.07,i*.08))},
+  'lobby-join':()=>{tone(523,.1,'triangle',.07);tone(784,.16,'triangle',.07,.08)},'applause-win':()=>{[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.07,i*.14))}};
+const sfxLog=[];
+function sfx(name){sfxLog.push(name);if(sfxLog.length>200)sfxLog.shift();
+  try{if(window.GQ_SFX&&typeof GQ_SFX.play==='function'){GQ_SFX.play(name);return}}catch(e){}
+  try{OLD[name]&&OLD[name]()}catch(e){}}
 
 /* ---------- players ---------- */
 const live=p=>seen[p.dev]!=null&&seen[p.dev]<8000;
@@ -226,144 +279,247 @@ function addPlayer(dev,name){name=String(name||'').replace(/[\u0000-\u001f<>]/g,
   const taken=n=>players.some(x=>x!==p&&x.name.toLowerCase()===n.toLowerCase());let nm=name,i=2;while(taken(nm))nm=`${name.slice(0,13)} ${i++}`;
   if(p){p.name=nm;render();return}
   if(players.length>=MAXP)return;
-  const usedC=new Set(players.map(x=>x.col));p={dev,name:nm,col:COLS.find(c=>!usedC.has(c))||COLS[players.length%COLS.length],score:0,time:0,streak:0,ans:null,at:0,ok:null};
-  players.push(p);SFX.join();render()}
+  const usedC=new Set(players.map(x=>x.col));p={dev,name:nm,col:COLS.find(c=>!usedC.has(c))||COLS[players.length%COLS.length],score:0,time:0,ans:null,aid:null,el:0,ok:null,gain:0,prev:0,move:null};
+  players.push(p);sfx('lobby-join');render()}
+/* one point per right answer (two in the final round); the lower total answer time breaks a tie */
 const ranked=()=>players.slice().sort((a,b)=>b.score-a.score||a.time-b.time||a.name.localeCompare(b.name));
-function rankOf(p){const r=ranked();return r.indexOf(p)+1}
+function rankOf(p){return ranked().indexOf(p)+1}
 
-/* ---------- inbox: joins and answers from phones ---------- */
+/* ---------- inbox: joins and answers from phones ----------
+   An answer is {k:'ans', qk, o, aid, el}: qk names the question, aid is a fresh id per tap (a resend reuses it, so it is
+   never counted twice), el is the phone's own time from "answers unlocked" to the tap (Wi-Fi delay doesn't count).
+   The host caps el to what was actually possible. A phone may change its answer until time runs out. */
+const allowed=()=>cur?cur.secs*1000:0;
+function takeAnswer(m){if(!cur||m.qk!==cur.qk)return;
+  const lateOk=!G.open&&closedAt&&now()-closedAt<900&&G.phase==='ask';
+  if(!(G.phase==='ask'&&(G.open||lateOk)))return;
+  const p=players.find(x=>x.dev===m.dev);if(!p)return;
+  const aid=String(m.aid||'').slice(0,24)||('h'+now());if(p.aid===aid)return;   // a resend of what we already have
+  const o=+m.o;if(!(Number.isInteger(o)&&o>=0&&o<cur.opts.length))return;
+  const hostEl=Math.max(0,(G.open?now():closedAt)-clockAt);
+  let el=+m.el;if(!isFinite(el)||el<0)el=hostEl;
+  el=Math.min(el,hostEl+250,allowed());
+  const first=p.ans==null;p.ans=o;p.aid=aid;p.el=Math.round(el);if(first)sfx('lock');renderAsk();
+  if(G.open&&!cur.allIn&&allIn()){cur.allIn=true;sfx('all-in')}}
 function handle(m){if(!m||typeof m!=='object'||typeof m.dev!=='string'||m.dev.length>40)return;
-  if(m.k==='join'){if(G.phase!=='final')addPlayer(m.dev,m.name);return}
+  if(m.k==='join'){if(G.phase!=='final'&&G.phase!=='podium')addPlayer(m.dev,m.name);return}
   if(m.k==='leave'){const i=players.findIndex(p=>p.dev===m.dev);if(i>=0&&G.phase==='lobby'){players.splice(i,1);render()}return}
-  if(m.k==='ans'){if(G.phase!=='ask'||!cur||+m.qn!==qi)return;const p=players.find(x=>x.dev===m.dev);if(!p||p.ans!=null)return;
-    const o=+m.o;if(!(o>=0&&o<cur.opts.length))return;p.ans=o;p.at=now();SFX.lock();render();
-    if(players.filter(live).every(x=>x.ans!=null)&&skipWait)setTimeout(()=>{if(G.phase==='ask'&&skipWait)skipWait('all')},500)}}
+  if(m.k==='ans')takeAnswer(m)}
+const allIn=()=>players.length>0&&players.filter(live).length>0&&players.filter(live).every(x=>x.ans!=null);
 
 /* ---------- what phones see (never the answer before the reveal) ---------- */
 let ver=Date.now()%1e9,lastJson='',lastPost=0;
-function snapshot(){const s={app:'quickfire',url:info&&info.url,phase:G.phase,n:qi+1,total:deck.length,paused:paused?1:0,
-  players:players.map(p=>({dev:p.dev,name:p.name,col:p.col,score:p.score,rank:rankOf(p),in:p.ans!=null?1:0,ok:G.phase==='reveal'||G.phase==='final'?p.ok:null,pick:G.phase==='reveal'?p.ans:null}))};
-  if(cur&&(G.phase==='ask'||G.phase==='reveal'||G.phase==='ready')){s.q={subj:CATS[cur.q.c].name,col:CATS[cur.q.c].col,lvl:['','Easy','Medium','Hard'][cur.q.d]||'',tf:cur.q.t==='tf'?1:0};
-    if(G.phase!=='ready'){s.q.text=cur.q.t==='tf'?'True or false: '+cur.q.q:cur.q.q;s.q.opts=cur.opts}
-    if(G.phase==='ask'){s.open=1;s.left=clockAt?Math.max(0,Math.ceil((deadline-now())/1000)):null;s.secs=P.secs}
-    if(G.phase==='reveal'){s.right=cur.right;s.answer=cur.q.a;s.fact=cur.q.f}}
+function snapshot(){const ph=G.phase,rk=ranked();
+  const s={app:'quickfire',url:info&&info.url,room,phase:ph,n:cur&&!cur.practice?qi+1:0,total:deck.length,round:G.round||0,rounds:ROUNDS,dbl:G.dbl?1:0,
+    practice:cur&&cur.practice&&['ready','ask','votes','reveal'].includes(ph)?1:0,paused:paused?1:0,
+    players:players.map(p=>{const o={dev:p.dev,name:p.name,col:p.col,score:p.score,rank:rk.indexOf(p)+1,in:p.ans!=null&&(ph==='ask'||ph==='votes')?1:0};
+      if(ph==='ask')o.aid=p.aid;                                  // lets each phone see its own answer was received
+      if(ph==='reveal'){o.ok=p.ok;o.pick=p.ans;o.gain=p.gain}
+      if(ph==='standings'||ph==='final')o.move=p.move;
+      return o})};
+  if(cur&&['ready','ask','votes','reveal'].includes(ph)){const c=catOf(cur.q);s.qk=cur.qk;s.q={subj:c.name,col:c.col,lvl:['','Easy','Medium','Hard'][cur.q.d]||'',tf:cur.q.t==='tf'?1:0};
+    if(ph!=='ready'){s.q.text=cur.q.t==='tf'?'True or false: '+cur.q.q:cur.q.q;s.q.opts=cur.opts}
+    if(ph==='ask'){s.open=G.open?1:0;s.left=G.open?Math.max(0,Math.ceil((deadline-now())/1000)):null;s.secs=cur.secs}
+    if(ph==='reveal'){s.right=cur.right;s.answer=cur.opts[cur.right]}}
+  if(ph==='podium'||ph==='final'){s.shown=G.shown||0;s.top=Math.min(3,players.length)}
   return s}
 async function tick(){
   try{const s=snapshot(),j=JSON.stringify(s);
     if(j!==lastJson||!online||Date.now()-lastPost>3000){if(j!==lastJson)ver++;lastJson=j;s.v=ver;
       const r=await fetch('/api/state?v='+ver,{method:'POST',body:JSON.stringify(s),headers:{'Content-Type':'text/plain'}});if(!r.ok)throw 0;lastPost=Date.now()}
-    const r=await fetch('/api/inbox',{cache:'no-store'});if(r.ok){const d=await r.json();const was=JSON.stringify(seen);seen=d.seen||{};
+    const r=await fetch('/api/inbox',{cache:'no-store'});if(r.ok){const d=await r.json();const liveKey=o=>Object.keys(o).filter(k=>o[k]<8000).sort().join();const was=liveKey(seen);seen=d.seen||{};
       for(const raw of d.acts||[])try{handle(typeof raw==='string'?JSON.parse(raw):raw)}catch(e){console.error(e)}
-      if(G.phase==='lobby'&&JSON.stringify(Object.keys(seen).filter(k=>seen[k]<8000).sort())!==JSON.stringify(Object.keys(JSON.parse(was)).filter(k=>JSON.parse(was)[k]<8000).sort()))render()}
+      if(G.phase==='lobby'&&liveKey(seen)!==was)render()}
     online=true}catch(e){online=false}
   setTimeout(tick,online?(G.phase==='ask'?120:220):2000)}
 
 /* ---------- rendering ---------- */
 const qrSvg=url=>{try{const q=qrcode(0,'M');q.addData(url);q.make();return q.createSvgTag({cellSize:4,margin:0,scalable:true})}catch(e){return ''}};
 function seg(name,vals,curV){return `<div class="seg" role="group" aria-label="${name}">${vals.map(([v,l])=>`<button type="button" data-set="${name}" data-v="${v}" aria-pressed="${String(curV)===String(v)}">${l}</button>`).join('')}</div>`}
-function renderLobby(){const st=$('stage');$('main').className='solo';$('side').hidden=true;$('qn').textContent='';
-  const url=info&&info.url;
-  st.innerHTML=`<div class="lobby"><div class="qrbox">${url?qrSvg(url)+`<div class="u">${esc(url.replace(/^http:\/\//,''))}</div><p>Same Wi-Fi as this laptop, then scan with the phone camera</p>`:'<p style="max-width:300px">No Wi-Fi address found on this laptop, so phones can’t join yet. Connect to Wi-Fi and reload.</p>'}</div>
-   <div class="lob"><h2>Quick-Fire Round</h2><p class="hint" style="font-size:20px">Everyone answers the same question on their phone. One point per right answer, and the fastest right answers break a tie.</p>
-   <div class="joined" id="joined">${players.length?players.map(p=>`<span class="pj ${live(p)?'':'away'}" style="--pc:${p.col}">${esc(p.name)}<button type="button" data-kick="${esc(p.dev)}" aria-label="Remove ${esc(p.name)}">✕</button></span>`).join(''):'<span class="empty">Waiting for players to join…</span>'}</div>
-   <div class="opts-set">
-     <label>Questions</label>${seg('count',[[5,'5'],[10,'10'],[15,'15'],[20,'20']],P.count)}
-     <label>Timer</label>${seg('secs',[[10,'10 s'],[20,'20 s'],[30,'30 s']],P.secs)}
+const mark=j=>`<span class="mk ${LET[j]}" style="--mc:${MARKC[j]}" aria-label="${LET[j]}">${LET[j]}</span>`;
+/* "192 · 168 · 1 · 23 : 8777" */
+function addrChunks(url){const m=/^https?:\/\/([\d.]+)(?::(\d+))?/.exec(url||'');if(!m)return '';
+  return m[1].split('.').map(esc).join('<i>·</i>')+(m[2]?`<i>:</i>${esc(m[2])}`:'')}
+let setOpen=false;
+function renderLobby(){const st=$('stage');$('main').className='solo';$('side').hidden=true;$('qn').textContent='';st.dataset.qk='';
+  if(!LOCAL){st.innerHTML=`<div class="center"><div class="err">The Quick-Fire Round needs the phone server. Close this, then double-click <b>Play The Grand Quiz.bat</b> in the game folder and press <b>Quick-Fire</b>.</div></div>`;return}
+  const url=info&&info.url,n=players.length;
+  st.innerHTML=`<div class="lobby"><div class="qrbox">${url?qrSvg(url)+`<p>Scan with your phone camera</p>`:'<p style="max-width:300px">No Wi-Fi address found on this laptop, so phones can’t join yet. Connect to Wi-Fi and reload.</p>'}</div>
+   <div class="lob"><h2>Join the show!</h2>
+   ${url?`<div class="addr"><span class="lab">Same Wi-Fi, then scan, or type this into the phone’s browser</span><span class="ip">${addrChunks(url)}</span></div>
+   <div class="word" aria-label="Room word ${room}">${room.split('').map(c=>`<b>${c}</b>`).join('')}<span>Room word: add <b style="all:unset;color:var(--gold);font-weight:800">/${room}</b> after the address</span></div>`:''}
+   <div class="joined" id="joined">${n?players.map(p=>`<span class="pj ${live(p)?'':'away'}" style="--pc:${p.col}">${esc(p.name)}<button type="button" data-kick="${esc(p.dev)}" aria-label="Remove ${esc(p.name)}">✕</button></span>`).join(''):'<span class="empty">Waiting for phones to join…</span>'}</div>
+   <button class="go" id="startBtn" type="button" ${n?'':'disabled'}>${n?`Everyone in? Start the show`:'Start the show'}</button>
+   <details class="opts-set" ${setOpen?'open':''}><summary>Show settings · ${P.count} questions · ${P.secs} s</summary><div class="setg">
+     <label>Questions</label>${seg('count',SIZES.map(v=>[v,`${v} (${roundsOf(v).join('+')})`]),P.count)}
+     <label>Clock</label>${seg('secs',[[10,'10 s'],[20,'20 s'],[30,'30 s']],P.secs)}
      <label>Level</label>${seg('level',[['easy','Easy (kids)'],['mix','Mixed'],['hard','Hard']],P.level)}
+     <label>Practice</label>${seg('practice',[['true','On'],['false','Off']],P.practice)}
      <label>Subjects</label><div class="seg" role="group" aria-label="Subjects">${CATS.map(c=>`<button type="button" class="cat" style="--cc:${c.col}" data-cat="${c.k}" aria-pressed="${P.cats.includes(c.k)}">${esc(c.name)}</button>`).join('')}</div>
-   </div>
-   <button class="go" id="startBtn" type="button" ${players.length?'':'disabled'}>${players.length?`Start · ${players.length} player${players.length>1?'s':''}`:'Start'}</button>
-   ${LOCAL&&!info?'<p class="hint">Connecting to the phone server…</p>':''}</div></div>`;
-  if(!LOCAL)st.innerHTML=`<div class="center"><div class="err">The Quick-Fire Round needs the phone server. Close this, then double-click <b>Play The Grand Quiz.bat</b> in the game folder and press <b>Quick-Fire</b>.</div></div>`}
+   </div></details>
+   ${!info?'<p class="hint">Connecting to the phone server…</p>':''}</div></div>`;
+  const d=st.querySelector('details');if(d)d.addEventListener('toggle',()=>{setOpen=d.open})}
 function renderBoard(){const b=$('board');if(!b)return;const r=ranked();
-  for(const p of r){let e=b.querySelector(`[data-dev="${CSS.escape(p.dev)}"]`);if(!e){e=document.createElement('div');e.className='row';e.dataset.dev=p.dev;e.innerHTML='<span class="rk"></span><span class="pd"></span><span class="nm"></span><span class="plus">+1</span><span class="sc"></span>';e.style.top=(r.length*54)+'px';b.appendChild(e)}
-    e.style.setProperty('--pc',p.col);e.querySelector('.rk').textContent=rankOf(p);e.querySelector('.nm').textContent=p.name;e.querySelector('.sc').textContent=p.score;
-    e.classList.toggle('got',G.phase==='reveal'&&p.ok===true);e.classList.toggle('away',!live(p));e.style.top=(r.indexOf(p)*54)+'px'}
+  for(const p of r){let e=b.querySelector(`[data-dev="${CSS.escape(p.dev)}"]`);if(!e){e=document.createElement('div');e.className='row';e.dataset.dev=p.dev;e.innerHTML='<span class="rk"></span><span class="pd"></span><span class="nm"></span><span class="plus"></span><span class="sc"></span>';e.style.transform=`translateY(${r.length*54}px)`;b.appendChild(e)}
+    e.style.setProperty('--pc',p.col);e.querySelector('.rk').textContent=r.indexOf(p)+1;e.querySelector('.nm').textContent=p.name;e.querySelector('.sc').textContent=p.score;e.querySelector('.plus').textContent='+'+(p.gain||1);
+    e.classList.toggle('got',G.phase==='reveal'&&p.gain>0);e.classList.toggle('away',!live(p));e.style.transform=`translateY(${r.indexOf(p)*54}px)`}
   b.querySelectorAll('.row').forEach(e=>{if(!players.some(p=>p.dev===e.dataset.dev))e.remove()})}
+function qLabel(){if(!cur)return '';if(cur.practice)return 'Practice question';return `Round ${G.round} of ${ROUNDS} · Question ${qi+1} of ${deck.length}`}
+function setQn(){$('qn').innerHTML=esc(qLabel())+(G.dbl&&!(cur&&cur.practice)?'<span class="dbl">Double points</span>':'')}
 function ringHtml(){return `<div class="ring" id="ring"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="44"/><circle class="fg" cx="50" cy="50" r="44" stroke-dasharray="276.5" stroke-dashoffset="0"/></svg><b></b></div>`}
-function renderQ(){const st=$('stage');$('main').className='';$('side').hidden=false;const q=cur.q,c=CATS[q.c],rev=G.phase==='reveal';
-  $('qn').textContent=`Question ${qi+1} of ${deck.length}`;
-  const counts=cur.opts.map((_,j)=>players.filter(p=>p.ans===j));
-  st.innerHTML=`<div class="card" style="--cc:${c.col}"><div class="chips"><span class="chip subj">${esc(c.name)}</span><span class="chip">${['','Easy','Medium','Hard'][q.d]||''}</span></div>
-    <p class="qt">${esc(q.t==='tf'?'True or false: '+q.q:q.q)}</p></div>
-    <div class="opts ${rev?'rev':''}">${cur.opts.map((o,j)=>`<div class="opt ${rev?(j===cur.right?'yes':'no'):''}" style="--oc:var(--o${LET[j]})"><kbd>${LET[j]}</kbd><span class="ot">${esc(o)}</span>${rev?`<span class="who">${counts[j].map(p=>`<i style="--pc:${p.col}" title="${esc(p.name)}"></i>`).join('')}</span><span class="ct">${counts[j].length}</span>`:''}</div>`).join('')}</div>
-    ${rev?`<div class="foot"><div style="flex:1"><div class="verdict">${esc(cur.verdict||'')}</div>${q.f?`<p class="fact">${esc(q.f)}</p>`:''}</div></div>`:
-    `<div class="foot"><div class="locks" id="locks"></div>${ringHtml()}</div>`}`;
-  renderLocks();renderRing();renderBoard()}
-function renderLocks(){const l=$('locks');if(!l)return;l.innerHTML=players.map(p=>`<span class="lk ${p.ans!=null?'in':''}" style="--pc:${p.col}"><i></i>${esc(p.name)}</span>`).join('')}
+/* the question screen is drawn once per question; locks, clock, vote bars and the reveal update it in place */
+function renderQ(){const st=$('stage');$('main').className='';$('side').hidden=false;const q=cur.q,c=catOf(q);setQn();
+  if(st.dataset.qk!==cur.qk||!st.querySelector('.opts')){st.dataset.qk=cur.qk;
+    st.innerHTML=`<div class="card" style="--cc:${c.col}"><div class="chips"><span class="chip subj">${esc(c.name)}</span>${cur.practice?'<span class="chip">Just for fun · no points</span>':`<span class="chip">${['','Easy','Medium','Hard'][q.d]||''}</span>`}${cur.dbl?'<span class="chip dbl">×2 points</span>':''}</div>
+      <p class="qt">${esc(q.t==='tf'?'True or false: '+q.q:q.q)}</p></div>
+      <div class="opts" id="opts">${cur.opts.map((o,j)=>`<div class="opt" data-j="${j}"><span class="fill"></span>${mark(j)}<span class="ot">${esc(o)}</span><span class="ct">0</span><span class="yesm">✓ Right answer</span></div>`).join('')}</div>
+      <div class="foot" id="foot"><div class="locks" id="locks"></div>${ringHtml()}</div>`}
+  const ph=G.phase,ops=$('opts'),n=Math.max(1,players.filter(p=>p.ans!=null).length);
+  ops.classList.toggle('votes',ph==='votes'||ph==='reveal');ops.classList.toggle('rev',ph==='reveal');
+  ops.querySelectorAll('.opt').forEach(e=>{const j=+e.dataset.j,k=players.filter(p=>p.ans===j).length;
+    e.querySelector('.ct').textContent=k;e.querySelector('.fill').style.transform=`scaleX(${ph==='votes'||ph==='reveal'?k/n:0})`;
+    e.classList.toggle('yes',ph==='reveal'&&j===cur.right);e.classList.toggle('no',ph==='reveal'&&j!==cur.right)});
+  const foot=$('foot');
+  if(ph==='ask'){if(!$('locks'))foot.innerHTML=`<div class="locks" id="locks"></div>${ringHtml()}`;renderLocks();renderRing()}
+  else if(ph==='votes'){foot.innerHTML=`<p class="verdict">Time’s up! Here’s how the room voted…</p>`}
+  else if(ph==='reveal'){const showFact=cur.fact;foot.innerHTML=`<div><p class="verdict">${esc(cur.verdict||'')}</p>${showFact?`<p class="fact">${esc(cur.q.f)}</p>`:''}</div>`}
+  renderBoard()}
+function renderAsk(){if(G.phase==='ask'&&$('locks'))renderLocks();renderBoard()}
+function renderLocks(){const l=$('locks');if(!l)return;
+  for(const p of players){let e=l.querySelector(`[data-dev="${CSS.escape(p.dev)}"]`);if(!e){e=document.createElement('span');e.className='lk';e.dataset.dev=p.dev;e.innerHTML='<i></i><span></span>';l.appendChild(e)}
+    e.style.setProperty('--pc',p.col);e.lastChild.textContent=p.name;e.classList.toggle('in',p.ans!=null)}
+  l.querySelectorAll('.lk').forEach(e=>{if(!players.some(p=>p.dev===e.dataset.dev))e.remove()})}
 function renderRing(){const r=$('ring');if(!r)return;const b=r.querySelector('b'),fg=r.querySelector('.fg');
-  if(!clockAt){r.classList.add('wait');b.textContent='listen';fg.style.strokeDashoffset=0;return}
-  r.classList.remove('wait');const left=Math.max(0,deadline-now()),secs=Math.ceil(left/1000);b.textContent=secs;fg.style.strokeDashoffset=276.5*(1-left/(P.secs*1000));r.classList.toggle('hurry',secs<=5)}
-function renderReady(){const st=$('stage');$('main').className='';$('side').hidden=false;const c=CATS[cur.q.c];$('qn').textContent=`Question ${qi+1} of ${deck.length}`;
-  st.innerHTML=`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="sub">Question ${qi+1} of ${deck.length}${qi===deck.length-1?' · the last one!':''}</p><p class="huge" style="color:${c.col};text-shadow:0 0 30px ${c.col}">${esc(c.name)}</p></div>`;renderBoard()}
-function renderIntro(){const st=$('stage');$('main').className='';$('side').hidden=false;
-  st.innerHTML=`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="huge">Quick-Fire Round!</p><p class="sub">${players.length} player${players.length>1?'s':''} · ${deck.length} questions · one point each</p></div>`;renderBoard()}
-function renderFinal(){const st=$('stage');$('main').className='';$('side').hidden=false;$('qn').textContent='Final scores';const r=ranked();
-  const top=r.slice(0,3),order=[top[1],top[0],top[2]].filter(Boolean),h={0:220,1:160,2:120};
-  st.innerHTML=`<div class="center"><p class="huge">${r[0]?esc(r[0].name)+' wins!':'Game over'}</p>
-    <div class="podium">${order.map(p=>{const i=r.indexOf(p);return `<div class="pod" style="--pc:${p.col}"><span class="nm">${esc(p.name)}</span><span class="pts">${p.score} point${p.score===1?'':'s'}</span><div class="blk" style="height:${h[i]}px;animation-delay:${(2-i)*.35}s">${i+1}</div></div>`}).join('')}</div>
-    <p class="sub">${deck.length} questions${G.tie?' · tie on points, settled by speed':''}</p>
-    <div style="display:flex;gap:14px"><button class="go" id="againBtn" type="button">Play again</button><button class="go" id="lobbyBtn" type="button" style="background:#33283f;color:var(--ink);box-shadow:0 5px 0 #1d1424">Change players</button></div></div>`;
-  renderBoard();const b=$('againBtn');if(b)b.focus()}
+  if(!G.open){r.classList.add('wait');b.textContent=clockAt?'time!':'listen…';fg.style.strokeDashoffset=clockAt?276.5:0;return}
+  r.classList.remove('wait');const left=Math.max(0,deadline-now()),secs=Math.ceil(left/1000);b.textContent=secs;fg.style.strokeDashoffset=276.5*(1-left/allowed());r.classList.toggle('hurry',secs<=5)}
+function renderReady(){const st=$('stage');$('main').className='';$('side').hidden=false;st.dataset.qk='';const c=catOf(cur.q);setQn();
+  st.innerHTML=`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="sub">${cur.practice?'Practice question · just for fun':`Question ${qi+1} of ${deck.length}${qi===deck.length-1?' · the last one!':''}`}</p><p class="huge" style="color:${c.col};text-shadow:0 0 30px ${c.col}">${esc(c.name)}</p>${cur.dbl?'<p class="sub" style="color:var(--gold)">Double points!</p>':''}</div>`;renderBoard()}
+function renderIntro(){const st=$('stage');$('main').className='';$('side').hidden=false;st.dataset.qk='';$('qn').textContent='';
+  st.innerHTML=`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="huge">Quick-Fire Round!</p><p class="sub">${players.length} player${players.length>1?'s':''} · ${deck.length} questions in ${ROUNDS} rounds · final round counts double</p></div>`;renderBoard()}
+function renderRound(){const st=$('stage');$('main').className='';$('side').hidden=false;st.dataset.qk='';$('qn').textContent='';const fin=G.round===ROUNDS;
+  st.innerHTML=`<div class="center"><div class="bulbs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><p class="sub">Round ${G.round} of ${ROUNDS}</p><p class="huge">${fin?'Final round!':'Round '+G.round}</p>${fin?'<p class="sub" style="color:var(--gold);font-weight:800">Double points: 2 for every right answer</p>':`<p class="sub">${G.size} questions · 1 point each</p>`}</div>`;renderBoard()}
+function renderStandings(){const st=$('stage');$('main').className='solo';$('side').hidden=true;st.dataset.qk='';$('qn').textContent=`After round ${G.round} of ${ROUNDS}`;
+  const r=ranked().slice(0,5);
+  st.innerHTML=`<div class="center"><p class="huge" style="font-size:clamp(34px,6vh,84px)">Leaderboard</p><div class="stand">${r.map((p,i)=>{const m=p.move;
+      const mv=m==null?'<span class="mv eq"></span>':m>0?`<span class="mv up" aria-label="up ${m}">▲ ${m}</span>`:m<0?`<span class="mv dn" aria-label="down ${-m}">▼ ${-m}</span>`:'<span class="mv eq" aria-label="same place">–</span>';
+      return `<div class="st" style="--pc:${p.col};animation-delay:${(r.length-1-i)*.18}s"><span class="rk">${i+1}</span>${mv}<span class="nm">${esc(p.name)}</span><span class="sc">${p.score}</span></div>`}).join('')}</div>
+    ${players.length>5?`<p class="sub">…and ${players.length-5} more on their phones</p>`:''}</div>`}
+function renderPodium(){const st=$('stage');$('main').className='solo';$('side').hidden=true;st.dataset.qk='';const fin=G.phase==='final';$('qn').textContent='Final scores';const r=ranked();
+  const top=r.slice(0,3),order=[top[1],top[0],top[2]].filter(Boolean),h={0:'30vh',1:'22vh',2:'16vh'},shown=G.shown||0,topN=top.length;
+  const vis=i=>fin||i>=topN-shown;   // rank index i (0 = 1st) is revealed once 'shown' places (from the bottom) are out
+  const champ=fin||shown>=topN;
+  st.innerHTML=`<div class="center"><p class="huge">${champ&&r[0]?esc(r[0].name)+' wins!':'And the winners are…'}</p>
+    <div class="podium">${order.map(p=>{const i=r.indexOf(p);return `<div class="pod ${vis(i)?'':'hid'}" data-place="${i+1}" style="--pc:${p.col}"><span class="nm">${esc(p.name)}</span><span class="pts">${p.score} point${p.score===1?'':'s'}</span><div class="blk" style="height:${h[i]}">${i+1}</div></div>`}).join('')}</div>
+    ${fin?`<p class="sub">${deck.length} questions${G.tie?' · tie on points, settled by speed':''}</p>
+    <div style="display:flex;gap:14px"><button class="go" id="againBtn" type="button">Play again</button><button class="go alt" id="lobbyBtn" type="button">Change players</button></div>`:''}</div>`;
+  if(fin){const b=$('againBtn');if(b)b.focus()}}
 function render(){const ph=G.phase;
   $('pauseBtn').hidden=$('nextBtn').hidden=ph==='lobby'||ph==='final';$('pauseBtn').textContent=paused?'Resume':'Pause';$('paused').hidden=!paused;
   $('voiceBtn').textContent='Voice: '+(P.voice?'on':'off');
-  if(ph==='lobby')return renderLobby();if(ph==='intro')return renderIntro();if(ph==='ready')return renderReady();if(ph==='final')return renderFinal();
-  if(ph==='ask'){if(!$('locks'))renderQ();else{renderLocks();renderBoard()}return}
-  if(ph==='reveal')return renderQ()}
+  if(ph==='lobby')return renderLobby();if(ph==='intro')return renderIntro();if(ph==='round')return renderRound();if(ph==='ready')return renderReady();
+  if(ph==='standings')return renderStandings();if(ph==='podium'||ph==='final')return renderPodium();
+  if(ph==='ask'||ph==='votes'||ph==='reveal')return renderQ()}
 
 /* ---------- the show ---------- */
 let run=0;
-/* wait ms, or until Next / everyone locked in. Paused: holds until resumed. */
-function waitFor(ms,id){return new Promise(res=>{const my=run;let t=0,done=false;const fin=why=>{if(done)return;done=true;clearTimeout(t);skipWait=null;res(why)};
+/* wait ms, or until Next. Paused: holds until resumed. */
+function waitFor(ms){return new Promise(res=>{let t=0,done=false;const fin=why=>{if(done)return;done=true;clearTimeout(t);skipWait=null;res(why)};
   skipWait=fin;const arm=()=>{t=setTimeout(()=>{if(paused){arm();return}fin('time')},ms)};arm()})}
+/* wait for a promise (the question being read), a maximum time, or Next */
+function waitOr(p,ms){return new Promise(res=>{let done=false;const fin=w=>{if(done)return;done=true;clearTimeout(t);skipWait=null;res(w)};skipWait=fin;const t=setTimeout(()=>fin('max'),ms);p.then(()=>fin('read'),()=>fin('read'))})}
 async function holdIfPaused(){while(paused)await sleep(200)}
-async function show(){const my=++run;
-  G={phase:'intro'};deck=pickDeck();qi=-1;for(const p of players){p.score=0;p.time=0;p.ans=null;p.ok=null}
-  if(!deck.length){G.phase='lobby';render();alertLine('No questions match those subjects and level.');return}
-  render();await say(LINES['qf-open'],['qf-open']);if(my!==run)return;await waitFor(700);
-  for(qi=0;qi<deck.length;qi++){if(my!==run)return;await holdIfPaused();
-    const q=deck[qi],opts=optsOf(q);cur={q,opts,right:opts.indexOf(q.t==='tf'?q.a:q.a)};if(q.t==='tf')cur.right=/^t/i.test(q.a)?0:1;
-    for(const p of players){p.ans=null;p.ok=null;p.at=0}
-    G.phase='ready';clockAt=0;render();
-    const k=qi===0?'qf-first':qi===deck.length-1?'qf-last':'qf-next-'+(1+(qi%4));
-    await say(LINES[k],[k]);if(my!==run)return;await waitFor(500);
-    /* answers open as soon as the question is on screen; the clock starts once the host has read it */
-    G.phase='ask';openAt=now();clockAt=0;render();
-    const reading=say(askText(q,opts),askChain(q,opts),true);
-    const allIn=()=>players.length&&players.filter(live).every(x=>x.ans!=null);
-    await Promise.race([reading,new Promise(r=>{const i=setInterval(()=>{if(allIn()||my!==run||G.phase!=='ask'){clearInterval(i);r()}},150)})]);
+/* one crowd line on the reveal (never names: the recorded voice can't say them; names are on screen) */
+function crowdLine(got,n,counts){
+  if(cur.practice)return 'qf-practice-done';
+  const g=got.length,sorted=counts.slice().sort((a,b)=>b-a),answered=counts.reduce((a,b)=>a+b,0);
+  let k=null;
+  if(n>=2&&g===n)k=lastLine==='qf-sweep'?'qf-sweep-2':'qf-sweep';
+  else if(g===0&&n>=1)k=lastLine==='qf-nobody'?'qf-nobody-2':'qf-nobody';
+  else if(n>=4&&answered>=4&&sorted[0]===sorted[1]&&sorted[0]*2>=answered-1)k='qf-split';
+  else if(n>=3&&g===1)k='qf-only-one';
+  else if(n>=4&&g/n>=.7)k='qf-most';
+  else if(n>=4&&g/n<=.34)k='qf-few';
+  else if(g>=2)k='qf-fastest';
+  if(k===lastLine)k=null;          // never the same line twice running
+  return k}
+async function askOne(q,opt,my){
+  const opts=q.t==='tf'?['True','False']:shuffle([q.a,...q.w]);
+  cur={q,opts,right:q.t==='tf'?(/^t/i.test(q.a)?0:1):opts.indexOf(q.a),qk:(opt.practice?'p':'q'+qi)+'-'+(++qseq)+'-'+(Date.now()%1e6),practice:!!opt.practice,dbl:!!opt.dbl,secs:opt.practice?15:P.secs,allIn:false};
+  for(const p of players){p.ans=null;p.aid=null;p.el=0;p.ok=null;p.gain=0}
+  G.open=false;clockAt=0;closedAt=0;
+  G.phase='ready';render();await waitFor(W(1400));if(my!==run)return;await holdIfPaused();
+  /* the question goes up and is read aloud; the clock starts (and phones unlock) only when the reading ends */
+  G.phase='ask';render();
+  const text=askText(q,opts),words=text.split(/\s+/).length;
+  const reading=P.voice?say(text,askChain(q,opts),true):sleep(W(Math.min(4500,1200+text.length*28)));
+  await waitOr(reading,W(P.voice?Math.min(18000,3000+words*430):5000));if(my!==run)return;
+  await holdIfPaused();if(my!==run)return;
+  G.open=true;clockAt=now();deadline=clockAt+allowed();sfx('think-start');renderQ();
+  let lastS=-1,nudged=false;
+  const why=await new Promise(r=>{const i=setInterval(()=>{
+      if(my!==run||G.phase!=='ask'){clearInterval(i);r('x');return}
+      if(paused)deadline+=100;renderRing();
+      const s=Math.ceil((deadline-now())/1000);if(s!==lastS){lastS=s;if(s<=5&&s>0)sfx('tick')}
+      const lv=players.filter(live),out=lv.filter(p=>p.ans==null);
+      if(!nudged&&lv.length>=3&&out.length===1&&s>4){nudged=true;caption(LINES['qf-waiting-one'])}   // caption only: one host line per question
+      if(now()>=deadline){clearInterval(i);r('time')}
+      else if(allIn()){if(!cur.allAt)cur.allAt=now();if(now()-cur.allAt>1300){clearInterval(i);r('all')}}   // a moment to change their mind
+      else cur.allAt=0},100);
+    skipWait=w=>{clearInterval(i);r(w)}});
+  skipWait=null;if(my!==run)return;
+  G.open=false;closedAt=now();renderQ();stopVoice();
+  await sleep(700);if(my!==run)return;      // answers already on their way still count
+  /* score: 1 point per right answer, 2 in the final round; the phone's own answer time breaks ties */
+  for(const p of players){p.ok=p.ans===cur.right;p.gain=!cur.practice&&p.ok?(cur.dbl?2:1):0;p.score+=p.gain;if(p.gain)p.time+=p.el}
+  const got=players.filter(p=>p.ok),n=players.length,counts=cur.opts.map((_,j)=>players.filter(p=>p.ans===j).length);
+  /* 1: how the room voted */
+  G.phase='votes';renderQ();await waitFor(W(2000));if(my!==run)return;
+  /* 2: the right answer, then each phone shows its own result */
+  const fast=got.slice().sort((a,b)=>a.el-b.el)[0];
+  cur.verdict=cur.practice?(got.length?'That’s how it works! Your phone shows how you did.':'That’s how it works!'):!n?'':got.length===n?`Everybody got it!${fast&&n>1?` Fastest: ${fast.name}`:''}`:got.length===0?'Nobody got it!':
+    got.length===1?`Only ${got[0].name} got it!`:`${got.length} of ${n} got it · fastest: ${fast.name} (${(fast.el/1000).toFixed(1)} s)`;
+  cur.fact=!cur.practice&&!!q.f&&qi-lastFact>=factGap;if(cur.fact){lastFact=qi;factGap=factGap===2?3:2}
+  G.phase='reveal';renderQ();sfx('reveal');
+  const k=crowdLine(got,n,counts);
+  if(k){lastLine=k;await say(LINES[k],[k])}else{lastLine='';await say(`The answer is ${q.t==='tf'?q.a.toLowerCase():cur.opts[cur.right]}.`,[q.id+'-reveal'])}
+  if(my!==run)return;
+  await waitFor(W(cur.fact?5000:2400))}
+async function show(){const my=++run;paused=false;
+  deck=pickDeck();qi=-1;cur=null;lastLine='';lastFact=-9;factGap=2;
+  for(const p of players){p.score=0;p.time=0;p.ans=null;p.aid=null;p.ok=null;p.gain=0;p.move=null}
+  if(!deck.length){G={phase:'lobby'};render();caption('No questions match those subjects and level.');return}
+  G={phase:'intro'};render();await line('qf-hello');if(my!==run)return;await waitFor(W(600));if(my!==run)return;
+  if(P.practice!==false&&P.practice!=='false'){caption(LINES['qf-practice']);if(P.voice)await line('qf-practice');if(my!==run)return;
+    G={phase:'ask'};await askOne(PRACTICE,{practice:true},my);if(my!==run)return;
+    for(const p of players){p.ok=null;p.gain=0}}
+  const R=roundsOf(deck.length);let i=0;
+  for(let r=0;r<ROUNDS;r++){if(!R[r])continue;
+    const before=ranked();for(const p of players)p.prev=before.indexOf(p)+1;
+    G={phase:'round',round:r+1,dbl:r===ROUNDS-1,size:R[r]};cur=null;render();
+    if(r===ROUNDS-1){await line('qf-final-double');if(my!==run)return;await waitFor(W(700))}else await waitFor(W(1800));
     if(my!==run)return;
-    if(!allIn()){clockAt=now();deadline=clockAt+P.secs*1000;let lastS=-1;
-      const tk=setInterval(()=>{if(G.phase!=='ask'){clearInterval(tk);return}if(paused){deadline+=200;}renderRing();const s=Math.ceil((deadline-now())/1000);if(s!==lastS){lastS=s;if(s<=5&&s>0)SFX.tick()}},200);
-      const why=await new Promise(r=>{const i=setInterval(()=>{if(my!==run||G.phase!=='ask'){clearInterval(i);r('x')}else if(now()>=deadline){clearInterval(i);r('time')}else if(allIn()){clearInterval(i);setTimeout(()=>r('all'),450)}},100);skipWait=w=>{clearInterval(i);r(w)}});
-      clearInterval(tk);skipWait=null;if(my!==run)return;stopVoice();
-      if(why==='time')await say(LINES['qf-time'],['qf-time']);else if(why==='all')await say(LINES['qf-allin'],['qf-allin']);}
-    else{stopVoice();await say(LINES['qf-allin'],['qf-allin'])}
-    if(my!==run)return;
-    /* score: one point per right answer; time to lock in (from the end of the reading) breaks ties */
-    const base=clockAt||now();
-    for(const p of players){p.ok=p.ans===cur.right;if(p.ok){p.score++;p.time+=Math.max(0,p.at-base)}}
-    const got=players.filter(p=>p.ok);cur.verdict=!players.length?'':got.length===players.length?'Everybody got it!':got.length===0?'Nobody got it!':
-      got.length===1?`Only ${got[0].name} got it!`:`${got.length} of ${players.length} got it right`;
-    if(got.length){const fast=got.slice().sort((a,b)=>a.at-b.at)[0];if(got.length>1)cur.verdict+=` · fastest: ${fast.name}`}
-    G.phase='reveal';render();got.length?SFX.ding():SFX.buzz();
-    await say(`The answer is ${q.t==='tf'?q.a.toLowerCase():q.a}.`,[q.id+'-reveal']);if(my!==run)return;
-    const lk=got.length===players.length&&players.length>1?'qf-all':!got.length?'qf-none':got.length===1&&players.length>2?'qf-one':null;
-    if(lk){await say(LINES[lk],[lk]);if(my!==run)return}
-    await waitFor(q.f?5200:3000);if(my!==run)return}
+    for(let k=0;k<R[r];k++,i++){qi=i;await holdIfPaused();await askOne(deck[i],{dbl:r===ROUNDS-1},my);if(my!==run)return}
+    if(r<ROUNDS-1){const after=ranked();for(const p of players)p.move=r===0?null:p.prev-(after.indexOf(p)+1);
+      G={phase:'standings',round:r+1,dbl:false};cur=null;render();sfx('scoreboard');
+      const sk=r%2?'qf-standings-2':'qf-standings';await line(sk);if(my!==run)return;await waitFor(W(3800));if(my!==run)return}}
   used=[...new Set([...used,...deck.map(q=>q.id)])].slice(-1500);try{localStorage.setItem(USED,JSON.stringify(used))}catch(e){}
-  const r=ranked();G={phase:'final',tie:r.length>1&&r[0].score===r[1].score};cur=null;render();SFX.fan();
-  if(G.tie)await say(LINES['qf-tie'],['qf-tie']);if(my!==run)return;
-  await say(LINES['qf-win'],['qf-win']);if(my!==run)return;
-  if(r[0])await say(`${r[0].name}, with ${r[0].score} point${r[0].score===1?'':'s'}!`,[]);if(my!==run)return;
-  await say(LINES['qf-again'],['qf-again'])}
-function alertLine(t){caption(t)}
-function toLobby(){run++;stopVoice();paused=false;G={phase:'lobby'};cur=null;for(const p of players){p.score=0;p.time=0;p.ans=null;p.ok=null}render()}
+  /* podium in reverse: 3rd, 2nd, then a drumroll for 1st */
+  const r=ranked(),topN=Math.min(3,r.length);cur=null;
+  G={phase:'podium',shown:0,tie:r.length>1&&r[0].score===r[1].score};render();sfx('podium');await waitFor(W(1200));if(my!==run)return;
+  for(let place=topN;place>=1;place--){
+    if(place===1){sfx('drumroll');await line('qf-podium-1');if(my!==run)return;await waitFor(W(1600));if(my!==run)return}
+    else{await line('qf-podium-'+place);if(my!==run)return}
+    G.shown++;render();
+    if(place===1){sfx('applause-win');caption(`${r[0].name}, with ${r[0].score} point${r[0].score===1?'':'s'}!`)}
+    await waitFor(W(place===1?2600:1700));if(my!==run)return}
+  G.phase='final';render();
+  if(G.tie){await line('qf-tie');if(my!==run)return}
+  await line('h-signoff-0')}
+function toLobby(){run++;stopVoice();paused=false;G={phase:'lobby'};cur=null;for(const p of players){p.score=0;p.time=0;p.ans=null;p.aid=null;p.ok=null;p.gain=0;p.move=null}render()}
 
 /* ---------- controls ---------- */
 document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;ac();
-  if(t.dataset.set){const k=t.dataset.set;P[k]=isNaN(+t.dataset.v)?t.dataset.v:+t.dataset.v;saveP();render();const n=document.querySelector(`[data-set="${k}"][data-v="${t.dataset.v}"]`);if(n)n.focus();return}
+  if(t.dataset.set){const k=t.dataset.set,v=t.dataset.v;P[k]=v==='true'?true:v==='false'?false:isNaN(+v)?v:+v;saveP();render();const n=document.querySelector(`[data-set="${k}"][data-v="${v}"]`);if(n)n.focus();return}
   if(t.dataset.cat){const k=t.dataset.cat;let c=P.cats.includes(k)?P.cats.replace(k,''):P.cats+k;if(!c)c=k;P.cats=CATS.map(x=>x.k).filter(x=>c.includes(x)).join('');saveP();render();const n=document.querySelector(`[data-cat="${k}"]`);if(n)n.focus();return}
   if(t.dataset.kick){players=players.filter(p=>p.dev!==t.dataset.kick);render();return}
   if(t.id==='startBtn'&&players.length){show();return}
@@ -378,11 +534,12 @@ document.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('i
   if(e.key===' '&&G.phase!=='lobby'&&G.phase!=='final'){e.preventDefault();stopVoice();if(skipWait)skipWait('next')}
   else if(e.key==='p'||e.key==='P'){if(G.phase!=='lobby'&&G.phase!=='final'){paused=!paused;if(paused)stopVoice();render()}}
   else if(e.key==='v'||e.key==='V'){P.voice=!P.voice;saveP();if(!P.voice)stopVoice();render()}
-  else if(e.key==='Enter'&&G.phase==='lobby'&&players.length&&!e.target.closest('button')){show()}});
+  else if(e.key==='Enter'&&G.phase==='lobby'&&players.length&&!e.target.closest('button,summary')){show()}});
 
 render();
-if(LOCAL)fetch('/api/info',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&d.ok){info=d;render();tick()}}).catch(()=>{render()});
-window.__qf={get G(){return G},get players(){return players},get cur(){return cur},get qi(){return qi},get deck(){return deck},P,QS,show,snapshot,skip:()=>skipWait&&skipWait('next'),toLobby};
+if(LOCAL)fetch('/api/info',{cache:'no-store'}).then(r=>r.json()).then(d=>{if(d&&d.ok){info=d;if(d.room&&/^[A-Z]{4}$/.test(d.room))room=d.room;render();tick()}}).catch(()=>{render()});
+window.__qf={get G(){return G},get players(){return players},get cur(){return cur},get qi(){return qi},get deck(){return deck},get room(){return room},P,QS,LINES,show,snapshot,roundsOf,sfxLog,
+  skip:()=>skipWait&&skipWait('next'),toLobby,setFast:f=>{FAST=f}};
 })();
 </script>
 </body></html>
