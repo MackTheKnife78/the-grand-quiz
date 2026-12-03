@@ -1,0 +1,107 @@
+b-levelpick-0	Pick your level! Go hard, and win a lifeline token.
+b-levelpick-1	Easy, medium, or hard? A hard one pays a token.
+b-levelpick-2	How brave are you feeling? Hard wins a token.
+b-table-0	Let's poll the room! On three, everybody point. One. Two. Three!
+b-table-1	The table can help! Point on three. One. Two. Three!
+b-table-2	Ask the table! Everybody else, point on three. One. Two. Three!
+b-tabled-0	The votes are in! But it's your call.
+b-tabled-1	There's the table's opinion. The final answer is yours.
+b-tabled-2	The table has voted! Trust them, or trust yourself.
+b-kid-0	A special one, just for you!
+b-kid-1	You've got this one, superstar!
+b-kid-2	This one's got your name on it!
+b-kid-3	Big brain time! You can do it!
+b-closestwin-0-0	Closest guess goes to Red!
+b-closestwin-0-1	Closest guess goes to Blue!
+b-closestwin-0-2	Closest guess goes to Yellow!
+b-closestwin-0-3	Closest guess goes to Green!
+b-closestwin-0-4	Closest guess goes to Purple!
+b-closestwin-0-5	Closest guess goes to Orange!
+b-closestwin-1-0	Nearest to the answer? That's Red!
+b-closestwin-1-1	Nearest to the answer? That's Blue!
+b-closestwin-1-2	Nearest to the answer? That's Yellow!
+b-closestwin-1-3	Nearest to the answer? That's Green!
+b-closestwin-1-4	Nearest to the answer? That's Purple!
+b-closestwin-1-5	Nearest to the answer? That's Orange!
+b-closestwin-2-0	The closest guess belongs to Red!
+b-closestwin-2-1	The closest guess belongs to Blue!
+b-closestwin-2-2	The closest guess belongs to Yellow!
+b-closestwin-2-3	The closest guess belongs to Green!
+b-closestwin-2-4	The closest guess belongs to Purple!
+b-closestwin-2-5	The closest guess belongs to Orange!
+b-closestwin_g-0	Closest guess wins it!
+b-closestwin_g-1	Nearest to the answer! Well guessed!
+b-closestwin_g-2	That's the closest guess! Lovely estimating!
+b-list-0	Twenty seconds on the clock. Go!
+b-list-1	Name all you can in twenty seconds. Go!
+b-list-2	Twenty seconds, starting now. Go!
+b-list40-0	Forty seconds. Nice and easy. Go!
+b-list40-1	You've got forty seconds. Go!
+b-list40-2	Forty seconds on the clock. Take a breath. Go!
+b-wagerlost-0	The wager didn't pay. One badge goes back in the box.
+b-wagerlost-1	Bold bet! This time, the house keeps a badge.
+b-wagerlost-2	Ooh, the wager is lost. That badge comes off.
+b-up-0-0	Next up, it's Red!
+b-up-0-1	Next up, it's Blue!
+b-up-0-2	Next up, it's Yellow!
+b-up-0-3	Next up, it's Green!
+b-up-0-4	Next up, it's Purple!
+b-up-0-5	Next up, it's Orange!
+b-up-1-0	Roll 'em, Red!
+b-up-1-1	Roll 'em, Blue!
+b-up-1-2	Roll 'em, Yellow!
+b-up-1-3	Roll 'em, Green!
+b-up-1-4	Roll 'em, Purple!
+b-up-1-5	Roll 'em, Orange!
+b-up-2-0	Lights on you, Red!
+b-up-2-1	Lights on you, Blue!
+b-up-2-2	Lights on you, Yellow!
+b-up-2-3	Lights on you, Green!
+b-up-2-4	Lights on you, Purple!
+b-up-2-5	Lights on you, Orange!
+b-up-3-0	The die is waiting, Red!
+b-up-3-1	The die is waiting, Blue!
+b-up-3-2	The die is waiting, Yellow!
+b-up-3-3	The die is waiting, Green!
+b-up-3-4	The die is waiting, Purple!
+b-up-3-5	The die is waiting, Orange!
+b-up-4-0	Let's go, Red!
+b-up-4-1	Let's go, Blue!
+b-up-4-2	Let's go, Yellow!
+b-up-4-3	Let's go, Green!
+b-up-4-4	Let's go, Purple!
+b-up-4-5	Let's go, Orange!
+b-up-5-0	Your move, Red!
+b-up-5-1	Your move, Blue!
+b-up-5-2	Your move, Yellow!
+b-up-5-3	Your move, Green!
+b-up-5-4	Your move, Purple!
+b-up-5-5	Your move, Orange!
+b-up_g-0	Next contestant, you're up!
+b-up_g-1	Roll 'em!
+b-up_g-2	Lights on you!
+b-up_g-3	The die is waiting!
+b-up_g-4	Let's go, next player!
+b-up_g-5	Your move!
+b-hard-0	Ooh, a toughie.
+b-hard-1	Hard one! Deep breath.
+b-hard-2	This one is a brain-bender.
+b-hard-3	Hard one. I'd need a hint!
+b-wrong-0	I only know it from my card!
+b-wrong-1	Sneaky question! I'll have words with it.
+b-wrong-2	Who wrote that question? Oh right. Me.
+b-wrong-3	I'd have said that too. Honest!
+b-wrong-4	That one fooled me at rehearsal too.
+b-wrong-5	Not it! That question wore a disguise.
+b-wrong-6	Even my bow tie got that wrong.
+b-wrong-7	That question is just showing off.
+b-finalhelp-0	Final Round! Anyone two badges behind gets a lifeline token and a nudge. Never count anybody out!
+b-coach_roll-0	Pick a glowing square. You can go either way!
+b-coach_badge-0	A star square! Get it right to win a badge.
+b-coach_question-0	Answer right, and you roll again!
+b-coach_steal-0	A miss can be stolen! Steal it, and win a token.
+b-coach_hc-0	Host's Choice! A surprise question from any subject.
+b-coach_wager-0	Wager a badge for an easier question, or play it safe.
+b-coach_table-0	Everyone else points. The final answer is still yours.
+b-coach_token-0	Tokens buy lifelines: fifty-fifty, a swap, or ask the table!
+b-coach_list-0	Name as many as you can, out loud!
