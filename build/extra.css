@@ -18,7 +18,7 @@
 .tf{display:grid;grid-template-columns:1fr 1fr;gap:10px}.tf .opt{justify-content:center;font-size:18px}
 .clues{margin:0 0 12px;padding:0;list-style:none;counter-reset:c}
 .clues li{counter-increment:c;padding:8px 12px 8px 42px;position:relative;border-radius:12px;background:color-mix(in srgb,var(--c) 12%,transparent);margin:6px 0;font-weight:700}
-.clues li::before{content:counter(c);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-size:13px}
+.clues li::before{content:counter(c);position:absolute;left:10px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--ct,var(--c));color:#fff;display:grid;place-items:center;font-size:13px}
 .guess{display:grid;gap:8px;margin:8px 0}
 .guess label{display:flex;align-items:center;gap:10px;font-weight:700}
 .guess input{width:9em;font:700 16px Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;min-height:44px;padding:0 10px;border-radius:12px;border:2px solid var(--line);background:transparent;color:var(--ink)}
@@ -49,7 +49,7 @@
 .rcp small{font-weight:700;opacity:.65}
 @keyframes rcIn{from{opacity:0;transform:translateY(24px) scale(.8)}}
 .opt.tv{position:relative}
-.tcount{margin-left:auto;min-width:28px;height:28px;border-radius:99px;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800}
+.tcount{margin-left:auto;min-width:28px;height:28px;border-radius:99px;background:var(--ct,var(--c));color:#fff;display:grid;place-items:center;font-weight:800}
 .tcount:empty{visibility:hidden}
 .tnote{margin:0 0 8px}
 .tchart{display:grid;gap:6px;margin:0 0 12px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--c) 10%,transparent)}
@@ -70,7 +70,7 @@
 
 /* round 3: rivals choose, number line */
 .oppick{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:12px}
-.oppk{min-height:58px;border-radius:16px;background:var(--c);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
+.oppk{min-height:58px;border-radius:16px;background:var(--ct,var(--c));color:#fff;display:flex;align-items:center;justify-content:center;gap:8px}
 .oppk .ic{width:24px;height:24px}
 .nl{position:relative;height:96px;margin:8px 10px 4px}
 .nltrack{position:absolute;left:0;right:0;top:48px;height:4px;border-radius:4px;background:var(--line)}
@@ -79,7 +79,7 @@
 .nldot span{position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 11px Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;top:calc(26px + var(--row)*14px)}
 .nldot.best i{box-shadow:0 0 0 4px #ffb703,0 0 14px #ffb703}
 .nlans{position:absolute;left:var(--x);top:0;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;animation:nlDrop .5s cubic-bezier(.3,1.5,.5,1) .8s both}
-.nlans b{font:700 14px Fredoka,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--c);color:#fff;padding:1px 8px;border-radius:99px}
+.nlans b{font:700 14px Fredoka,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;background:var(--ct,var(--c));color:#fff;padding:1px 8px;border-radius:99px}
 .nlans i{width:3px;height:30px;background:var(--c)}
 @keyframes nlIn{from{left:50%;opacity:0;transform:translateX(-50%) scale(.3)}}
 @keyframes nlDrop{from{opacity:0;transform:translate(-50%,-30px) scale(1.8)}}
@@ -197,3 +197,46 @@ body.gq-big .stats th{font-size:15px;opacity:.85}
 body.gq-big .nldot span{font-size:15px;top:calc(26px + var(--row)*20px)}
 body.gq-big .nl{height:112px}
 body.gq-big .nlans b{font-size:17px}
+
+/* ===== board lane r6 ===== */
+/* coach tip bubble: first time something happens, Jack's one-line tip also shows here (top centre, never takes clicks) */
+#coach{position:fixed;left:50%;top:clamp(56px,9vh,96px);z-index:47;transform:translateX(-50%);display:none;align-items:center;gap:10px;max-width:min(680px,calc(100vw - 24px));padding:10px 18px 10px 10px;border-radius:999px;
+ background:#fff3d6;color:#2b1b27;font:800 18px/1.25 Nunito,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;box-shadow:0 0 0 3px #ffc83a,0 12px 30px rgba(0,0,0,.45);pointer-events:none}
+#coach.on{display:flex}
+#coach b{flex:none;font:700 15px/1 Fredoka,Nunito,system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase;background:#9a6800;color:#fff;padding:6px 10px;border-radius:999px}
+@media(prefers-reduced-motion:no-preference){#coach.on{animation:coachIn .35s cubic-bezier(.2,1.4,.4,1)}}
+@keyframes coachIn{from{opacity:0;transform:translate(-50%,-10px) scale(.92)}}
+body.gq-big #coach{font-size:22px}
+@media(max-width:600px){#coach{font-size:15px;border-radius:18px}}
+
+/* TV mode readability floor: anything players read is ~26px or more at 1080p (font size x the zoom fx.css applies),
+   warm cream cards instead of bright white, and the strip, gear and caption inside a ~5% safe frame (some TVs crop the edges) */
+body.gq-tv{--paper:light-dark(#f6ead3,#2a2034);--line:light-dark(#e6d2b4,#41354c);--muted:light-dark(#6a5662,#b9a9b6)}
+body.gq-tv .die{background:linear-gradient(160deg,#fbf2df,#f1e2c4)}
+body.gq-tv .qh{flex-wrap:wrap;row-gap:6px}
+body.gq-tv .qh .tag{font-size:18px;white-space:normal;margin-left:auto}           /* x1.45 = 26px */
+body.gq-tv #qcard .note,body.gq-tv #qcard .fact,body.gq-tv #qcard .lifes .btn,body.gq-tv #qcard .tbar{font-size:18px}
+body.gq-tv .opt .who{font-size:18px}
+body.gq-tv .nl{height:150px}
+body.gq-tv .nldot span{font-size:18px;top:calc(28px + var(--row)*26px)}
+body.gq-tv .nlans b{font-size:18px}
+body.gq-tv .rc-k{font-size:19px;opacity:.9}                                       /* x1.4 = 26.6px */
+body.gq-tv .rcp small{font-size:19px}
+body.gq-tv .stats{font-size:19px}body.gq-tv .stats th{font-size:19px;opacity:.85}
+body.gq-tv .aw small,body.gq-tv .aw span{font-size:19px}body.gq-tv .aw b{font-size:20px}
+body.gq-tv #qstrip .qs{font-size:20px}                                            /* x1.35 = 27px */
+body.gq-tv .cap p{font-size:19px}body.gq-tv .cap p b{font-size:16px}
+body.gq-tv .panel .quick,body.gq-tv .panel .rules,body.gq-tv .legend,body.gq-tv .pl b{font-size:19px}
+body.gq-tv .status,body.gq-tv .dir{font-size:18px}                                /* hub x1.5 */
+body.gq-tv #fx-banner .bn small{font-size:26px}
+body.gq-tv #coach{font-size:28px;top:calc(5vh + 70px)}body.gq-tv #coach b{font-size:22px}
+/* safe frame: zoom scales these offsets too, so they are divided back out */
+body.gq-tv #qstrip{top:calc(5vh / 1.35)}
+body.gq-tv .cap{bottom:calc(5vh / 1.4);max-width:calc(90vw / 1.4)}
+body.gq-tv #fx-gear{left:calc(5vw / 1.35);bottom:calc(5vh / 1.35)}
+body.gq-tv:has(#cap.on) #fx-gear{bottom:calc((5vh + var(--caph,96px) + 10px) / 1.35)}
+body.gq-tv #fx-toast{top:5vh}
+body.gq-tv:has(#qov.on) #qov{--strip:calc(5vh + 58px)}
+body.gq-tv #qov{padding-bottom:calc(var(--caph) + 5vh)}
+body.gq-tv #qov #qcard{max-height:calc((100dvh - 48px - 5vh - var(--caph)) / 1.45)}
+body.gq-tv:has(#qstrip:not(:empty)) #qov #qcard{max-height:calc((100dvh - 48px - 5vh - var(--caph) - var(--strip)) / 1.45)}
