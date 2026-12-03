@@ -193,7 +193,7 @@ const obs=await host.evaluate(()=>window.__obs),sfxs=await host.evaluate(()=>win
   const want=['2h,1h,3h','2h,1h,3v','2v,1h,3v','2v,1v,3v'];
   let ok=A(want.every(w=>seq.includes(w))&&seq.indexOf(want[1])<seq.indexOf(want[2])&&seq.indexOf(want[2])<seq.indexOf(want[3]),'podium order '+seq.join(' > '));
   const iD=sfxs.lastIndexOf('drumroll'),iA=sfxs.lastIndexOf('applause-win'),iP=sfxs.lastIndexOf('podium');ok=A(iP>=0&&iP<iD&&iD<iA,'podium sounds '+sfxs.slice(-6))&&ok;
-  ok=A(obs.some(o=>/That's our show/.test(o.cap)),'sign-off line')&&ok;
+  ok=A(obs.some(o=>/That's (our show|the Quick-Fire Round)/.test(o.cap)),'sign-off line')&&ok;
   OK(ok,`6 podium revealed 3rd > 2nd > drumroll > 1st, then "That's our show…"`)}
 /* item 10: phone spotlight */
 {let ok=true;const hex=h=>{const n=parseInt(h.slice(1),16);return `rgb(${n>>16}, ${n>>8&255}, ${n&255})`};

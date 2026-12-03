@@ -432,3 +432,5 @@ body.gq-qopen #art-stage .art-l,body.gq-qopen .art-glint,body.gq-qopen .art-marq
 body.gq-qopen .art-b{animation:none;opacity:.85}
 body.art-chase .art-b{animation-duration:.3s}
 @media(prefers-reduced-motion:reduce){#art-stage{transition:none}}
+/* fit the whole board above the host caption on laptop and desktop screens (the bottom row used to sit under it until you scrolled) */
+@media (min-width:900px) and (orientation:landscape){body.capon:not(.gq-tv) .board{max-width:min(1100px,calc(100vh - 160px - var(--caph,96px)),calc(100dvh - 160px - var(--caph,96px)))}}
