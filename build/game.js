@@ -14,6 +14,11 @@ const CATS=[
 {k:'A',name:'Arts & Letters',say:'Arts and Letters',col:'#8752cf',ic:'quill'},
 {k:'S',name:'Science & Nature',say:'Science and Nature',col:'#24944f',ic:'atom'},
 {k:'P',name:'Sports & Games',say:'Sports and Games',col:'#e8701d',ic:'ball'}];
+/* text-safe subject colours: white text on bright gold/orange is only ~3:1, so headers, tags and buttons with white text use these darker
+   versions (white on #9a6800 = 4.8:1, on #c25410 = 4.6:1); tiles, lights and icons keep the bright ones. CSS: var(--ct,var(--c)). */
+const TXTCOL={'#c88a07':'#9a6800','#e8701d':'#c25410'};
+const tcol=c=>TXTCOL[c]||c;
+function cardCol(col){const q=$('qcard');q.style.setProperty('--c',col);q.style.setProperty('--ct',tcol(col))}
 const PCOLS=['#ff4d5a','#2ab0ff','#ffd02e','#6fe07a','#c38bff','#ff9d1a'];
 const PCNAME=['Red','Blue','Yellow','Green','Purple','Orange'];
 const DIFF={1:'Easy',2:'Medium',3:'Hard'};
@@ -141,22 +146,83 @@ const L={
 };
 // Show open: true = always the fixed L.opener; false = a random L.intro line (old behaviour)
 const FIXED_OPENER=true;
+/* ---------- studio round (board lane): more lines, coach tips, Final Round help ----------
+   LB: lines added after the first recordings. They are appended to the L pools at startup, and their clip keys are
+   b-<pool>-<i> (i counts from 0 inside LB) so existing h-<pool>-<n> recordings keep matching their text.
+   The text of every LB line is listed in laptop/data/lines-studio.tsv for recording (same {n}/{s}/{k} suffix rules as h- keys).
+   Tone: tease the question, the host, the dice and bold choices; never the player who missed. Kid players only get cheers. */
+const LB={
+ levelpick:["Pick your level! Go hard, and win a lifeline token.","Easy, medium, or hard? A hard one pays a token.","How brave are you feeling? Hard wins a token."],
+ table:["Let's poll the room! On three, everybody point. One. Two. Three!","The table can help! Point on three. One. Two. Three!","Ask the table! Everybody else, point on three. One. Two. Three!"],
+ tabled:["The votes are in! But it's your call.","There's the table's opinion. The final answer is yours.","The table has voted! Trust them, or trust yourself."],
+ kid:["A special one, just for you!","You've got this one, superstar!","This one's got your name on it!","Big brain time! You can do it!"],
+ closestwin:["Closest guess goes to {n}!","Nearest to the answer? That's {n}!","The closest guess belongs to {n}!"],
+ closestwin_g:["Closest guess wins it!","Nearest to the answer! Well guessed!","That's the closest guess! Lovely estimating!"],
+ list:["Twenty seconds on the clock. Go!","Name all you can in twenty seconds. Go!","Twenty seconds, starting now. Go!"],
+ list40:["Forty seconds. Nice and easy. Go!","You've got forty seconds. Go!","Forty seconds on the clock. Take a breath. Go!"],
+ wagerlost:["The wager didn't pay. One {z} goes back in the box.","Bold bet! This time, the house keeps a {z}.","Ooh, the wager is lost. That {z} comes off."],
+ up:["Next up, it's {n}!","Roll 'em, {n}!","Lights on you, {n}!","The die is waiting, {n}!","Let's go, {n}!","Your move, {n}!"],
+ up_g:["Next contestant, you're up!","Roll 'em!","Lights on you!","The die is waiting!","Let's go, next player!","Your move!"],
+ hard:["Ooh, a toughie.","Hard one! Deep breath.","This one is a brain-bender.","Hard one. I'd need a hint!"],
+ wrong:["I only know it from my card!","Sneaky question! I'll have words with it.","Who wrote that question? Oh right. Me.","I'd have said that too. Honest!","That one fooled me at rehearsal too.","Not it! That question wore a disguise.","Even my bow tie got that wrong.","That question is just showing off."],
+ finalhelp:["Final Round! Anyone two {Z} behind gets a lifeline token and a nudge. Never count anybody out!"],
+ coach_roll:["Pick a glowing square. You can go either way!"],
+ coach_badge:["A star square! Get it right to win a {z}."],
+ coach_question:["Answer right, and you roll again!"],
+ coach_steal:["A miss can be stolen! Steal it, and win a token."],
+ coach_hc:["Host's Choice! A surprise question from any subject."],
+ coach_wager:["Wager a {z} for an easier question, or play it safe."],
+ coach_table:["Everyone else points. The final answer is still yours."],
+ coach_token:["Tokens buy lifelines: fifty-fifty, a swap, or ask the table!"],
+ coach_list:["Name as many as you can, out loud!"]
+};
+const LBASE={};for(const k in LB){LBASE[k]=(L[k]||[]).length;L[k]=(L[k]||[]).concat(LB[k])}
+/* lines retired from rotation (kept in L so h- clip indices never shift): the plainest "good try" wrong-answer lines */
+const RETIRED={wrong:[3,4,6,9,11,12,15]};
+/* pools whose LB lines tease (never drawn for kid players) */
+const CHEEKY={wrong:1};
+const clipKey=(k,idx)=>LBASE[k]!=null&&idx>=LBASE[k]?`b-${k}-${idx-LBASE[k]}`:`h-${k}-${idx}`;
+const live=(k,i,kid)=>!(RETIRED[k]&&RETIRED[k].includes(i))&&!(kid&&CHEEKY[k]&&LBASE[k]!=null&&i>=LBASE[k]);
+/* recently heard lines, kept across games on this laptop, so a new game night starts with lines not heard lately */
+const HEARDK='grandquiz-heard';
+let heard={};try{heard=JSON.parse(localStorage.getItem(HEARDK)||'{}')||{};if(typeof heard!=='object'||Array.isArray(heard))heard={}}catch(e){heard={}}
+let heardT=0;const saveHeard=()=>{clearTimeout(heardT);heardT=setTimeout(()=>{try{localStorage.setItem(HEARDK,JSON.stringify(heard))}catch(e){}},400)};
+function remember(k,idx){const n=L[k].length;if(n<2)return;const r=(Array.isArray(heard[k])?heard[k]:[]).filter(i=>i!==idx&&Number.isInteger(i)&&i<n);r.push(idx);heard[k]=r.slice(-Math.max(1,Math.floor(n*.6)));saveHeard()}
+/* a fresh shuffle bag: lines heard recently (this or an earlier game) go to the bottom, the most recent last of all */
+function freshBag(k){const r=Array.isArray(heard[k])?heard[k]:[];const all=shuffle(L[k].map((_,i)=>i).filter(i=>live(k,i)));
+  const old=all.filter(i=>!r.includes(i)),rec=r.filter(i=>all.includes(i)).reverse();return rec.concat(old)} /* pop() takes from the end */
 const bags={};
 const FIXED_PH={g:GAME,h:NM.host,z:NM.one,Z:NM.many}; // fixed placeholders (keys are case-sensitive)
 const fill=(t,v={})=>t.replace(/\{(\w)\}/g,(_,x)=>FIXED_PH[x]??v[x]??'');
-function line(k,v={}){const pool=L[k];if(!bags[k]||!bags[k].length)bags[k]=shuffle(pool.map((_,i)=>i));const idx=bags[k].pop(),t=pool[idx];
+function line(k,v={}){const pool=L[k];let idx;
+  if(v.kid&&CHEEKY[k]){const ok=pool.map((_,i)=>i).filter(i=>live(k,i,true)&&i!==bags[k+'#kid']);idx=pickOne(ok);bags[k+'#kid']=idx}
+  else{if(!bags[k]||!bags[k].length)bags[k]=freshBag(k);idx=bags[k].pop()}
+  remember(k,idx);const t=pool[idx];
   const out=new String(fill(t,v));
-  let key=`h-${k}-${idx}`,ok=true;
+  let key=clipKey(k,idx),ok=true;
   if(/\{n\}/.test(t)){const ci=PCNAME.indexOf(v.n);if(ci<0)ok=false;else key+='-'+ci}
   if(/\{s\}/.test(t)){key+='-'+CATS.findIndex(c=>c.say===v.s)}
   if(/\{k\}/.test(t)){if(v.k>6)ok=false;else key+='-'+v.k}
   out.clip=ok?key:null;out.k=k;
   // Custom names have no recorded clip: with the clip backend, speak the name-free variant and keep the name in the caption only.
   if(!ok&&L[k+'_g']&&backend()==='clips'){const gp=L[k+'_g'],gi=idx%gp.length,gt=gp[gi];
-    const g=new String(fill(gt,v));let gk=`h-${k}_g-${gi}`;
+    const g=new String(fill(gt,v));let gk=clipKey(k+'_g',gi);
     if(/\{s\}/.test(gt))gk+='-'+CATS.findIndex(c=>c.say===v.s);
     g.clip=gk;g.k=k;g.cap=String(out);return g}
   return out}
+/* Coach tips: the first time each thing happens (ever, on this laptop), Jack says a one-line tip and a TIP bubble shows it.
+   Remembered in localStorage; setup > More options > Coach tips turns them off or shows them again. */
+const COACHK='grandquiz-coach';
+const coachSeen=()=>{try{const o=JSON.parse(localStorage.getItem(COACHK)||'{}');return o&&typeof o==='object'?o:{}}catch(e){return{}}};
+let tipQ=[];
+function coach(id){if(!+F.coach||!L['coach_'+id])return false;const o=coachSeen();if(o[id])return false;o[id]=1;try{localStorage.setItem(COACHK,JSON.stringify(o))}catch(e){}
+  if(!tipQ.some(t=>t.id===id))tipQ.push({id,l:line('coach_'+id)});emit('gq:coach',{id});return true}
+let coachT=0;
+function showTip(t){let el=$('coach');if(!el){el=document.createElement('div');el.id='coach';el.setAttribute('aria-hidden','true');document.body.appendChild(el)}
+  el.innerHTML=`<b>Tip</b><span>${esc(String(t.cap||t))}</span>`;el.classList.remove('on');void el.offsetWidth;el.classList.add('on');clearTimeout(coachT);coachT=setTimeout(()=>el.classList.remove('on'),7000);
+  if(F.host==='off')announce('Tip: '+String(t.cap||t))}
+/* speak any queued tips (inside a host() chain, so they never talk over another line) */
+async function tips(){while(tipQ.length){const t=tipQ.shift();showTip(t.l);await say(t.l,{kind:'rule'})}}
 
 /* ---------- sound effects ---------- */
 let AC=null;
@@ -281,7 +347,7 @@ function draw(c,types,d){
   const id=dk.splice(j,1)[0];seen[id]=1;S.lastQ=id;return id;
 }
 /* Lifeline token award, capped at 3. Returns true (and fires the toast event) only if a token was really added. */
-function giveTok(p,why){if((p.tok||0)>=3)return false;p.tok=(p.tok||0)+1;emit('gq:token',{player:S.players.indexOf(p),why});return true}
+function giveTok(p,why){if((p.tok||0)>=3)return false;p.tok=(p.tok||0)+1;emit('gq:token',{player:S.players.indexOf(p),why});if(S.set&&S.set.extras)coach('token');return true}
 const sealCount=p=>p.seals.filter(Boolean).length;
 /* Host callbacks: at most one per turn. S.tn counts turns; S.cbAt remembers the turn a callback was used. */
 function cbOK(){if(S.cbAt===(S.tn||0))return false;S.cbAt=S.tn||0;return true}
@@ -310,11 +376,14 @@ function cleanGuess(v){let t=String(v??'').trim();if(!t)return'';
   t=t.replace(/^(about|around|roughly|approximately|approx\.?|maybe|nearly|almost|circa|ca\.|like|over|under)\s+/i,'').replace(/^[$~\u2248\u00a3\u20ac]+\s*/,'').replace(/,/g,'').trim();
   return /^[-+]?(\d+\.?\d*|\.\d+)$/.test(t)?t:null}
 
+/* setH: only touch the DOM when the markup really changed. render() runs on every die tick and walk step,
+   and rebuilding unchanged parts made the browser redo style and layout for the whole board each time. */
+function setH(el,h){if(el&&el._h!==h){el._h=h;el.innerHTML=h}}
 function render(){
   if(!S)return;
   const p=S.players[S.turn];
   const ini=pawnInitials();
-  tileEls.forEach((el,i)=>{el.querySelector('.pawns').innerHTML=S.players.map((pl,j)=>pl.pos===i?`<i class="pawn" style="--pc:${pl.col}" title="${esc(pl.name)}">${esc(ini[j])}</i>`:'').join('');
+  tileEls.forEach((el,i)=>{setH(el._pw||(el._pw=el.querySelector('.pawns')),S.players.map((pl,j)=>pl.pos===i?`<i class="pawn" style="--pc:${pl.col}" title="${esc(pl.name)}">${esc(ini[j])}</i>`:'').join(''));
     el.classList.toggle('target',S.phase==='choose'&&S.targets.includes(i));
     el.classList.toggle('cur',i===p.pos&&S.phase!=='over');
     const tg=S.phase==='choose'&&S.targets.includes(i);el.tabIndex=tg?0:-1;
@@ -326,14 +395,14 @@ function render(){
   if(S.phase==='choose'){const mv=S.moves||S.targets.map((to,j)=>({to,dir:j?-1:1}));
     act=mv.map(m=>{const i=m.to,t=TILES[i],back=m.dir<0;return `<button class="btn alt dir" data-go="${i}"><span class="sw" style="--c:${t.c!=null?CATS[t.c].col:t.t==='hc'?'#c88a07':'var(--line)'}"></span>${back?'&larr; ':''}${esc(tileName(i))}${m.nudge?' (+1)':''}${back?'':' &rarr;'}</button>`}).join('')}
   hub.style.setProperty('--pc',p.col);document.title=S.phase==='over'?'The Grand Quiz':`${p.name}'s turn · The Grand Quiz`;
-  hub.innerHTML=`<div class="who"><span class="dot" style="--pc:${p.col}"></span>${esc(p.name)}'s turn</div>
+  setH(hub,`<div class="who"><span class="dot" style="--pc:${p.col}"></span>${esc(p.name)}'s turn</div>
   <button class="die" id="die" aria-label="Die showing ${face}" ${S.phase==='roll'?'':'disabled'}><span class="face">${Array.from({length:9},(_,i)=>`<i class="${pips.includes(i)?'on':''}"></i>`).join('')}</span></button>
-  <div class="status">${esc(S.msg||'')}</div><div class="row">${act}</div>`;
-  $('players').innerHTML=S.players.map((pl,i)=>`<div class="pl ${i===S.turn?'now':''}"><span class="dot" style="--pc:${pl.col}"></span><b>${esc(pl.name)}${pl.kid?' (kid)':''}<span class="tok" title="Lifeline tokens">${'<i></i>'.repeat(pl.tok||0)}</span>${pl.nudge?'<span class="nudge" title="Nudge: may move one extra square on the next roll">+1</span>':''}</b>
-    <div class="seals">${CATS.map((c,j)=>`<span class="sl ${pl.seals[j]?'got':''}" style="--c:${c.col}" title="${esc(c.name)}">${pl.seals[j]?ic(c.ic):''}</span>`).join('')}</div></div>`).join('');
+  <div class="status">${esc(S.msg||'')}</div><div class="row">${act}</div>`);
+  setH($('players'),S.players.map((pl,i)=>`<div class="pl ${i===S.turn?'now':''}"><span class="dot" style="--pc:${pl.col}"></span><b>${esc(pl.name)}${pl.kid?' (kid)':''}<span class="tok" title="Lifeline tokens">${'<i></i>'.repeat(pl.tok||0)}</span>${pl.nudge?'<span class="nudge" title="Nudge: may move one extra square on the next roll">+1</span>':''}</b>
+    <div class="seals">${CATS.map((c,j)=>`<span class="sl ${pl.seals[j]?'got':''}" style="--c:${c.col}" title="${esc(c.name)}">${pl.seals[j]?ic(c.ic):''}</span>`).join('')}</div></div>`).join(''));
   {let q=document.getElementById('qstrip');if(!q){q=document.createElement('div');q.id='qstrip';q.setAttribute('aria-label','Standings');document.body.appendChild(q)}
    /* the current player is marked with text (STRIP_NOW), not by colour alone */
-   q.innerHTML=S.players.length>1?S.players.map((pl,i)=>`<div class="qs ${i===S.turn?'now':''}" style="--pc:${pl.col}"><i></i>${i===S.turn?`<em class="qsnow">${STRIP_NOW}</em>`:''}<span>${esc(pl.name)}</span><b>${sealCount(pl)}/${S.set.target}</b></div>`).join(''):''}
+   setH(q,S.players.length>1?S.players.map((pl,i)=>`<div class="qs ${i===S.turn?'now':''}" style="--pc:${pl.col}"><i></i>${i===S.turn?`<em class="qsnow">${STRIP_NOW}</em>`:''}<span>${esc(pl.name)}</span><b>${sealCount(pl)}/${S.set.target}</b></div>`).join(''):'')}
   if(S.msg&&S.msg!==srLast){srLast=S.msg;announce(S.msg)}
   $('goal').textContent=S.set.target===6?`First to collect all six ${NM.many} wins.`:`First to collect any ${S.set.target===3?'three':S.set.target===4?'four':S.set.target} ${NM.many} wins.`;
   if(!busy&&S.phase!=='moving')save(); /* save on settle: never per die tick or walk step */
@@ -356,7 +425,7 @@ function roll(){
       if(nud)S.moves.push({to:(p.pos+r+1)%N,dir:1,steps:r+1,nudge:1},{to:(p.pos-r-1+N)%N,dir:-1,steps:r+1,nudge:1});
       S.targets=S.moves.map(m=>m.to);S.phase='choose';
       S.msg=`You rolled ${r}.${nud?' Nudge: you may move '+(r+1)+' instead.':''} Pick a glowing square or a button below.`;render();
-      emit('gq:roll',{value:r,player:S.turn,nudge:nud})}},70);
+      emit('gq:roll',{value:r,player:S.turn,nudge:nud});if(coach('roll'))host(tips)}},70);
 }
 let walk=null; // {finish} while a token is walking; skippable
 function move(dest){
@@ -374,6 +443,7 @@ function move(dest){
 function land(){
   const p=S.players[S.turn],t=TILES[p.pos];emit('gq:land',{player:S.turn,pos:p.pos});
   if(t.t==='again'){S.phase='roll';S.roll=0;S.msg=`Free roll! ${p.name}, roll again.`;render();focusRoll();host(()=>say(line('again'),{kind:'banter'}));return}
+  if(t.t==='hc')coach('hc');else if(t.t==='seal'&&!p.seals[t.c])coach('badge');
   if(t.t==='hc'){const c=Math.floor(Math.random()*6);return ask({c,seal:false,hc:true,types:SPECIAL,d:p.kid?1:S.set.diff})}
   const sealQ=t.t==='seal'&&!p.seals[t.c];
   // Opponents pick: on the seal that would win the game, the other players choose which missing subject it comes from
@@ -397,11 +467,11 @@ function sealGo(c){
 }
 function showOpPick(){
   const p=S.players[S.turn],miss=S.op.miss;
-  $('qcard').style.setProperty('--c',p.col);
+  cardCol(p.col);
   $('qcard').innerHTML=`<div class="qh">${ic('star')}Final ${esc(NM.one)}<span class="tag">Rivals choose</span></div><div class="qb">
   <p class="note" style="margin:0 0 6px"><span class="dot" style="--pc:${p.col};display:inline-block;vertical-align:-3px"></span> ${esc(p.name)} is one ${esc(NM.one)} from victory</p>
   <p class="qt">Everyone else: pick the subject for ${esc(p.name)}'s winning ${esc(NM.one)}.</p>
-  <div class="oppick">${miss.map(j=>`<button class="btn oppk" data-op="${j}" style="--c:${CATS[j].col}">${ic(CATS[j].ic)}${esc(CATS[j].name)}</button>`).join('')}</div></div>`;
+  <div class="oppick">${miss.map(j=>`<button class="btn oppk" data-op="${j}" style="--c:${CATS[j].col};--ct:${tcol(CATS[j].col)}">${ic(CATS[j].ic)}${esc(CATS[j].name)}</button>`).join('')}</div></div>`;
   $('qov').classList.add('on');focusCard();
   host(()=>say(line('oppick',{n:p.name})));
 }
@@ -409,17 +479,17 @@ function opPick(c){if(!S||S.phase!=='oppick'||!S.op||!S.op.miss.includes(c))retu
   emit('gq:pick',{player:S.turn,cat:c});sealGo(c)}
 function showWager(){
   const w=S.wg,cat=CATS[w.c],p=S.players[S.turn];
-  $('qcard').style.setProperty('--c',cat.col);
+  cardCol(cat.col);
   $('qcard').innerHTML=`<div class="qh">${ic('star')}${esc(cat.name)} ${esc(NM.one)}<span class="tag">Final wager</span></div><div class="qb">
   <p class="note" style="margin:0 0 6px"><span class="dot" style="--pc:${p.col};display:inline-block;vertical-align:-3px"></span> ${esc(p.name)}</p>
   <p class="qt">This ${esc(NM.one)} wins the game. Play it safe, or wager a ${esc(NM.one)}?</p>
   <div class="pick" style="grid-template-columns:1fr 1fr"><button class="btn alt" data-wg="0">Play it safe<small>${DIFF[w.safe]} question</small></button><button class="btn" data-wg="1">Wager a ${esc(NM.one)}<small>${DIFF[w.easy]} question, but a miss costs you one ${esc(NM.one)}</small></button></div></div>`;
   $('qov').classList.add('on');focusCard();emit('gq:wager',{player:S.turn,stage:'offer'});
-  host(()=>say(line('wager')));
+  coach('wager');host(async()=>{await say(line('wager'));await tips()});
 }
 function showLevel(c){
   const cat=CATS[c],p=S.players[S.turn];
-  $('qcard').style.setProperty('--c',cat.col);
+  cardCol(cat.col);
   $('qcard').innerHTML=`<div class="qh">${ic(cat.ic)}${esc(cat.name)}<span class="tag">Pick your level</span></div><div class="qb">
   <p class="note" style="margin:0 0 6px"><span class="dot" style="--pc:${p.col};display:inline-block;vertical-align:-3px"></span> ${esc(p.name)}</p>
   <p class="qt">How brave are you feeling?</p>
@@ -435,7 +505,7 @@ function ask({c,seal,hc=false,types,d,lv=0,quiet=false,pre=null,wager=false}){
   S.phase='question';render();showQ();
   const cat=CATS[c],q2=Q[i];
   const final=seal&&!p.seals[c]&&sealCount(p)===S.set.target-1;
-  emit('gq:question',{type:q.t,cat:c,level:q.d,seal:!!(seal&&!p.seals[c]),hc,final,player:S.turn});
+  emit('gq:question',{type:q.t,cat:c,level:q.d,seal:!!(seal&&!p.seals[c]),hc,final,player:S.turn});coach('question');
   host(async()=>{
     if(!final)SFX.sting();
     if(pre)await say(pre);
@@ -445,6 +515,7 @@ function ask({c,seal,hc=false,types,d,lv=0,quiet=false,pre=null,wager=false}){
     else if(!hc&&!quiet)await say(`${cat.say}, ${DIFF[q2.d].toLowerCase()}.`,{clip:`subj-${c}-${q2.d}`});
     if(q2.d===3&&!(seal&&!p.seals[c]))await say(line('hard'),{kind:'banter'});
     if(p.kid&&Math.random()<.3)await say(line('kid'),{kind:'banter'});
+    await tips();
     await readQ();
   });
 }
@@ -516,7 +587,7 @@ function showQ(){
   if(s.stealer!=null&&!done)verdict=`Steal attempt: ${esc(answerer.name)}`;
   if(done)verdict=esc(s.verdict||''); /* stored as plain text */
   const fact=done&&q.f?`<p class="fact"><b>Did you know?</b> ${esc(q.f)}</p>`:'';
-  $('qcard').style.setProperty('--c',c.col);
+  cardCol(c.col);
   $('qcard').innerHTML=`<div class="qh">${ic(s.hc?'mic':c.ic)}${esc(c.name)}<span class="heat h${q.d}" role="img" aria-label="Difficulty: ${DIFF[q.d]}" title="${DIFF[q.d]}"><i></i><i></i><i></i></span><span class="tag">${tags.map(esc).join(' · ')}</span></div>
   <div class="qb"><p class="note" style="margin:0 0 6px"><span class="dot" style="--pc:${answerer.col};display:inline-block;vertical-align:-3px"></span> ${esc(answerer.name)}${s.stealer!=null?' (stealing)':''}</p>
   ${top}${body}<div class="verdict">${verdict}</div>${fact}${lifes}<div class="foot">${foot}</div></div>`;
@@ -552,7 +623,7 @@ function pick(j){
   if(s.stealer==null&&S.set.extras&&S.players.length>1&&left.length>1&&q.t!=='tf'&&q.t!=='first'){
     s.stealer=stealerFor();SFX.wrong();save();showQ();announce(`Wrong. Steal attempt: ${S.players[s.stealer].name}.`);
     emit('gq:steal',{player:s.stealer,stage:'open'}); /* no gq:answer yet: one gq:answer per question, sent when it resolves */
-    host(async()=>{await say(line('wrong'));await say(line('steal',{n:S.players[s.stealer].name}))});return;
+    coach('steal');host(async()=>{await say(line('wrong',{kid:S.players[S.turn].kid}));await say(line('steal',{n:S.players[s.stealer].name}));await tips()});return;
   }
   s.picked=j;finish(false,false);
 }
@@ -579,7 +650,7 @@ function finish(activeOk,anyRight){
     if(q.t==='closest'){const w=closestWinners(q,s);await say(endDot(`The answer is ${q.a}${q.w[0]?' '+q.w[0]:''}`),{clip:q.id?q.id+'-reveal':null});for(const j of w)await say(line('closestwin',{n:S.players[j].name}));if(s.under!=null&&s.underTok)await say(line('under',{n:S.players[s.under].name}),{kind:'banter'})}
     else if(activeOk)await say(s.usedLife&&banterOK()&&cbOK()?line('cb_lifeline',{n:p.name}):line('right'));
     else if(s.stole){const sp=S.players[s.stealer],k=st(sp).steals;await say(k>=2&&cbOK()?line('cb_steals',{n:sp.name,k}):stolenLine(sp.name,s.stoleTok))}
-    else{if(s.stealer==null)await say(line('wrong'));await say(endDot(`The answer is ${q.a}`),{clip:q.id?q.id+'-reveal':null})}
+    else{if(s.stealer==null)await say(line('wrong',{kid:p.kid}));await say(endDot(`The answer is ${q.a}`),{clip:q.id?q.id+'-reveal':null})}
     if(q.f&&(F.host==='full'||(F.host==='bal'&&(q.d===3||Math.random()<.5))))await say(q.f,{clip:q.id?q.id+'-fact':null});
   });
 }
@@ -606,7 +677,7 @@ function startList(){const s=S.q,secs=listSecs();if(!secs){s.shown=true;save();s
     if(s.timer<=0){clearInterval(tInt);s.shown=true;SFX.timeup();showQ();skip();host(async()=>{await pause(700);await say("Time! Here's the full list.",{clip:'h-time'})});return}
     const b=$('tbar');if(b){b.style.width=(s.timer/secs*100)+'%';b.parentElement.nextElementSibling.textContent=s.timer+' seconds left. Say them out loud!'}},1000)};
   /* the recorded line says "twenty seconds"; other lengths use a spoken variant (no recorded clip yet) */
-  host(async()=>{try{await say(secs===20?line('list'):secs===40?line('list40'):`You have ${secs} seconds. Ready? Go!`)}finally{go()}})}
+  coach('list');host(async()=>{try{await tips();await say(secs===20?line('list'):secs===40?line('list40'):`You have ${secs} seconds. Ready? Go!`)}finally{go()}})}
 function resolveTurn(){
   if(!S||!S.q||!S.q.done||S.phase!=='question')return;undoSnap=null;
   const s=S.q,p=S.players[S.turn],c=s.c,cat=CATS[c],ok=s.ok;
@@ -625,12 +696,13 @@ function resolveTurn(){
       p.seals[c]=true;if(sealCount(p)<S.set.target)SFX.seal();emit('gq:seal',{player:S.turn,cat:c}); /* winning seal: the win jingle alone */
       if(sealCount(p)>=S.set.target){S.phase='over';S.q=null;render();showWin(p);return}
       const rn=bumpRound()?ROUND_NAMES[S.round]:null;
+      const fh=rn&&S.round===3?finalHelp():null;if(fh){lines.push(fh.l);S.fhMsg=fh.msg}
       S.msg=`${p.name} won the ${cat.name} ${NM.one}!`;lines.push(line('seal',{n:p.name,s:cat.say}));if(streakTok)lines.push(line('streaktok',{n:p.name}));
       if(!p.cbCome&&st(p).maxDef>=2&&S.players.every(o=>sealCount(o)<=sealCount(p))&&cbOK()){p.cbCome=1;lines.push(line('cb_comeback',{n:p.name}))}
-      if(S.set.extras){nextPlayer(lines,rn?rn+'!':undefined);return}
+      if(S.set.extras){nextPlayer(lines,rn?rn+'!'+(S.fhMsg?' '+S.fhMsg:''):undefined);S.fhMsg=null;return}
       S.msg+=`${rn?' '+rn+'!':''} Roll again.`;
     }else{S.msg=`Correct! ${p.name}, roll again.${streakTok?' Four in a row: a free lifeline token!':''}`;if(streakTok)lines.push(line('streaktok',{n:p.name}));else if(p.streak>=3&&banterOK())lines.push(line('streak',{n:p.name,k:p.streak}))}
-    S.q=null;S.roll=0;S.phase='roll';render();focusRoll();host(async()=>{for(const l of lines)await say(l,{kind:l.k==='nudge'||l.k==='streaktok'?'rule':'banter'})});
+    S.q=null;S.roll=0;S.phase='roll';render();focusRoll();host(async()=>{for(const l of lines)await say(l,{kind:l.k==='nudge'||l.k==='streaktok'?'rule':'banter'});await tips()});
   }else{
     if((p.streak||0)>=3&&cbOK())lines.push(line('cb_streakend',{n:p.name,k:p.streak}));
     p.streak=0;
@@ -644,6 +716,12 @@ const ROUND_NAMES={2:'Round 2',3:'Final Round'};
 function roundOf(max,target){return max>=target-1?3:max>=Math.ceil((target-1)/2)?2:1}
 function bumpRound(){const r=roundOf(Math.max(...S.players.map(sealCount)),S.set.target),cur=S.round||1;
   if(r<=cur){S.round=cur;return false}S.round=r;emit('gq:round',{round:r,name:ROUND_NAMES[r]});return true}
+/* Final Round help: when the Final Round opens, every player 2+ badges behind the leader gets a free lifeline token (cap 3)
+   and a Medium nudge, and Jack calls it out. Extras only (tokens and nudges are extras). */
+function finalHelp(){if(!S.set.extras||S.players.length<2||S.fhDone)return null;S.fhDone=1;
+  const max=Math.max(...S.players.map(sealCount)),who=S.players.filter(pl=>max-sealCount(pl)>=2);if(!who.length)return null;
+  who.forEach(pl=>{pl.fhTok=giveTok(pl,'final');pl.nudge=true});emit('gq:finalhelp',{players:who.map(pl=>S.players.indexOf(pl))});
+  return{l:line('finalhelp'),msg:`Final Round help: ${who.map(pname).join(' and ')} ${who.length>1?'get':'gets'} a lifeline token and a nudge.`}}
 function nextPlayer(lines,pre){
   const prev=S.players[S.turn];
   S.turn=(S.turn+1)%S.players.length;S.tn=(S.tn||0)+1;const n=S.players[S.turn];
@@ -651,7 +729,8 @@ function nextPlayer(lines,pre){
   const max=Math.max(...S.players.map(sealCount));
   const cu=catchUp(n);if(cu)S.msg+=` Catch-up: ${n.name} gets a free lifeline token.`;
   render();focusRoll();emit('gq:turn',{player:S.turn});
-  host(async()=>{for(const l of lines)await say(l,{kind:l.k==='wagerlost'||l.k==='streaktok'?'rule':'banter'});
+  host(async()=>{for(const l of lines)await say(l,{kind:l.k==='wagerlost'||l.k==='streaktok'||l.k==='finalhelp'?'rule':'banter'});
+    await tips();
     if(cu)await say(line('catchup',{n:n.name}));
     else if(max-sealCount(n)>=2&&S.players.length>2&&Math.random()<.35&&banterOK())await say(line('comeback',{n:n.name}),{kind:'banter'});
     await say(line('up',{n:n.name}))});
@@ -675,7 +754,7 @@ function lifeSwap(){const s=S.q,p=S.players[S.turn];if(!(p.tok>0)||!s||s.shown||
    the options until the question ends. Voting never answers the question. */
 function lifeTable(){const s=S.q,p=S.players[S.turn];if(!(p.tok>0)||p.tableUsed||s.table||S.players.length<2)return;
   p.tok--;p.tableUsed=true;s.usedLife=true;s.table={v:s.opts.map(()=>0),open:true};skip();render();showQ();
-  emit('gq:table',{player:S.turn,stage:'open'});host(()=>say(line('table')))}
+  emit('gq:table',{player:S.turn,stage:'open'});coach('table');host(async()=>{await say(line('table'));await tips()})}
 function tableVote(j){const s=S.q;if(!s||!s.table||!s.table.open)return;const tot=s.table.v.reduce((x,y)=>x+y,0);
   if(tot>=S.players.length-1||s.gone.includes(j))return;s.table.v[j]++;SFX.tick();save();showQ()}
 function tableDone(){const s=S.q;if(!s||!s.table||!s.table.open)return;s.table.open=false;skip();save();showQ();
@@ -731,7 +810,7 @@ function fromGame(){if(!S||!S.set||!S.players)return;Object.assign(F,{diff:S.set
   S.players.forEach((pl,i)=>{F.names[i]=pl.name===PCNAME[i]?'':pl.name;F.kids[i]=pl.kid?1:0;const el=$('nm'+i);if(el)el.value=F.names[i]})}
 
 /* ---------- setup ---------- */
-const F={hostLast:'bal',n:3,names:['','','','','',''],kids:[0,0,0,0,0,0],diff:'mix',mode:'mc',target:3,host:'bal',voice:'auto',rate:1,extras:1,sfx:1,text:'n',display:'auto',hostVol:1,timer:20};
+const F={hostLast:'bal',n:3,names:['','','','','',''],kids:[0,0,0,0,0,0],diff:'mix',mode:'mc',target:3,host:'bal',voice:'auto',rate:1,extras:1,sfx:1,text:'n',display:'auto',hostVol:1,timer:20,coach:1};
 try{Object.assign(F,JSON.parse(localStorage.getItem(KEY+'-set')||'{}'))}catch(e){}
 if(!EST[F.target])F.target=3;
 applyText();
@@ -769,6 +848,8 @@ function setup(confirmNew=false){
   <label class="l">Rapid-list timer</label>${seg('timer',[[20,'Normal: 20 s'],[40,'Relaxed: 40 s'],[0,'Off']])}
   <label class="l">Extras</label>${seg('extras',[[1,'Steals, lifelines, levels, catch-up, final wager'],[0,'Classic rules']])}
   <label class="l">Sound effects</label>${seg('sfx',[[1,'On'],[0,'Off']])}
+  <label class="l">Coach tips</label>${seg('coach',[[1,'On: Jack explains things the first time'],[0,'Off']])}
+  <div class="foot" style="justify-content:flex-start;margin-top:8px"><button type="button" class="btn alt" id="coachReset"${Object.keys(coachSeen()).length?'':' disabled'}>${Object.keys(coachSeen()).length?'Show the tips again':'All tips will show'}</button></div>
   </details>
   <div class="foot">${S&&S.phase!=='over'?'<button class="btn alt" id="cancelBtn">Back to game</button>':''}<button class="btn" id="startBtn">Start game</button></div>`;
   $('sov').classList.add('on');
@@ -778,7 +859,7 @@ function applyText(){document.body.classList.toggle('gq-big',F.text==='l');docum
 function refreshSetup(){if($('sov').classList.contains('on')&&$('startBtn')){keepNames();setup()}}
 function keepNames(){for(let i=0;i<F.n;i++){const el=$('nm'+i);if(el)F.names[i]=el.value.trim()}try{localStorage.setItem(KEY+'-set',JSON.stringify(F))}catch(e){}}
 function start(){
-  keepNames();skip();abortFlight();
+  keepNames();skip();abortFlight();tipQ=[];
   S={players:Array.from({length:F.n},(_,i)=>({name:F.names[i]||PCNAME[i],col:PCOLS[i],pos:0,kid:!!F.kids[i],tok:F.extras?1:0,streak:0,seals:[0,0,0,0,0,0].map(()=>false)})),
     turn:0,round:1,phase:'roll',roll:0,targets:[],msg:'Roll the die to begin.',decks:{},q:null,bank:BANK,set:{diff:F.diff,mode:F.mode,target:+F.target,extras:!!+F.extras,timer:F.timer==null?20:+F.timer}};
   S.phase='intro';S.msg="Tonight's contestants…";
@@ -833,10 +914,11 @@ document.addEventListener('click',e=>{
   if(t.id==='cancelBtn'){$('sov').classList.remove('on');if(S&&S.phase==='roll')focusRoll();return}
   if(t.id==='againBtn'){fromGame();return start()}
   if(t.id==='flagBtn')return flagQ();
+  if(t.id==='coachReset'){try{localStorage.removeItem(COACHK)}catch(e){}keepNames();setup();return refocus('.seg[data-k="coach"] [aria-pressed=true]')}
   if(t.id==='setupBtn'){$('wov').classList.remove('on');return setup()}
   if(t.dataset.kid!=null){keepNames();F.kids[+t.dataset.kid]=F.kids[+t.dataset.kid]?0:1;setup();return refocus(`[data-kid="${t.dataset.kid}"]`)}
   const sg=t.closest('.seg');
-  if(sg){keepNames();const k=sg.dataset.k,v=t.dataset.v;F[k]=['n','target','rate','extras','sfx','timer'].includes(k)?+v:v;if(k==='host'&&v!=='off')F.hostLast=v;keepNames();setup();refocus(`.seg[data-k="${k}"] [data-v="${v}"]`);if(k==='host'||k==='sfx')pushSettings()}
+  if(sg){keepNames();const k=sg.dataset.k,v=t.dataset.v;F[k]=['n','target','rate','extras','sfx','timer','coach'].includes(k)?+v:v;if(k==='host'&&v!=='off')F.hostLast=v;keepNames();setup();refocus(`.seg[data-k="${k}"] [data-v="${v}"]`);if(k==='host'||k==='sfx')pushSettings()}
 });
 /* Space is the skip key. It must never answer: answer-type buttons ignore Space entirely, and no button
    is activated by Space while the host is talking. Button activation happens on keyup, so swallow both. */
@@ -882,9 +964,9 @@ const saved=loadSaved();
 try{if(saved){F.n=saved.players.length;saved.players.forEach((p,i)=>F.names[i]=p.name||'')}}catch(e){dropSave()}
 setup();pushSettings();setTimeout(pushSettings,0); // second push for listeners that load after game.js
 {const v=$('gqVersion');if(v)v.textContent='v'+(window.GQ_VERSION||'dev')+(window.GQ_BUILD?' · built '+window.GQ_BUILD:'')} // build stamp (build.py) in the rules footer
-window.__poly={Q,get S(){return S},setText:v=>{F.text=v?'l':'n';applyText();try{localStorage.setItem(KEY+'-set',JSON.stringify(F))}catch(e){}refreshSetup()},get bigText(){return F.text==='l'},
+window.__poly={Q,render,get S(){return S},setText:v=>{F.text=v?'l':'n';applyText();try{localStorage.setItem(KEY+'-set',JSON.stringify(F))}catch(e){}refreshSetup()},get bigText(){return F.text==='l'},
   setHost:on=>{if(!on===(F.host==='off'))return;if(on)F.host=F.hostLast||'bal';else{F.hostLast=F.host;F.host='off';skip()}keepNames();pushSettings();refreshSetup()},get hostOn(){return F.host!=='off'},setHostVol:v=>{F.hostVol=Math.max(0,Math.min(1,+v||0));if(curAudio)curAudio.volume=hostVol();keepNames()},get hostVol(){return hostVol()},
-  setSfx:v=>{F.sfx=v?1:0;keepNames();pushSettings();refreshSetup()},get sfx(){return !!+F.sfx},flags:()=>flags(),clearFlags:()=>{try{localStorage.removeItem(FLAGK)}catch(e){}emit('gq:flag',{n:0})},events:EVLOG,awards:()=>awards(),showWin:i=>showWin(S.players[i]),land:()=>land(),ask:o=>ask(o)}; // showWin/awards exposed for smoke tests
+  setSfx:v=>{F.sfx=v?1:0;keepNames();pushSettings();refreshSetup()},get sfx(){return !!+F.sfx},flags:()=>flags(),clearFlags:()=>{try{localStorage.removeItem(FLAGK)}catch(e){}emit('gq:flag',{n:0})},events:EVLOG,awards:()=>awards(),showWin:i=>showWin(S.players[i]),land:()=>land(),ask:o=>ask(o),lines:{L,LB,LBASE,RETIRED,line,clipKey,heard:()=>heard},coach:{seen:coachSeen,tips:()=>tipQ.slice()}}; // showWin/awards exposed for smoke tests
 /* closest-number guesses are hidden once entered, so later guessers can't copy them: the value moves to data-v on blur */
 document.addEventListener('focusout',e=>{const el=e.target;if(!el||!el.matches||!el.matches('.guess input'))return;const v=el.value.trim();if(!v)return;
   if(cleanGuess(v)!==null){el.removeAttribute('aria-invalid');const nb=el.closest('label')&&el.closest('label').querySelector('.gbad');if(nb)nb.remove()}
