@@ -84,7 +84,7 @@ h1 small{text-shadow:none;color:#ffe3b0}
 /* question card */
 #qov{background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--fx-c,#5b2bb0) 35%,rgba(18,8,18,.55)),rgba(10,4,14,.78))}
 #qcard{box-shadow:0 0 0 4px #fff8ec,0 0 0 8px var(--c,#888),0 30px 80px rgba(0,0,0,.6),0 0 60px color-mix(in srgb,var(--c,#888) 55%,transparent);transform-origin:50% 0}
-.qh{position:relative;overflow:hidden;font-size:20px;padding:16px 20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 14px,transparent 14px 28px),var(--c);text-shadow:0 2px 0 rgba(0,0,0,.2)}
+.qh{position:relative;overflow:hidden;font-size:20px;padding:16px 20px;background:repeating-linear-gradient(135deg,rgba(255,255,255,.12) 0 14px,transparent 14px 28px),var(--ct,var(--c));text-shadow:0 2px 0 rgba(0,0,0,.2)}
 .qh .ic{width:30px;height:30px;filter:drop-shadow(0 2px 0 rgba(0,0,0,.2))}
 .qh::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 35%,rgba(255,255,255,.35) 50%,transparent 65%);transform:translateX(-120%);pointer-events:none}
 #qcard.fx-in{animation:fxCardIn .55s cubic-bezier(.2,1.3,.4,1)}
@@ -94,7 +94,7 @@ h1 small{text-shadow:none;color:#ffe3b0}
 @keyframes fxHue{to{background-position:0 0,300% 0}}
 .qt{font-size:clamp(21px,3.2vw,26px);line-height:1.28}
 .opt{position:relative;font-size:18px;min-height:56px;border-width:3px;background:color-mix(in srgb,var(--paper) 92%,var(--c,#888));box-shadow:0 4px 0 color-mix(in srgb,var(--line) 85%,#000 10%);transition:transform .14s cubic-bezier(.3,1.6,.5,1),box-shadow .14s,border-color .14s,background .2s,opacity .3s}
-.opt kbd{width:30px;height:30px;font-size:15px;background:var(--c,#888);color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
+.opt kbd{width:30px;height:30px;font-size:15px;background:var(--ct,var(--c,#888));color:#fff;box-shadow:0 2px 0 rgba(0,0,0,.25)}
 .opt:hover:not(:disabled){border-color:var(--c,var(--ink));transform:translateY(-2px);box-shadow:0 6px 0 color-mix(in srgb,var(--c,#888) 55%,#000 10%)}
 .opt:active:not(:disabled){transform:translateY(3px) scale(.985);box-shadow:0 1px 0 color-mix(in srgb,var(--c,#888) 55%,#000 10%)}
 #qcard.fx-fresh .opt{animation:fxOptIn .42s cubic-bezier(.2,1.4,.4,1) both}
@@ -113,7 +113,7 @@ h1 small{text-shadow:none;color:#ffe3b0}
 .verdict:not(:empty){animation:fxVerdict .45s cubic-bezier(.2,1.6,.4,1)}
 @keyframes fxVerdict{from{opacity:0;transform:scale(.6)}}
 .ans{font-size:22px;animation:fxVerdict .4s cubic-bezier(.2,1.6,.4,1)}
-.qb .btn:not(.alt){background:linear-gradient(180deg,color-mix(in srgb,var(--c,#2b1b27) 80%,#fff),var(--c,#2b1b27));color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--c,#2b1b27) 60%,#000)}
+.qb .btn:not(.alt){background:linear-gradient(180deg,color-mix(in srgb,var(--ct,var(--c,#2b1b27)) 88%,#fff),var(--ct,var(--c,#2b1b27)));color:#fff;box-shadow:0 4px 0 color-mix(in srgb,var(--ct,var(--c,#2b1b27)) 60%,#000)}
 .qb .btn{transition:transform .12s}.qb .btn:active{transform:translateY(3px)}
 .pick .btn{transition:transform .15s cubic-bezier(.3,1.6,.5,1)}.pick .btn:hover{transform:translateY(-3px) scale(1.03)}
 /* list timer urgency */
@@ -421,3 +421,14 @@ body.gq-tv #fx-banner .bn{font-size:44px}body.gq-tv #fx-banner .bn small{font-si
 body.gq-tv #fx-seal .lbl{font-size:72px}body.gq-tv #fx-seal .lbl small{font-size:24px}
 body.gq-tv .art-marq-h{width:340px}body.gq-tv h1.art-h1 small{font-size:16px;margin-top:2px}body.gq-tv .board{max-width:min(1100px,calc(100vh - 150px))}
 .opt.lockin{outline:3px solid #ffc83a;outline-offset:2px}
+
+/* ===== board lane r6: lights down for the question =====
+   While a question card is open (body.gq-qopen, set by art.js on gq:question) the stage dims to ~60% and holds still:
+   paused, not removed, so nothing repaints and the motion picks up where it stopped. Bulbs stay lit but stop chasing.
+   On the reveal art.js lifts the class and fires a short chase (body.art-chase) or the full gold chase (body.art-gold). */
+#art-stage{transition:opacity .45s ease}
+body.gq-qopen #art-stage{opacity:.6}
+body.gq-qopen #art-stage .art-l,body.gq-qopen .art-glint,body.gq-qopen .art-marq,body.gq-qopen .tile.hc::after,body.gq-qopen .tile.seal .ic,body.gq-qopen .die{animation-play-state:paused}
+body.gq-qopen .art-b{animation:none;opacity:.85}
+body.art-chase .art-b{animation-duration:.3s}
+@media(prefers-reduced-motion:reduce){#art-stage{transition:none}}
