@@ -21,7 +21,7 @@ const TYPES={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=
 let state='{"none":1}',ver='0',inbox=[],inAids=new Set();const seen={};
 const lanIPs=()=>{const out=[];for(const l of Object.values(os.networkInterfaces()))for(const a of l||[])if(a.family==='IPv4'&&!a.internal)out.push(a.address);
   return out.sort((a,b)=>rank(a)-rank(b))};
-const rank=ip=>/^192\.168\./.test(ip)?0:/^10\./.test(ip)?1:/^172\.(1[6-9]|2\d|3[01])\./.test(ip)?2:/^169\.254\./.test(ip)?9:5;
+const rank=ip=>/^192\.168\.56\./.test(ip)?8:/^192\.168\./.test(ip)?0:/^10\./.test(ip)?1:/^172\.(1[6-9]|2\d|3[01])\./.test(ip)?2:/^169\.254\./.test(ip)?9:5;
 let PORT=PORT0;
 const isLocal=req=>{const a=req.socket.remoteAddress||'';return a==='127.0.0.1'||a==='::1'||a==='::ffff:127.0.0.1'};
 const send=(res,code,body,type='application/json',extra)=>{res.writeHead(code,{'Content-Type':type,'Cache-Control':'no-store','Access-Control-Allow-Origin':'*',...(extra||{})});res.end(body)};
