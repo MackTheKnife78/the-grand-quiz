@@ -28,7 +28,7 @@ async function fingerRules(ph,ctx){
     const vw=innerWidth,vh=innerHeight;
     const bs=[...document.querySelectorAll('button')].filter(b=>{const r=b.getBoundingClientRect();return b.offsetParent&&r.width>0&&r.height>0&&getComputedStyle(b).visibility!=='hidden'});
     const box=b=>{const r=b.getBoundingClientRect();return {l:r.left,t:r.top,r:r.right,b:r.bottom,h:r.height,w:r.width,txt:(b.textContent||'').trim().slice(0,18),
-      prim:b.matches(PRIMARY),ans:b.matches('[data-a^="o"]'),fs:parseFloat(getComputedStyle(b).fontSize),scr:(()=>{for(let e=b.parentElement;e;e=e.parentElement){const o=getComputedStyle(e).overflowY;if((o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight+1)return e.id||e.className||e.tagName}return ''})(),fsIn:Math.min(...[...b.querySelectorAll('span')].map(s=>parseFloat(getComputedStyle(s).fontSize)).concat([999]))}};
+      prim:b.matches(PRIMARY),ans:b.matches('[data-a^="o"]'),fs:parseFloat(getComputedStyle(b).fontSize),scr:(()=>{for(let e=b.parentElement;e;e=e.parentElement){const o=getComputedStyle(e).overflowY;if((o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight+1)return e.id||e.className||e.tagName}return ''})(),clip:(()=>{for(let e=b.parentElement;e;e=e.parentElement){const o=getComputedStyle(e).overflowY;if((o==='auto'||o==='scroll')&&e.scrollHeight>e.clientHeight+1){const c=e.getBoundingClientRect();return r.top<c.top-0.5||r.bottom>c.bottom+0.5}}return false})(),fsIn:Math.min(...[...b.querySelectorAll('span')].map(s=>parseFloat(getComputedStyle(s).fontSize)).concat([999]))}};
     const html=getComputedStyle(document.documentElement),body=getComputedStyle(document.body);
     const meta=document.querySelector('meta[name=viewport]');
     return {vw,vh,sw:document.documentElement.scrollWidth,bodySw:document.body.scrollWidth,boxes:bs.map(box),
@@ -43,7 +43,7 @@ async function fingerRules(ph,ctx){
   for(let i=0;i<B.length;i++)for(let j=i+1;j<B.length;j++){const a=B[i],b=B[j];
     const dx=Math.max(b.l-a.r,a.l-b.r),dy=Math.max(b.t-a.b,a.t-b.b);
     if(dx<0&&dy<0){if(a.scr!==b.scr&&(a.scr||b.scr))W(`${nm}: "${(a.scr?a:b).txt}" is partly under "${(a.scr?b:a).txt}" (scroll to reach)`);else ovl.push(`"${a.txt}"/"${b.txt}"`);continue}
-    const gap=Math.max(dx,dy);if(gap<7.5)tight.push({g:gap,p:`"${a.txt}"/"${b.txt}"`})}
+    const gap=Math.max(dx,dy);if(gap<7.5){if((a.clip||b.clip)&&a.scr!==b.scr){W(`${nm}: "${(a.clip?a:b).txt}" is partly scrolled out of view next to "${(a.clip?b:a).txt}"`);continue}tight.push({g:gap,p:`"${a.txt}"/"${b.txt}"`})}}
   A(!ovl.length,`${nm}: overlapping buttons ${ovl.slice(0,4).join(', ')}${ovl.length>4?` (+${ovl.length-4})`:''}`);
   tight.sort((x,y)=>x.g-y.g);A(!tight.length,`${nm}: ${tight.length} button pairs closer than 8 px, tightest ${tight.slice(0,3).map(t=>t.p+' '+t.g.toFixed(1)+'px').join(', ')}`)
   A(r.sw<=r.vw+1&&r.bodySw<=r.vw+1,`${nm}: horizontal scroll (scrollWidth ${r.sw}/${r.bodySw} > ${r.vw})`);
