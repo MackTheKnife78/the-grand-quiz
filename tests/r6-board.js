@@ -114,7 +114,7 @@ const startGame=async(p,o={})=>{await p.evaluate(o=>{localStorage.clear();if(o.s
  const PC=['Red','Blue','Yellow','Green','Purple','Orange'],fix=t=>t.replace(/\{z\}/g,'badge').replace(/\{Z\}/g,'badges').replace(/\{h\}/g,'Jackpot Jack').replace(/\{g\}/g,'The Grand Quiz');
  let miss=[];for(const [k,i,t] of r.keys){const ks=/\{n\}/.test(t)?PC.map((n,j)=>[`b-${k}-${i}-${j}`,fix(t.split('{n}').join(n))]):[[`b-${k}-${i}`,fix(t)]];for(const [kk,tt] of ks)if(tsv[kk]!==tt)miss.push(kk)}
  A(miss.length===0,'lines-studio.tsv holds every new line under its b- clip key'+(miss.length?' (missing '+miss.slice(0,5)+')':''));
- A(Object.keys(tsv).every(k=>k.startsWith('b-')),'lines-studio.tsv keys all start with b-');
+ A(Object.keys(tsv).every(k=>k.startsWith('b-')||k.startsWith('qf-')),'lines-studio.tsv keys all start with b- (board) or qf- (Quick-Fire)');
  A(/^(h|b)-levelpick-\d+$/.test(r.lvClip)&&(r.lvClip.startsWith('h-')||tsv[r.lvClip]===r.lvText),'levelpick clip key maps to its text ('+r.lvClip+')');
  // read-aloud: every-turn lines short, no "..." in new lines
  const everyTurn=['up','up_g','wrong','hard','kid','right'];
