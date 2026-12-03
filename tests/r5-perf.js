@@ -35,6 +35,7 @@ const open=async(init)=>{const p=await b.newPage({viewport:{width:1366,height:76
  await p.close()}
 // 6) slow screen: the watchdog switches the backdrop to lite (paused), a fast one does not
 {const p=await open(()=>{const spin=()=>{const t=performance.now();while(performance.now()-t<45);requestAnimationFrame(spin)};requestAnimationFrame(spin)});
- await p.waitForTimeout(6000);const r=await p.evaluate(()=>({lite:document.body.classList.contains('art-lite'),st:getComputedStyle(document.querySelector('#art-stage .art-cone')).animationPlayState}));
+ /* the probe samples ~120 frames from 1.5 s; at 45 ms a frame that is ~7 s, more on a busy machine */
+ await p.waitForFunction(()=>document.body.classList.contains('art-lite'),null,{timeout:20000}).catch(()=>{});const r=await p.evaluate(()=>({lite:document.body.classList.contains('art-lite'),st:getComputedStyle(document.querySelector('#art-stage .art-cone')).animationPlayState}));
  r.lite&&r.st==='paused'?ok('slow screen gets lite backdrop'):bad('lite backdrop not engaged '+JSON.stringify(r));await p.close()}
 console.log(errs.slice(0,10));if(errs.length)process.exitCode=1;await b.close()})();

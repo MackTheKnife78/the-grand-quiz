@@ -36,6 +36,8 @@ async function play(b,c){
     if(st.ph==='question'){
       if(st.done){await clk('#contBtn');continue}
       if(st.t==='closest'&&await p.$('#g0')){const n=c.n;for(let j=0;j<n;j++)await p.fill('#g'+j,String(10+j*7));await clk('#lockBtn');continue}
+      /* open answers: the first judge button is "Got it wrong", so always clicking it meant 6-player open games could never finish; mark 2 of 3 right */
+      if(await p.$('[data-judge]')){await clk(`[data-judge="${i%3?1:0}"]`);continue}
       for(const s of ['#tableDone','#lockBtn','#goBtn','#showBtn','[data-judge]','.opt:not([disabled])','#contBtn']){if(await p.$(s)){await clk(s);break}}
     }
   }
