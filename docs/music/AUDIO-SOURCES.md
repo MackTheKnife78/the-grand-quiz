@@ -18,3 +18,21 @@ D. Smolken double bass, jRhodes3d by Jeff Learman."
 Not used: tonejs-instruments (CC BY 3.0; every instrument we needed was available as CC0 above), anything
 "royalty free" from unknown sites. The room reverb is a generated impulse (no third-party audio). All melodies,
 harmonies and arrangements are original to The Grand Quiz.
+
+## Sound effects and applause (build/sfx/, rendered by tools/music/sfx.py)
+
+Every sound effect is played by the same recorded instruments as the score (the CC0 libraries above: VSCO-2-CE,
+VCSL, D. Smolken bass), rendered offline and normalised by tier (stings about -17 LUFS momentary max, rewards -16,
+small UI -23, ticks -27). Bends (the muted-trombone "aww", the brass fall-off on time's up) re-pitch the recorded
+notes; swells and rolls are recorded rolls with a gain ramp. Nothing is synthesized.
+
+Recorded applause (badge wins and the final win only):
+
+| Recording | Author | Licence | Fetched from |
+|---|---|---|---|
+| "Sound Effects - Applause after a concert.ogg" | Amada44 (own work), Wikimedia Commons | CC0 1.0 | mirror in github.com/Elivl87/chatgpt-skills, `secondquest/public/shared/sfx/cc0/commons_crowd/` (its LICENSE_CC0.txt records the Commons licence) |
+| "277021 sandermotions applause-2.wav" | Sandermotions (Freesound 277021), Wikimedia Commons | CC0 1.0 | same mirror |
+
+Wikimedia Commons itself was not reachable from the build machine, so the licences were read from the mirror's
+licence file; worth a glance at the two Commons file pages before a public release. Rejected: wyzowl/sfx-kit
+applause (CC0, but synthesized by code), Oculus Audio Pack (CC BY 4.0, no applause).

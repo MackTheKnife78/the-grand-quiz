@@ -224,20 +224,21 @@ function showTip(t){let el=$('coach');if(!el){el=document.createElement('div');e
 /* speak any queued tips (inside a host() chain, so they never talk over another line) */
 async function tips(){while(tipQ.length){const t=tipQ.shift();showTip(t.l);await say(t.l,{kind:'rule'})}}
 
-/* ---------- sound effects ---------- */
-let AC=null;
-function tone(seq){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const t0=AC.currentTime;
-  for(const[f,st,du,type='sine',g=.15]of seq){const o=AC.createOscillator(),gn=AC.createGain();o.type=type;o.frequency.value=f;gn.gain.setValueAtTime(0,t0+st);gn.gain.linearRampToValueAtTime(g*VOL(),t0+st+.02);gn.gain.exponentialRampToValueAtTime(.001,t0+st+du);o.connect(gn).connect(AC.destination);o.start(t0+st);o.stop(t0+st+du+.05)}}catch(e){}}
+/* ---------- sound effects: recorded samples played BY NAME through the shared engine (build/sound.js) ---------- */
 const VOL=()=>F.sfx?1:0;
+const sfx=(n,a)=>{try{if(F.sfx&&window.GQ_SFX)window.GQ_SFX.play(n,a)}catch(e){}};
+let sfxK=0,sfxPh='';
 const SFX={
- tick:()=>tone([[900,0,.04,'square',.04]]),
- sting:()=>tone([[523,0,.18,'triangle'],[659,.09,.18,'triangle'],[784,.18,.3,'triangle']]),
- right:()=>tone([[660,0,.15],[880,.12,.35]]),
- wrong:()=>tone([[220,0,.25,'sawtooth',.06],[180,.15,.35,'sawtooth',.05]]),
- seal:()=>tone([[523,0,.15,'triangle'],[659,.12,.15,'triangle'],[784,.24,.15,'triangle'],[1047,.36,.5,'triangle']]),
- win:()=>tone([[523,0,.2],[659,.15,.2],[784,.3,.2],[1047,.45,.6],[784,.75,.2],[1047,.9,.8]]),
- timeup:()=>tone([[330,0,.6,'sawtooth',.07],[247,0,.6,'sawtooth',.05]]), /* time's-up horn (fx re-voices 330 saw as 'timeup') */
- lock:()=>tone([[196,0,.08,'square',.06]]) /* lock-in thunk (fx re-voices 196 square as 'lock') */
+ /* one clock-like tick, four moments: dice rattle, pawn step, table vote, list clock (read from the game state, not guessed) */
+ tick:()=>{const d=$('die'),ph=S&&S.phase||'';if(ph!==sfxPh){sfxK=0;sfxPh=ph}
+   if(d&&d.classList.contains('spin'))sfx('dice');else if(ph==='moving')sfx('hop',sfxK++);else if(S&&S.q&&S.q.table&&S.q.table.open)sfx('vote');else sfx('clock',sfxK++)},
+ sting:()=>sfx('sting',S&&S.q?{cat:S.q.c,hc:!!S.q.hc}:0),
+ right:()=>sfx('right'),
+ wrong:()=>sfx('wrong'),
+ seal:()=>sfx('seal'),   /* badge won: band hit + timpani + cymbal, then recorded applause */
+ win:()=>sfx('win'),     /* final win: band hit under the winner fanfare, recorded applause */
+ timeup:()=>sfx('timeup'), /* time's up: brass chord fall (waits for the think cue's final chord) */
+ lock:()=>sfx('lock')    /* lock-in: woodblock + rim click */
 };
 /* audio choreography switches (audio-director R1/R3 CHOICEs) */
 const WIN_ORDER='band';        /* 'band': fanfare first, host win line waits (A, recommended) | 'host': host speaks at once */

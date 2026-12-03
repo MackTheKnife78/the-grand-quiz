@@ -261,11 +261,16 @@ class Mix:
             ang = (p + 1) * math.pi / 4
             proc[k] = b * np.array([math.cos(ang), math.sin(ang)], np.float32) * math.sqrt(2) * db(ch.get('gain', 0))
         # mix by numbers: score.balance {'tpt,tptS': 0, 'drums': -6, ...} sets each group's weighted level (dB)
+        # score.fixgain {'part': linear gain} reuses another render's balance (think-cue endings must match their loop)
+        fix = getattr(score, 'fixgain', None) or {}
+        s.bal_gain = {}
         for grp, target in getattr(score, 'balance', {}).items():
-            ks = [k for k in grp.split(',') if k in proc]
+            ks = [k for k in grp.split(',') if k in proc and k not in fix]
             if not ks: continue
             g = db(target - lev(sum(proc[k] for k in ks)))
-            for k in ks: proc[k] = proc[k] * g
+            for k in ks: proc[k] = proc[k] * g; s.bal_gain[k] = g
+        for k, g in fix.items():
+            if k in proc: proc[k] = proc[k] * g
         for k, b in proc.items():
             out += b
             s.bus_rms[k] = round(lev(b), 1)

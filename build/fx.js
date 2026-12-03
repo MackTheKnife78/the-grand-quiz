@@ -23,132 +23,27 @@ const catIdx=c=>{if(typeof c==='number')return c;const i=CAT.findIndex(x=>x.name
 const player=p=>{const s=S();if(p==null)return s?s.players[s.turn]:null;if(typeof p==='number')return s&&s.players[p]||null;if(typeof p==='string')return s&&s.players.find(x=>x.name===p)||{name:p,col:'#ff3d7f'};return p};
 const center=el=>{const r=el.getBoundingClientRect();return[r.left+r.width/2,r.top+r.height/2,r]};
 
-/* ---------- sound design (WebAudio synthesis only, no samples) ----------
-   Signal chain: every cue -> MASTER (fx volume) -> DUCK (drops while the host speaks) -> compressor -> out.
-   The game's own beeps (game.js tone()) are intercepted at the oscillator level, classified
-   (tick / sting / right / wrong / seal / win) and re-voiced here, so there is never a double-up and
-   every cue still fires exactly when game logic says. Unknown beeps are replayed as soft plucks.
-   The game's "Sound effects: Off" setting silences everything. */
-const OrigAC=window.AudioContext||window.webkitAudioContext;
-let AC=null,MASTER=null,DUCK=null,QCTX=null;
-const AUDIO={log:[],ok:false};
+/* ---------- sound: recorded effects played BY NAME through the shared engine (build/sound.js) ----------
+   The engine owns the one AudioContext, the Effects bus, the volume plan and the ducking under the host; here we only
+   decide which effect a moment gets. Nothing is synthesized and nothing is guessed from pitch. The game's
+   "Sound effects: Off" setting and the gear's Effects volume are applied by the engine. */
+const SND=()=>window.GQ_SFX||null;
+let QCTX=null;
 const sfxOn=()=>{try{const f=JSON.parse(localStorage.getItem('grandquiz-v1-set')||'null');return !f||!('sfx' in f)||!!f.sfx}catch(e){return true}};
-const setVol=safe(()=>{if(MASTER)MASTER.gain.setTargetAtTime(Math.max(0,Math.min(1,+SET.vol||0))*.9,AC.currentTime,.04)});
-const ensure=()=>{if(!OrigAC)return null;try{if(!AC){AC=new OrigAC();const comp=AC.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=12;comp.ratio.value=4;comp.attack.value=.003;comp.release.value=.2;
-  MASTER=AC.createGain();DUCK=AC.createGain();MASTER.connect(DUCK).connect(comp).connect(AC.destination);AUDIO.ok=true;setVol();duck();try{hookWake()}catch(e){}}
-  if(AC.state==='suspended')AC.resume().catch(noop);return AC}catch(e){return null}};
-const ac=()=>{if(!sfxOn()||!(SET.vol>0))return null;if(AC&&AC.state==='closed'){AC=null;MASTER=null;DUCK=null}const a=ensure();return a&&a.state==='running'?a:null};
-['pointerdown','keydown','touchstart'].forEach(ev=>addEventListener(ev,()=>{if(sfxOn())ensure()},{capture:true,passive:true}));
-/* audio recovery: sleep, tab switch, a TV/headphone plug-in or an 'interrupted' context must not leave the show mute.
-   Resume (or rebuild, if closed) on statechange / visible / focus / devicechange, plus a 2 s watchdog while not running. */
-let wakeHooked=null;
-const wake=safe(()=>{if(!AC||document.hidden||!sfxOn()||!(SET.vol>0))return;if(AC.state==='closed'){AC=null;MASTER=null;DUCK=null;return ensure()}
-  if(AC.state!=='running')AC.resume().catch(noop)});
-const hookWake=safe(()=>{if(!AC||wakeHooked===AC)return;wakeHooked=AC;AC.addEventListener('statechange',()=>{if(AC&&AC.state!=='running')later(wake,50)})});
-document.addEventListener('visibilitychange',safe(()=>{if(!document.hidden)wake()}));addEventListener('focus',safe(()=>wake()));
-try{if(navigator.mediaDevices&&navigator.mediaDevices.addEventListener)navigator.mediaDevices.addEventListener('devicechange',safe(()=>later(wake,300)))}catch(e){}
-setInterval(safe(()=>{hookWake();if(AC&&AC.state!=='running')wake()}),2000);
-AUDIO.state=()=>AC?AC.state:'none';AUDIO.wake=wake;AUDIO.ctx=()=>AC;
-/* duck under the host's voice: caption bar has .talk while speaking */
-let duckT=0,duckF=0;const duckTo=safe(t=>{if(DUCK)DUCK.gain.setTargetAtTime(t?.25:1,AC.currentTime,t?.05:.25)});
-/* release held 650 ms so consecutive host lines do not make the effects pump */
-/* failsafe: a talk flag stuck on (lost onend) releases the duck after 12 s */
-const duck=safe(()=>{const c=$('cap');if(!DUCK||!c)return;const t=c.classList.contains('talk');clearTimeout(duckT);clearTimeout(duckF);if(t){duckTo(true);duckF=setTimeout(()=>duckTo(false),12000)}else duckT=setTimeout(()=>duckTo(false),650)});
-const noiseBuf=a=>{if(noiseBuf.b)return noiseBuf.b;const b=a.createBuffer(1,a.sampleRate*.6|0,a.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return noiseBuf.b=b};
-const M=n=>440*Math.pow(2,(n-69)/12);
-const env=(g,t,a,peak,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(Math.max(.0002,peak),t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
-function tn(a,f,t,d,o={}){const os=a.createOscillator(),g=a.createGain(),at=o.a||.008;os.type=o.type||'sine';os.frequency.setValueAtTime(f,t);
-  if(o.to)os.frequency.exponentialRampToValueAtTime(o.to,t+(o.glide||d));if(o.det)os.detune.value=o.det;let n=os;
-  if(o.lp){const fl=a.createBiquadFilter();fl.type='lowpass';fl.frequency.setValueAtTime(o.lp,t);if(o.lpTo)fl.frequency.exponentialRampToValueAtTime(o.lpTo,t+at+d*.5);os.connect(fl);n=fl}
-  n.connect(g);env(g,t,at,o.g||.1,d);g.connect(MASTER);os.start(t);os.stop(t+at+d+.05)}
-function nz(a,t,d,o={}){const s=a.createBufferSource(),f=a.createBiquadFilter(),g=a.createGain(),at=o.a||.003;s.buffer=noiseBuf(a);s.loop=true;f.type=o.ft||'bandpass';
-  f.frequency.setValueAtTime(o.f||2000,t);if(o.to)f.frequency.exponentialRampToValueAtTime(o.to,t+at+d);f.Q.value=o.q||1;env(g,t,at,o.g||.06,d);s.connect(f).connect(g).connect(MASTER);s.start(t,Math.random()*.4);s.stop(t+at+d+.05)}
-const bell=(a,f,t,d=.6,g=.08)=>{tn(a,f,t,d,{g});tn(a,f*2.01,t,d*.55,{g:g*.32});tn(a,f*3.98,t,d*.25,{g:g*.1})};
-const brass=(a,f,t,d=.3,g=.055)=>{tn(a,f,t,d,{type:'sawtooth',g,lp:f*1.5,lpTo:f*5,a:.025,det:-7});tn(a,f,t,d,{type:'sawtooth',g:g*.7,lp:f*1.5,lpTo:f*5,a:.03,det:8})};
-const pluck=(a,f,t,g=.08,d=.35)=>{tn(a,f,t,d,{type:'triangle',g,a:.003});tn(a,f*2,t,d*.35,{g:g*.3,a:.002})};
-const timp=(a,t,g=.22,f=110)=>{tn(a,f,t,.45,{g,to:f*.6,glide:.3,a:.004});nz(a,t,.08,{ft:'lowpass',f:500,g:g*.35})};
-const snare=(a,t,g=.05)=>{nz(a,t,.09,{ft:'highpass',f:1800,g});tn(a,190,t,.06,{type:'triangle',g:g*.8,a:.002,to:150})};
-const cymbal=(a,t,d=1,g=.04)=>{nz(a,t,d,{ft:'highpass',f:6500,g,a:.004});nz(a,t,d*.5,{f:9000,q:2,g:g*.6})};
-const STING=[
-  /* Places: open fifths on bells, like a map unfolding */
-  (a,t)=>{[79,86,91].forEach((n,i)=>bell(a,M(n),t+i*.09,.55,.07));tn(a,M(55),t,.7,{type:'triangle',g:.05,a:.05});tn(a,M(62),t,.7,{type:'triangle',g:.04,a:.05})},
-  /* Screen & Sound: little brass "studio logo" + snare */
-  (a,t)=>{[60,64,67].forEach((n,i)=>brass(a,M(n),t+i*.1,.14,.05));[60,64,67,72].forEach(n=>brass(a,M(n),t+.32,.55,.035));snare(a,t+.32,.06);cymbal(a,t+.32,.6,.02)},
-  /* History: stately low horn call + timpani */
-  (a,t)=>{timp(a,t,.18,73);brass(a,M(50),t,.3,.05);brass(a,M(57),t+.2,.3,.05);brass(a,M(62),t+.4,.6,.05);bell(a,M(74),t+.4,.8,.04)},
-  /* Arts & Letters: harp arpeggio, Cmaj9 */
-  (a,t)=>{[72,76,79,83,86].forEach((n,i)=>pluck(a,M(n),t+i*.055,.065));bell(a,M(88),t+.3,.9,.05)},
-  /* Science & Nature: bubbly glide + bleeps */
-  (a,t)=>{tn(a,300,t,.24,{g:.07,to:1200,glide:.22});[84,91,96].forEach((n,i)=>tn(a,M(n),t+.24+i*.06,.09,{type:'square',g:.025,lp:3500,a:.002}));tn(a,M(96),t+.42,.5,{g:.04,a:.01})},
-  /* Sports & Games: whistle then a stadium-organ "charge" */
-  (a,t)=>{tn(a,2300,t,.1,{g:.035,to:2500});tn(a,2300,t+.13,.12,{g:.035,to:2600});[67,72,76].forEach((n,i)=>tn(a,M(n),t+.3+i*.09,.07,{type:'square',g:.03,lp:2200,a:.003}));tn(a,M(79),t+.57,.35,{type:'square',g:.035,lp:2600,a:.004});snare(a,t+.57,.05)}
-];
-const CUE={
-  /* dice rattle: two tiny clicks per game tick, random pitch */
-  dice:a=>{const t=a.currentTime;for(let i=0;i<2;i++)nz(a,t+i*.024+Math.random()*.01,.025,{f:2200+Math.random()*3500,q:7,g:.11})},
-  /* pawn hop: woodblock "tok" that climbs as the pawn walks */
-  hop:(a,k)=>{const t=a.currentTime,n=72+((k||0)%7)*2;tn(a,M(n),t,.07,{type:'triangle',g:.08,a:.002,to:M(n-10),glide:.06});nz(a,t,.02,{f:1700,q:4,g:.03})},
-  /* list-timer clock: tick / tock */
-  clock:(a,k)=>{const t=a.currentTime;tn(a,(k||0)%2?1500:1150,t,.045,{type:'square',g:.025,lp:3200,a:.001})},
-  sting:(a,c)=>{const t=a.currentTime+.01;if(c==='hc'){[60,62,64,67,69,72,74,76,79,81,84].forEach((n,i)=>pluck(a,M(n),t+i*.035,.05,.3));bell(a,M(88),t+.4,.9,.05);return}(STING[c]||STING[0])(a,t)},
-  /* correct: bright two-bell chime + sparkle */
-  right:a=>{const t=a.currentTime;bell(a,M(88),t,.5,.09);bell(a,M(95),t+.09,.8,.08);nz(a,t+.09,.35,{f:8500,q:2,g:.02})},
-  /* wrong: soft, friendly "uh-oh" (no harsh buzz) */
-  wrong:a=>{const t=a.currentTime;tn(a,M(64),t,.16,{type:'triangle',g:.09,lp:1100,to:M(63),glide:.15});tn(a,M(60),t+.17,.32,{type:'triangle',g:.09,lp:900,to:M(57),glide:.3})},
-  /* seal: timpani + brass rise into a held major chord + cymbal */
-  seal:a=>{const t=a.currentTime;timp(a,t,.2,98);[60,64,67].forEach((n,i)=>brass(a,M(n),t+i*.12,.13,.05));[48,60,64,67,72].forEach(n=>brass(a,M(n),t+.38,1,.035));timp(a,t+.38,.22,65);cymbal(a,t+.38,1.1,.04);bell(a,M(84),t+.38,1.2,.05)},
-  /* steal chance: sneaky pizzicato creep */
-  steal:a=>{const t=a.currentTime;[64,65,66,67].forEach((n,i)=>pluck(a,M(n-12),t+i*.08,.07,.12));nz(a,t+.3,.25,{f:400,to:3000,q:1.5,g:.04});pluck(a,M(67),t+.4,.07,.3);pluck(a,M(73),t+.4,.05,.3)},
-  stolen:a=>{const t=a.currentTime;nz(a,t,.2,{f:600,to:5000,q:1.5,g:.04});[67,71,74,79].forEach((n,i)=>pluck(a,M(n),t+.12+i*.05,.06,.3))},
-  /* streak: riser that pops at the top */
-  streak:a=>{const t=a.currentTime;nz(a,t,.65,{f:400,to:7000,q:1.2,g:.05,a:.5});tn(a,M(60),t,.65,{type:'triangle',g:.04,to:M(84),glide:.65,a:.4});bell(a,M(96),t+.68,.6,.07);nz(a,t+.68,.3,{f:9000,q:2,g:.025})},
-  /* winner jingle: brass melody over timpani, big final chord */
-  win:a=>{const t=a.currentTime,mel=[[67,0,.14],[72,.15,.14],[76,.3,.14],[79,.45,.3],[76,.8,.14],[79,.95,.9]];
-    timp(a,t,.18,98);mel.forEach(([n,s,d])=>{brass(a,M(n),t+s,d,.05);bell(a,M(n+12),t+s,d+.2,.03)});
-    [0,.15,.3,.45].forEach(s=>snare(a,t+s,.035));[48,55,60,64,67,72].forEach(n=>brass(a,M(n),t+.95,1.4,.03));timp(a,t+.95,.24,65);cymbal(a,t+.95,1.6,.05)},
-  /* drum roll / tension rise, ends on a crash. d=seconds */
-  drumroll:(a,d=1.1)=>{const t=a.currentTime;let x=0,i=0;while(x<d){const k=x/d;snare(a,t+x,.012+.05*k);x+=.085-.05*k;i++}
-    tn(a,M(48),t,d,{type:'triangle',g:.05,to:M(55),glide:d,a:d*.8});cymbal(a,t+d,.9,.045);timp(a,t+d,.2,73)},
-  /* time's up: a short two-note game-show horn, falling at the end (not the friendly 'wrong' uh-oh) */
-  timeup:a=>{const t=a.currentTime;[[50,0],[57,0],[62,0],[66,0]].forEach(([n])=>{tn(a,M(n),t,.55,{type:'sawtooth',g:.035,lp:M(n)*2,lpTo:M(n)*6,a:.02,det:-6,to:M(n)*.94,glide:.6});tn(a,M(n),t,.55,{type:'sawtooth',g:.025,lp:M(n)*2,lpTo:M(n)*6,a:.03,det:7,to:M(n)*.94,glide:.6})});nz(a,t,.25,{ft:'lowpass',f:700,g:.04})},
-  /* lock-in: a dry low thunk, the sound of an answer being committed */
-  lock:a=>{const t=a.currentTime;tn(a,98,t,.12,{type:'square',g:.06,lp:520,a:.002,to:70,glide:.1});timp(a,t,.14,92);nz(a,t,.03,{ft:'lowpass',f:1400,g:.05})},
-  coin:a=>{const t=a.currentTime;bell(a,M(83),t,.12,.06);bell(a,M(88),t+.07,.5,.07)},
-  /* roll call: one rising pentatonic pluck per name */
-  call:(a,k)=>{const t=a.currentTime,sc=[60,62,64,67,69,72,74,76];const n=sc[(k||0)%sc.length]+12;pluck(a,M(n),t,.08,.4);bell(a,M(n+12),t+.02,.4,.03)},
-  /* award stamp: timp hit + brass stab */
-  award:(a,k)=>{const t=a.currentTime;timp(a,t,.2,82);[60,64,67].forEach(n=>brass(a,M(n+((k||0)%3)*2),t,.4,.035));cymbal(a,t,.5,.025)},
-  /* table vote: soft pop per vote, and a reveal chord */
-  vote:a=>{const t=a.currentTime;tn(a,M(79),t,.08,{g:.06,to:M(84),glide:.05})},
-  reveal:a=>{const t=a.currentTime;bell(a,M(84),t,.7,.07);bell(a,M(88),t,.7,.06);bell(a,M(91),t,.9,.06);cymbal(a,t,.6,.02)}
-};
-const cue=safe((name,arg,delay=0)=>{const go=safe(()=>{const a=ac();AUDIO.log.push(name);if(AUDIO.log.length>60)AUDIO.log.shift();if(!a||!MASTER||!CUE[name])return;CUE[name](a,arg)});delay?later(go,delay*1000):go()});
-const AU={whoosh:safe(()=>{const a=ac();if(a)nz(a,a.currentTime,.4,{f:300,to:2600,q:1.2,g:.05,a:.12})}),thud:safe(()=>{const a=ac();if(a)timp(a,a.currentTime,.2,120)}),
-  pop:safe(()=>{const a=ac();if(a)nz(a,a.currentTime,.35,{ft:'lowpass',f:900+Math.random()*900,g:.1})}),clack:safe(()=>{const a=ac();if(a)tn(a,420,a.currentTime,.08,{type:'triangle',g:.07,to:180,glide:.06})})};
-/* intercept game.js beeps: wrap AudioContext so the game's context gets a classifying createOscillator */
-let stepK=0,clockK=0,lastPh='';
-const route=safe(b=>{if(!b.length)return;
-  /* lock-in thunk (196 square) may share a microtask with the reveal: play it now, the rest a beat later */
-  const isLock=n=>Math.round(n.f)===196&&n.type==='square';if(b.some(isLock)){cue('lock');const r=b.filter(n=>!isLock(n));if(r.length)later(()=>route(r),250);return}
-  if(Math.round(b[0].f)===330&&b[0].type==='sawtooth')return cue('timeup');
-  /* win jingle (5+ sine notes from 523) wins over a seal that fired in the same tick */
-  if(b.filter(n=>n.type==='sine'&&Math.round(n.f)===523).length&&b.filter(n=>n.type==='sine').length>=5)return cue('win');
-  const f0=Math.round(b[0].f),ty=b[0].type,s=S(),ph=s&&s.phase||'';if(ph!==lastPh){stepK=0;lastPh=ph}
-  if(b.length===1&&f0===900){const die=$('die');if(die&&die.classList.contains('spin'))cue('dice');else if(ph==='moving')cue('hop',stepK++);else cue('clock',clockK++);return}
-  if(f0===523&&ty==='triangle'){if(b.length>=4)return cue('seal');const q=s&&s.q;const c=QCTX&&QCTX.cat!=null?QCTX.cat:q?q.c:0;cue('sting',(q&&q.hc)||(QCTX&&QCTX.hc)?'hc':c);return}
-  if(f0===660&&ty==='sine')return cue('right');
-  if(f0===220)return cue('wrong');
-  if(f0===523&&ty==='sine'&&b.length>=5)return cue('win');
-  /* unknown game cue (e.g. new screens): replay its notes softly through our mix */
-  const a=ac();AUDIO.log.push('other');if(a)b.forEach(n=>pluck(a,n.f,a.currentTime+Math.max(0,n.off||0),.06,.3))});
-if(OrigAC){try{
-  const W=class extends OrigAC{constructor(...x){super(...x);try{patchCtx(this)}catch(e){}}};
-  function patchCtx(ctx){const orig=ctx.createOscillator.bind(ctx);let batch=null;
-    ctx.createOscillator=function(){const o=orig();if(!AUDIO.take)return o;const st=o.start.bind(o),sp=o.stop.bind(o);let m=false;
-      o.start=function(w){if(!AUDIO.take||!OrigAC)return st(w);m=true;if(!batch){batch=[];queueMicrotask(()=>{const bb=batch;batch=null;route(bb)})}batch.push({f:o.frequency.value,type:o.type,off:(w||0)-ctx.currentTime});};
-      o.stop=function(w){if(m)return;return sp(w)};return o}}
-  window.AudioContext=W;if(window.webkitAudioContext)window.webkitAudioContext=W;AUDIO.take=true;
-}catch(e){AUDIO.take=false}}
+const AUDIO={log:(SND()&&SND().log)||[],ok:!!SND()};
+const setVol=safe(()=>{const E=SND();if(E)E.setEffectsVol(+SET.vol||0)});
+const ensure=()=>{const E=SND();if(!E)return null;const a=E.ctx();if(a&&a.state!=='running')E.resume();return a};
+AUDIO.state=()=>{const E=SND();return E?E.state():'none'};AUDIO.wake=()=>{const E=SND();if(E)E.wake()};AUDIO.ctx=()=>{const E=SND();return E?E.ctx():null};
+/* fx moment -> engine name (the engine maps names to the recorded files) */
+const CUE={dice:'dice',hop:'hop',clock:'clock',sting:'sting',right:'right',wrong:'wrong',seal:'seal',steal:'steal',stolen:'stolen',streak:'streak',
+  win:'win',drumroll:'board-drumroll',timeup:'timeup',lock:'lock',coin:'coin',call:'call',award:'award',vote:'vote',reveal:'table-reveal'};
+const cue=safe((name,arg,delay=0)=>{const go=safe(()=>{const E=SND();if(!E){AUDIO.log.push(name);return}E.play(CUE[name]||name,arg,{log:name})});delay?later(go,delay*1000):go()});
+/* small unlogged touches under the animations */
+const AU={whoosh:safe(()=>{const E=SND();if(E)E.play('whoosh')}),thud:safe(()=>{const E=SND();if(E)E.play('thud')}),
+  pop:safe(()=>{const E=SND();if(E)E.play('pop')}),clack:safe(()=>{const E=SND();if(E)E.play('clack')})};
+setVol();
+/* next player's turn: a quiet harp pickup (not on resume) */
+document.addEventListener('gq:turn',safe(e=>{const d=e&&e.detail;if(d&&d.resumed)return;if(gate('sturn',2500))cue('turn')}));
 
 /* ---------- particle canvas (single canvas, capped, sleeps when idle) ---------- */
 const cv=document.createElement('canvas');cv.id='fx-canvas';cv.setAttribute('aria-hidden','true');document.body.appendChild(cv);
@@ -320,8 +215,6 @@ on('gq:turn',d=>showBanner(player(d.player)));
 on('gq:win',()=>fireworks());
 on('gq:round',d=>{if(d.name)moment(String(d.name).toUpperCase()+'!',d.round===3?'ONE '+NM.ONE+' FROM VICTORY':'',GOLD,{punch:d.round===3,n:30,sp:320,wait:400})});
 
-/* ---------- duck SFX while the host talks ---------- */
-const capEl=$('cap');if(capEl)new MutationObserver(duck).observe(capEl,{attributes:true,attributeFilter:['class']});
 
 /* ---------- colour-blind helper: icons on empty seal slots, initials on pawns ---------- */
 const initials=safe(names=>{const out=names.map(n=>(String(n||'?').trim()[0]||'?').toUpperCase());return out.map((x,i)=>out.filter(y=>y===x).length>1?String(names[i]||'?').trim().slice(0,2).replace(/^./,c=>c.toUpperCase()):x)});
@@ -347,6 +240,7 @@ gear.innerHTML=`<button type="button" class="fx-gbtn" aria-expanded="false" aria
   <label class="fx-row" for="fx-vol"><span>Effects volume</span><output id="fx-volo"></output></label>
   <input type="range" id="fx-vol" min="0" max="100" step="5">
   <button type="button" class="fx-test" id="fx-test">Play a test sound</button></div>
+  <label class="fx-chk"><input type="checkbox" id="fx-dlg"> <span>Dialogue boost<small>Lifts the host and pulls the music and effects further back while he talks. For noisy rooms and young players</small></span></label>
   <label class="fx-chk"><input type="checkbox" id="fx-big"> <span>Large text<small>Bigger questions, answers and host captions, for reading from the sofa</small></span></label>
   <label class="fx-chk"><input type="checkbox" id="fx-cb"> <span>Colour-blind helper<small>Adds subject icons and patterns where colour carries meaning</small></span></label>
   <h3 style="margin-top:12px">Flagged questions <span id="fx-flagn"></span></h3>
@@ -359,7 +253,7 @@ const gbtn=gear.querySelector('.fx-gbtn'),gpanel=gear.querySelector('.fx-gpanel'
 const syncGear=safe(()=>{gear.querySelectorAll('[data-fxmode]').forEach(b=>b.setAttribute('aria-checked',String(b.dataset.fxmode===SET.mode)));
   const v=Math.round((+SET.vol||0)*100);gear.querySelector('#fx-vol').value=v;gear.querySelector('#fx-volo').textContent=v+'%';gear.querySelector('#fx-cb').checked=!!SET.cb;{const bt=gear.querySelector('#fx-big');if(bt)bt.checked=!!(window.__poly&&window.__poly.bigText);}
   const G=window.__poly||{},so=sfxOn(),hc=gear.querySelector('#fx-host'),hr=gear.querySelector('#fx-hvol'),hv=Math.round((G.hostVol==null?1:G.hostVol)*100);
-  gear.querySelector('#fx-sfx').checked=so;gear.querySelector('#fx-vol').disabled=!so;hc.checked=G.hostOn!==false;hr.value=hv;hr.disabled=!hc.checked;gear.querySelector('#fx-hvolo').textContent=hv+'%';syncFlags()});
+  {const dl=gear.querySelector('#fx-dlg'),E=SND();dl.checked=!!(E&&E.boost());dl.disabled=!E}gear.querySelector('#fx-sfx').checked=so;gear.querySelector('#fx-vol').disabled=!so;hc.checked=G.hostOn!==false;hr.value=hv;hr.disabled=!hc.checked;gear.querySelector('#fx-hvolo').textContent=hv+'%';syncFlags()});
 const flagList=()=>{try{const a=JSON.parse(localStorage.getItem('grandquiz-flags')||'[]');return Array.isArray(a)?a:[]}catch(e){return[]}};
 const flagText=a=>a.map(f=>`${f.id}\t${new Date(f.t).toISOString().slice(0,16).replace('T',' ')}\t${f.verdict||''}\t${f.q||''}`).join('\n');
 const syncFlags=safe(()=>{const a=flagList(),ul=gear.querySelector('#fx-flags');gear.querySelector('#fx-flagn').textContent=a.length?`(${a.length})`:'';gear.querySelector('#fx-flagnone').hidden=!!a.length;
@@ -370,8 +264,9 @@ gear.addEventListener('click',safe(e=>{const m=e.target.closest('[data-fxmode]')
   if(e.target.closest('#fx-test')){ensure();later(()=>cue('right'),60)}}));
 gear.querySelector('#fx-vol').addEventListener('input',safe(e=>{SET.vol=(+e.target.value||0)/100;saveSet();setVol();syncGear()}));
 gear.querySelector('#fx-vol').addEventListener('change',safe(()=>cue('coin')));
+gear.querySelector('#fx-dlg').addEventListener('change',safe(e=>{const E=SND();if(E)E.setBoost(e.target.checked);syncGear()}));
 gear.querySelector('#fx-big').addEventListener('change',safe(e=>{if(window.__poly&&window.__poly.setText)window.__poly.setText(e.target.checked)}));
-gear.querySelector('#fx-sfx').addEventListener('change',safe(e=>{const G=window.__poly;if(G&&G.setSfx)G.setSfx(e.target.checked);syncGear()}));
+gear.querySelector('#fx-sfx').addEventListener('change',safe(e=>{const G=window.__poly;if(G&&G.setSfx)G.setSfx(e.target.checked);const E=SND();if(E)E.refresh();syncGear()}));
 gear.querySelector('#fx-host').addEventListener('change',safe(e=>{const G=window.__poly;if(G&&G.setHost)G.setHost(e.target.checked);syncGear()}));
 gear.querySelector('#fx-hvol').addEventListener('input',safe(e=>{const G=window.__poly;if(G&&G.setHostVol)G.setHostVol((+e.target.value||0)/100);syncGear()}));
 gear.querySelector('#fx-flagcopy').addEventListener('click',safe(()=>{const t=flagText(flagList()),b=gear.querySelector('#fx-flagcopy');const ok=()=>{b.textContent='Copied';later(()=>{b.textContent='Copy list'},1500)};

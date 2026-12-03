@@ -1,5 +1,5 @@
 /* r5 music: recorded-instrument tracks are the default score, decode, loop seamlessly, sit at a sane level,
-   and fall back to the synth score on ?music=synth or when a track will not decode */
+   and never fall back to a synthesized score (a broken track stays silent, the rest plays) */
 const {chromium}=require('playwright');const fs=require('fs'),path=require('path'),os=require('os');
 const root=process.env.GQ_ROOT||path.join(__dirname,'..');const url='file://'+root+'/dist/index.html';
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const errs=[],info=[];
@@ -35,25 +35,26 @@ const rms=(p,ms)=>p.evaluate(async ms=>{let s=0,n=0;const t=performance.now();wh
  await p.evaluate(()=>{window.__poly.S.players.forEach(pl=>pl.st=pl.st||{q:1,ok:1,steals:0,hard:0,best:1,maxDef:0});window.__poly.showWin(0)});
  await p.waitForTimeout(800);A(await p.evaluate(()=>window.__music.playing==='winner'),'winner track not playing');
  const w=await rms(p,1500);A(w>.008,'winner fanfare silent '+w);
- /* engine switch at runtime */
- await p.evaluate(()=>window.__music.setMode('synth'));await p.waitForTimeout(700);
- A(await p.evaluate(()=>window.__music.mode()==='synth'&&window.__music.playing==='winner'),'setMode synth failed');
- await p.evaluate(()=>window.__music.setMode('tracks'));await p.waitForTimeout(700);
- A(await p.evaluate(()=>window.__music.mode()==='tracks'&&window.__music.playing==='winner'),'setMode tracks failed');
+ /* no synthesized score any more: setMode is a no-op and the mode stays 'tracks' */
+ await p.evaluate(()=>window.__music.setMode('synth'));await p.waitForTimeout(400);
+ A(await p.evaluate(()=>window.__music.mode()==='tracks'&&window.__music.playing==='winner'),'setMode must not leave the recorded score');
  await p.evaluate(()=>localStorage.removeItem('grandquiz-music'));await p.close()}
 
-/* 3. ?music=synth keeps the old procedural score */
-{const p=await open(url+'?music=synth');await p.waitForTimeout(800);
- const m=await p.evaluate(()=>({mode:window.__music.mode(),pl:window.__music.playing}));A(m.mode==='synth'&&m.pl==='menu','?music=synth did not play the synth menu '+JSON.stringify(m));
- A(await rms(p,1000)>.0005,'synth menu silent');await p.close()}
+/* 3. ?music=synth is ignored: everything audible is recorded */
+{const p=await open(url+'?music=synth');await p.waitForTimeout(1500);
+ const m=await p.evaluate(()=>({mode:window.__music.mode(),pl:window.__music.playing}));A(m.mode==='tracks'&&m.pl==='menu','?music=synth should still play the recorded menu '+JSON.stringify(m));
+ A(await rms(p,1000)>.002,'recorded menu silent');await p.close()}
 
-/* 4. a track that will not decode falls back to the synth (no silence, no page error) */
+/* 4. a track that will not decode stays silent without breaking anything; the other cues still play */
 {const html=fs.readFileSync(root+'/dist/index.html','utf8').replace(/("menu":\{[^}]*?"src":")data:audio\/mpeg;base64,[A-Za-z0-9+/=]+/,'$1data:audio/mpeg;base64,AAAAAAAA');
  const tmp=path.join(os.tmpdir(),'gq-music-broken.html');fs.writeFileSync(tmp,html);
  const p=await open('file://'+tmp);await p.waitForTimeout(2500);
- const m=await p.evaluate(()=>({mode:window.__music.mode(),pl:window.__music.playing,err:window.__music.trackErrors}));info.push('broken track '+JSON.stringify(m));
- A(m.mode==='synth'&&m.pl==='menu'&&m.err>0,'broken track did not fall back to the synth '+JSON.stringify(m));
- A(await rms(p,1000)>.0005,'fallback synth silent');await p.close();fs.unlinkSync(tmp)}
+ const m=await p.evaluate(()=>({mode:window.__music.mode(),pl:window.__music.playing,err:window.__music.trackErrors,t:window.__music.tracks()}));info.push('broken track '+JSON.stringify(m));
+ A(m.mode==='tracks'&&m.err>0&&m.t.failed.includes('menu')&&!m.pl,'broken menu track should fail quietly '+JSON.stringify(m));
+ await p.click('#startBtn');await p.waitForTimeout(300);if(await p.$('#confirmNewBtn'))await p.click('#confirmNewBtn').catch(()=>{});
+ if(await p.isVisible('#iov.on'))await p.click('#introGo');await p.waitForTimeout(1200);
+ A(await p.evaluate(()=>window.__music.playing==='bed'),'bed did not play after a broken menu track');
+ A(await rms(p,1000)>.002,'bed silent after a broken menu track');await p.close();fs.unlinkSync(tmp)}
 
 console.log(info.join('\n'));
 const real=errs.filter(e=>!/EncodingError|Unable to decode/.test(e));

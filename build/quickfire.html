@@ -146,6 +146,7 @@ details.opts-set summary{cursor:pointer;font-size:16px;font-weight:800;letter-sp
 <div id="cap" role="status"><b>JACKPOT JACK</b><span></span></div>
 <div id="paused" hidden>Paused · press P to carry on</div>
 __MANIFEST__
+__SOUND__
 <script type="application/json" id="qfqs">__QS__</script>
 <script>
 __QRCODE__
@@ -262,16 +263,12 @@ function askText(q,opts){if(q.t==='tf')return 'True or false: '+q.q;if(q.t==='fi
   return `${q.q} Is it ${opts.map((x,j)=>`${LET[j]}, ${x}`).slice(0,-1).join('; ')}; or ${LET[opts.length-1]}, ${opts[opts.length-1]}?`}
 
 /* ---------- sound: recorded cues from window.GQ_SFX (the studio sound kit) when it is loaded.
-   Without it, only the few quiet blips this page always had play, everything else stays silent. ---------- */
-let AC=null;function ac(){if(!AC){try{AC=new (window.AudioContext||window.webkitAudioContext)()}catch(e){}}if(AC&&AC.state==='suspended')AC.resume();return AC}
-function tone(f,d,type='sine',v=.08,at=0){const c=ac();if(!c)return;const o=c.createOscillator(),g=c.createGain(),t=c.currentTime+at;o.type=type;o.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+.01);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g).connect(c.destination);o.start(t);o.stop(t+d+.05)}
-const OLD={tick:()=>tone(1200,.06,'square',.03),lock:()=>{tone(660,.08,'triangle',.07);tone(990,.1,'triangle',.06,.06)},
-  reveal:()=>{[784,988,1175,1568].forEach((f,i)=>tone(f,.5,'triangle',.07,i*.08))},
-  'lobby-join':()=>{tone(523,.1,'triangle',.07);tone(784,.16,'triangle',.07,.08)},'applause-win':()=>{[523,659,784,1047,784,1047].forEach((f,i)=>tone(f,.35,'triangle',.07,i*.14))}};
+   Without it the page stays silent. ---------- */
+/* no synthesized fallback (recorded sounds only): without GQ_SFX the page is silent */
+function ac(){try{window.GQ_SFX&&GQ_SFX.unlock&&GQ_SFX.unlock()}catch(e){}}
 const sfxLog=[];
-function sfx(name){sfxLog.push(name);if(sfxLog.length>200)sfxLog.shift();
-  try{if(window.GQ_SFX&&typeof GQ_SFX.play==='function'){GQ_SFX.play(name);return}}catch(e){}
-  try{OLD[name]&&OLD[name]()}catch(e){}}
+function sfx(name,arg){sfxLog.push(name);if(sfxLog.length>200)sfxLog.shift();
+  try{if(window.GQ_SFX&&typeof GQ_SFX.play==='function'){GQ_SFX.play(name,arg)}}catch(e){}}
 
 /* ---------- players ---------- */
 const live=p=>seen[p.dev]!=null&&seen[p.dev]<8000;
@@ -459,7 +456,7 @@ async function askOne(q,opt,my){
   const reading=P.voice?say(text,askChain(q,opts),true):sleep(W(Math.min(4500,1200+text.length*28)));
   await waitOr(reading,W(P.voice?Math.min(18000,3000+words*430):5000));if(my!==run)return;
   await holdIfPaused();if(my!==run)return;
-  G.open=true;clockAt=now();deadline=clockAt+allowed();sfx('think-start');renderQ();
+  G.open=true;clockAt=now();deadline=clockAt+allowed();sfx('think-start',{secs:cur.secs});renderQ();
   let lastS=-1,nudged=false;
   const why=await new Promise(r=>{const i=setInterval(()=>{
       if(my!==run||G.phase!=='ask'){clearInterval(i);r('x');return}

@@ -1,4 +1,4 @@
-/* r3 audio lane: win choreography, time's-up horn, lock-in thunk, duck, resume cue state, music-off suspend, audio recovery */
+/* r3 audio lane (updated r6: one shared engine, effects by name): win choreography, time's-up horn, lock-in thunk, duck, resume cue state, music-off suspend, audio recovery */
 const {chromium}=require('playwright');
 const root=process.env.GQ_ROOT;
 (async()=>{const b=await chromium.launch({args:['--autoplay-policy=no-user-gesture-required']});const p=await b.newPage({viewport:{width:1200,height:900}});
@@ -27,10 +27,9 @@ await p.evaluate(()=>window.__fx.play('coin'));await p.waitForTimeout(200);
  await p.waitForTimeout(10600);A(await p.evaluate(()=>window.__music.ducked===false),'12 s duck failsafe did not release');
  await p.evaluate(()=>document.getElementById('cap').classList.remove('talk'))}
 
-/* fx router: win jingle recognised even when batched with a seal in the same tick */
-{await clr();await p.evaluate(()=>{const c=new AudioContext(),t=c.currentTime;const go=(f,ty)=>{const o=c.createOscillator();o.type=ty;o.frequency.value=f;o.start(t);o.stop(t+.1)};
-  [523,659,784,1047].forEach(f=>go(f,'triangle'));[523,659,784,1047,784,1047].forEach(f=>go(f,'sine'))});
- await p.waitForTimeout(100);const l=await log();A(l.includes('win')&&!l.includes('seal'),'batched seal+win not routed to win '+l)}
+/* effects are played by name (no pitch classifier left on any context) */
+{await clr();const r=await p.evaluate(()=>{const c=new AudioContext();const o=c.createOscillator();const own=Object.prototype.hasOwnProperty.call(c,'createOscillator');c.close();return{own,named:window.GQ_SFX.play('seal')}});
+ const l=await log();A(!r.own,'an AudioContext still has a patched createOscillator');A(r.named&&l.includes('seal'),'GQ_SFX.play(seal) did not play by name '+l)}
 
 /* start a game */
 await p.click('#startBtn');await p.waitForTimeout(300);if(await p.$('#confirmNewBtn'))await p.click('#confirmNewBtn');await p.waitForTimeout(300);
@@ -71,7 +70,7 @@ const finalSetup=()=>p.evaluate(()=>{const S=window.__poly.S,pl=S.players[S.turn
 
 /* R6 release: music off -> context suspended, scheduler stopped; on -> running again */
 {await p.evaluate(()=>document.querySelector('.fx-gbtn').click());await p.click('#mu-on');await p.waitForTimeout(1300);
- let st=await p.evaluate(()=>({s:window.__music.state(),sch:window.__music.sched(),pl:window.__music.playing}));A(st.s==='suspended'&&!st.sch&&!st.pl,'music off should suspend ctx and stop scheduler '+JSON.stringify(st));
+ await p.waitForTimeout(500);let st=await p.evaluate(()=>({s:window.__music.state(),sch:window.__music.sched(),pl:window.__music.playing}));A(st.s==='running'&&!st.sch&&!st.pl,'music off should stop every player (the shared engine stays up for effects) '+JSON.stringify(st));
  await p.click('#mu-on');await p.waitForTimeout(800);st=await p.evaluate(()=>({s:window.__music.state(),sch:window.__music.sched(),pl:window.__music.playing}));A(st.s==='running'&&st.sch&&st.pl==='winner','music on should resume '+JSON.stringify(st));
  await p.evaluate(()=>document.querySelector('.fx-gbtn').click())}
 

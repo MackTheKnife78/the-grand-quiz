@@ -1,0 +1,323 @@
+{
+ "files": {
+  "sfx_board_correct": {
+   "tier": "sting",
+   "dur": 1.697,
+   "lufs": -17.0,
+   "gain": -37.2,
+   "doc": "vibes + glockenspiel: a bright rising major sixth with a soft chord under it"
+  },
+  "sfx_board_wrong": {
+   "tier": "sting",
+   "dur": 1.797,
+   "lufs": -17.0,
+   "gain": -31.8,
+   "doc": "a soft, kind muted-trombone 'aww' (cup-mute colour, wah closing), cushioned by a low vibes third"
+  },
+  "sfx_board_timeup": {
+   "tier": "sting",
+   "dur": 1.401,
+   "lufs": -17.0,
+   "gain": -35.3,
+   "doc": "time's up: a short brass chord that falls off (trumpets, trombones), rim shot and kick under it"
+  },
+  "sfx_board_lock": {
+   "tier": "ui",
+   "dur": 0.596,
+   "lufs": -23.0,
+   "gain": -40.9,
+   "doc": "lock-in: a dry woodblock and a rim click together"
+  },
+  "sfx_board_badge": {
+   "tier": "reward",
+   "dur": 2.179,
+   "lufs": -16.0,
+   "gain": -36.3,
+   "doc": "badge won: timpani roll into a full band hit (brass chord, kick, crash) and a timpani stroke"
+  },
+  "sfx_board_winner": {
+   "tier": "reward",
+   "dur": 2.389,
+   "lufs": -16.0,
+   "gain": -37.8,
+   "doc": "winner hit under the fanfare: kick, crash and timpani (the music track plays the tune)"
+  },
+  "sfx_board_steal": {
+   "tier": "sting",
+   "dur": 1.242,
+   "lufs": -17.0,
+   "gain": -37.7,
+   "doc": "steal chance: sneaky pizzicato creep up a chromatic line, xylophone wink at the top"
+  },
+  "sfx_board_stolen": {
+   "tier": "sting",
+   "dur": 1.664,
+   "lufs": -17.0,
+   "gain": -37.9,
+   "doc": "steal made: harp run up into a glockenspiel and vibes button"
+  },
+  "sfx_board_dice": {
+   "tier": "tick",
+   "dur": 0.541,
+   "lufs": -27.0,
+   "gain": -46.5,
+   "doc": "one dice-rattle tick: a short shaker shake (the game rattles it nine times, varied in pitch)"
+  },
+  "sfx_board_step": {
+   "tier": "tick",
+   "dur": 0.656,
+   "lufs": -27.0,
+   "gain": -42.3,
+   "doc": "pawn step: one soft marimba note (re-pitched a scale step higher per square in the game)"
+  },
+  "sfx_board_tick": {
+   "tier": "tick",
+   "dur": 0.549,
+   "lufs": -27.0,
+   "gain": -45.3,
+   "doc": "clock tick (last five seconds of a rapid list): high woodblock"
+  },
+  "sfx_board_turn": {
+   "tier": "ui",
+   "dur": 1.079,
+   "lufs": -23.0,
+   "gain": -39.6,
+   "doc": "next player's turn: a quiet harp and vibes pickup"
+  },
+  "sfx_board_coin": {
+   "tier": "ui",
+   "dur": 1.081,
+   "lufs": -23.0,
+   "gain": -41.4,
+   "doc": "lifeline token: two glockenspiel notes"
+  },
+  "sfx_board_call": {
+   "tier": "ui",
+   "dur": 1.149,
+   "lufs": -23.0,
+   "gain": -37.7,
+   "doc": "roll call: one harp pluck with a celesta shine (re-pitched up a pentatonic step per player)"
+  },
+  "sfx_board_award": {
+   "tier": "sting",
+   "dur": 1.004,
+   "lufs": -17.0,
+   "gain": -38.3,
+   "doc": "end-of-game award stamp: timpani and a brass stab"
+  },
+  "sfx_board_vote": {
+   "tier": "ui",
+   "dur": 0.549,
+   "lufs": -23.0,
+   "gain": -37.6,
+   "doc": "table vote: a marimba pop"
+  },
+  "sfx_board_reveal": {
+   "tier": "sting",
+   "dur": 1.825,
+   "lufs": -17.0,
+   "gain": -36.7,
+   "doc": "answer / result reveal: vibes and glockenspiel chord over a short cymbal swell"
+  },
+  "sfx_board_drumroll": {
+   "tier": "sting",
+   "dur": 2.5,
+   "lufs": -17.0,
+   "gain": -38.7,
+   "doc": "snare roll crescendo into a crash and a timpani stroke"
+  },
+  "sfx_board_streak": {
+   "tier": "sting",
+   "dur": 1.493,
+   "lufs": -17.0,
+   "gain": -36.4,
+   "doc": "streak of three: harp glissando up, glockenspiel and crash on the top"
+  },
+  "sfx_ui_whoosh": {
+   "tier": "tick",
+   "dur": 1.052,
+   "lufs": -27.0,
+   "gain": -45.7,
+   "doc": "banner whoosh: the tail end of a cymbal crescendo"
+  },
+  "sfx_ui_thud": {
+   "tier": "ui",
+   "dur": 0.969,
+   "lufs": -23.0,
+   "gain": -42.2,
+   "doc": "big moment thud: one timpani stroke"
+  },
+  "sfx_ui_pop": {
+   "tier": "tick",
+   "dur": 0.797,
+   "lufs": -27.0,
+   "gain": -47.5,
+   "doc": "firework pop: a handclap and a low tom"
+  },
+  "sfx_ui_clack": {
+   "tier": "tick",
+   "dur": 0.596,
+   "lufs": -27.0,
+   "gain": -45.5,
+   "doc": "die settles: low woodblock"
+  },
+  "sfx_sting_places": {
+   "tier": "sting",
+   "dur": 1.9,
+   "lufs": -17.0,
+   "gain": -36.0,
+   "doc": "Places: open fifths on glockenspiel and harp, like a map unfolding"
+  },
+  "sfx_sting_screen": {
+   "tier": "sting",
+   "dur": 1.624,
+   "lufs": -17.0,
+   "gain": -36.7,
+   "doc": "Screen & Sound: a little brass 'studio logo' with a snare and cymbal"
+  },
+  "sfx_sting_history": {
+   "tier": "sting",
+   "dur": 1.934,
+   "lufs": -17.0,
+   "gain": -32.9,
+   "doc": "History: a stately French horn call over a timpani stroke"
+  },
+  "sfx_sting_arts": {
+   "tier": "sting",
+   "dur": 1.731,
+   "lufs": -17.0,
+   "gain": -33.2,
+   "doc": "Arts & Letters: a harp arpeggio (C major 9) with a celesta sparkle"
+  },
+  "sfx_sting_science": {
+   "tier": "sting",
+   "dur": 1.725,
+   "lufs": -17.0,
+   "gain": -37.1,
+   "doc": "Science & Nature: a bubbly xylophone and marimba run that pops on the glockenspiel"
+  },
+  "sfx_sting_sports": {
+   "tier": "sting",
+   "dur": 1.74,
+   "lufs": -17.0,
+   "gain": -35.9,
+   "doc": "Sports & Games: tom-tom pickup into a brass 'charge' of our own"
+  },
+  "sfx_sting_hard": {
+   "tier": "sting",
+   "dur": 1.843,
+   "lufs": -17.0,
+   "gain": -35.4,
+   "doc": "Hard challenge: low strings and a pizzicato climb that lands on a horn and timpani accent"
+  },
+  "sfx_qf_join": {
+   "tier": "ui",
+   "dur": 1.04,
+   "lufs": -23.0,
+   "gain": -39.8,
+   "doc": "a player joins the lobby: one pizzicato and harp pluck (re-pitched per player)"
+  },
+  "sfx_qf_thinkstart": {
+   "tier": "sting",
+   "dur": 1.806,
+   "lufs": -17.0,
+   "gain": -33.8,
+   "doc": "question on: woodblock count-in and a pizzicato + vibes pickup"
+  },
+  "sfx_qf_allin": {
+   "tier": "sting",
+   "dur": 1.596,
+   "lufs": -17.0,
+   "gain": -36.6,
+   "doc": "everyone's in: rising glockenspiel and vibes 'ding-ding' with a choked crash"
+  },
+  "sfx_qf_reveal": {
+   "tier": "sting",
+   "dur": 1.673,
+   "lufs": -17.0,
+   "gain": -34.0,
+   "doc": "here's the answer: short brass and vibes 'ta-da' on a cymbal swell"
+  },
+  "sfx_qf_scoreboard": {
+   "tier": "sting",
+   "dur": 4.319,
+   "lufs": -17.0,
+   "gain": -31.2,
+   "doc": "standings bumper: one swinging bar of the band (walking bass, ride, brass shout) and a button"
+  },
+  "sfx_qf_drumroll": {
+   "tier": "sting",
+   "dur": 3.771,
+   "lufs": -17.0,
+   "gain": -38.4,
+   "doc": "long drumroll for the final standings: snare roll and a timpani roll under it, crash and stroke at the end"
+  },
+  "sfx_qf_podium": {
+   "tier": "reward",
+   "dur": 5.7,
+   "lufs": -16.0,
+   "gain": -32.6,
+   "doc": "podium fanfare: the show's fanfare figure on the full brass, timpani and crash (about four seconds)"
+  },
+  "sfx_applause_badge": {
+   "tier": "applause",
+   "dur": 3.4,
+   "lufs": -19.0,
+   "gain": -0.6,
+   "doc": "Recorded applause (CC0): Sound Effects - Applause after a concert.ogg, Amada44 (own work), Wikimedia Commons, CC0 1.0; 277021 sandermotions applause-2.wav, Sandermotions (Freesound 277021), Wikimedia Commons, CC0 1.0"
+  },
+  "sfx_applause_win": {
+   "tier": "applause",
+   "dur": 6.2,
+   "lufs": -19.0,
+   "gain": -3.0,
+   "doc": "Recorded applause (CC0): Sound Effects - Applause after a concert.ogg, Amada44 (own work), Wikimedia Commons, CC0 1.0; 277021 sandermotions applause-2.wav, Sandermotions (Freesound 277021), Wikimedia Commons, CC0 1.0"
+  }
+ },
+ "think": {
+  "A2": {
+   "end": "think_A2_end.mp3",
+   "bar7": 15.0,
+   "endAt": 5.0,
+   "length": 20.0,
+   "bpm": 96,
+   "endPre": 0.15
+  },
+  "B2": {
+   "loop": "think_B2.mp3",
+   "loopStart": 0.15,
+   "loopEnd": 20.15,
+   "gain": -26.5,
+   "end": "think_B2_end.mp3",
+   "bar7": 15.0,
+   "endAt": 5.0,
+   "length": 20.0,
+   "bpm": 96,
+   "endPre": 0.15
+  },
+  "C2": {
+   "loop": "think_C2.mp3",
+   "loopStart": 0.15,
+   "loopEnd": 20.15,
+   "gain": -28.7,
+   "end": "think_C2_end.mp3",
+   "bar7": 15.0,
+   "endAt": 5.0,
+   "length": 20.0,
+   "bpm": 96,
+   "endPre": 0.15
+  }
+ },
+ "levels": {
+  "note": "LUFS = loudest 400 ms, K-weighted. Voice is the anchor (~-16).",
+  "tiers": {
+   "sting": -17.0,
+   "reward": -16.0,
+   "ui": -23.0,
+   "tick": -27.0,
+   "applause": -19.0,
+   "think": null
+  }
+ },
+ "credits": "Sound effects played on: VS Chamber Orchestra CE and Versilian Community Sample Library (Versilian Studios, CC0), D. Smolken double bass (CC0). Applause: Amada44 and Sandermotions recordings (Wikimedia Commons, CC0)."
+}
