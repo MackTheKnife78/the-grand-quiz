@@ -103,6 +103,15 @@ const qov=$('qov');
 if(qov){const spot=document.createElement('div');spot.className='art-spot';spot.setAttribute('aria-hidden','true');qov.appendChild(spot);let was=false;
   new MutationObserver(safe(()=>{const on=qov.classList.contains('on');if(on&&!was&&!RM()){spot.classList.remove('go');void spot.offsetWidth;spot.classList.add('go')}was=on})).observe(qov,{attributes:true,attributeFilter:['class']})}
 /* the seal celebration also flashes the backdrop wall: done in CSS via body.art-gold */
+/* lights down: while a question is open the stage dims and holds still (body.gq-qopen, CSS in fx.css "lights down");
+   on the reveal the lights come back with a short chase, or the full gold chase for a right answer */
+let chaseT=0;const bc=document.body.classList;
+const lightsUp=safe(ok=>{bc.remove('gq-qopen');if(document.body.classList.contains('fx-off'))return;
+  if(ok)return gold();if(RM())return;bc.remove('art-chase');void document.body.offsetWidth;bc.add('art-chase');clearTimeout(chaseT);chaseT=setTimeout(()=>bc.remove('art-chase'),1300)});
+document.addEventListener('gq:question',safe(()=>{bc.remove('art-chase','art-gold');bc.add('gq-qopen')}));
+document.addEventListener('gq:undo',safe(()=>{if(qov&&qov.classList.contains('on'))bc.add('gq-qopen')}));
+document.addEventListener('gq:answer',safe(e=>lightsUp(!!(e.detail&&(e.detail.correct||e.detail.stolen)))));
+if(qov)new MutationObserver(safe(()=>{if(!qov.classList.contains('on'))bc.remove('gq-qopen')})).observe(qov,{attributes:true,attributeFilter:['class']});
 /* frame-rate watchdog: a few seconds after start, sample ~2 s of frames; if this screen runs under ~30 fps
    (slow laptop, big TV on a weak GPU), pause the backdrop's motion (body.art-lite). Checked at most 3 times, only while the tab is visible. */
 let lite=false,checks=0;
