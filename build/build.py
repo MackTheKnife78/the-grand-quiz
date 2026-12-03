@@ -60,8 +60,36 @@ def music_tracks():
         d=os.path.join(os.path.dirname(outp),'data');os.makedirs(d,exist_ok=True);open(os.path.join(d,'music.js'),'w').write(js+'\n')
         return '<script src="data/music.js"></script>\n'
     return '<script>'+js+'</script>\n'
+# Recorded sound effects and the shared audio engine (build/sound.js; build/sfx/ is rendered by tools/music/sfx.py),
+# embedded as base64 data URLs like the music. page='board': board effects, subject stings, applause and the timed
+# think ending. page='quickfire': the Quick-Fire cues, applause, three rotating think cues and the menu theme for the lobby.
+def sound_block(page='board'):
+    import json,base64
+    sd=S('sfx'); mf=os.path.join(sd,'sfx.json')
+    if not os.path.exists(S('sound.js')): return ''
+    M=json.load(open(mf)) if os.path.exists(mf) else {'files':{},'think':{}}
+    url=lambda p:'data:audio/mpeg;base64,'+base64.b64encode(open(p,'rb').read()).decode()
+    pre=('sfx_board_','sfx_ui_','sfx_sting_','sfx_applause_') if page=='board' else ('sfx_qf_','sfx_applause_','sfx_board_correct','sfx_board_wrong','sfx_board_lock','sfx_board_tick','sfx_board_timeup')
+    F={n:url(os.path.join(sd,n+'.mp3')) for n in M.get('files',{}) if n.startswith(pre) and os.path.exists(os.path.join(sd,n+'.mp3'))}
+    T={};MU={}
+    tj=os.path.join(S('music'),'tracks.json');TJ=json.load(open(tj)) if os.path.exists(tj) else {}
+    for v,t in M.get('think',{}).items():
+        if page=='board' and v!='A2': continue
+        e={k:t[k] for k in ('endPre','bar7','endAt') if k in t}
+        if t.get('end') and os.path.exists(os.path.join(sd,t['end'])): F['think_'+v+'_end']=url(os.path.join(sd,t['end']));e['end']='think_'+v+'_end'
+        if page!='board':
+            if t.get('loop'): lp,ls,le=os.path.join(sd,t['loop']),t['loopStart'],t['loopEnd']
+            elif v=='A2' and 'think' in TJ and TJ['think'].get('variant')=='A2': lp,ls,le=os.path.join(S('music'),TJ['think']['file']),TJ['think']['loopStart'],TJ['think']['loopEnd']
+            else: lp=None
+            if lp and os.path.exists(lp): F['think_'+v]=url(lp);e.update(loop='think_'+v,loopStart=ls,loopEnd=le)
+        T[v]=e
+    if page!='board' and 'menu' in TJ and os.path.exists(os.path.join(S('music'),TJ['menu']['file'])):
+        F['music_menu']=url(os.path.join(S('music'),TJ['menu']['file']));MU['menu']={'file':'music_menu','loopStart':TJ['menu']['loopStart'],'loopEnd':TJ['menu']['loopEnd']}
+    D={'files':F,'think':T,'music':MU}
+    return '<script>window.GQ_SFX_DATA='+json.dumps(D,separators=(',',':'))+';</script>\n<script>\n'+open(S('sound.js')).read()+'\n</script>\n'
 html=open(S('head.html')).read()+open(S('extra.css')).read()+(open(S('fx.css')).read() if os.path.exists(S('fx.css')) else '')+'</style></head><body>\n'+open(S('body.html')).read()
 html+=('<script src="data/manifest.js"></script>\n' if os.environ.get('LAPTOP') else '')+'<script type="text/plain" id="qs">\n'+'\n'.join(out)+'\n</script>\n'+f"<script>window.GQ_VERSION='{GQ_VERSION}';window.GQ_BUILD='{GQ_BUILD}';</script>\n"+'<script>\n'+open(S('game.js')).read()+'\n</script>\n'+''.join((music_tracks() if f=='music.js' else '')+'<script>\n'+open(S(f)).read()+'\n</script>\n' for f in ('fx.js','art.js','music.js','qrcode.js','phones.js') if os.path.exists(S(f)))+'</body></html>\n'
+html=html.replace("<script>window.GQ_VERSION=",sound_block('board')+"<script>window.GQ_VERSION=",1)  # shared audio engine before game.js
 os.makedirs(f'{B}/dist',exist_ok=True)
 outp=f'{B}/laptop/index.html' if os.environ.get('LAPTOP') else f'{B}/dist/index.html'
 os.makedirs(os.path.dirname(outp),exist_ok=True)
@@ -75,6 +103,7 @@ if os.path.exists(S('quickfire.html')):
     page=open(S('quickfire.html')).read()
     page=page.replace('__QS__',json.dumps(qf,ensure_ascii=False).replace('</','<\\/'))
     page=page.replace('__QRCODE__',open(S('qrcode.js')).read()).replace('__GQ_VERSION__',GQ_VERSION)
+    page=page.replace('__SOUND__',sound_block('quickfire'))
     page=page.replace('__MANIFEST__','<script src="data/manifest.js"></script>' if os.environ.get('LAPTOP') else '')
     open(os.path.join(os.path.dirname(outp),'quickfire.html'),'w').write(page)
     open(os.path.join(os.path.dirname(outp),'quickfire-phone.html'),'w').write(open(S('quickfire-phone.html')).read().replace('__GQ_VERSION__',GQ_VERSION))
