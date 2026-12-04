@@ -16,6 +16,27 @@ let claims={};try{claims=JSON.parse(localStorage.getItem(CLAIMK)||'{}')||{}}catc
 const saveClaims=()=>{try{localStorage.setItem(CLAIMK,JSON.stringify(claims))}catch(e){}};
 let info=null,ver=Date.now()%1e9,lastJson='',lastPost=0,seen={},votes={},online=false,joinShown=false,autoLock=null;
 const on=id=>{const e=$(id);return !!(e&&e.classList.contains('on'))};
+/* one host tab at a time: if the game is open in two tabs (e.g. the server was started twice), both would talk to the phones
+   and steal each other's taps, so phones flicker between the game and "Game paused". Tabs agree over a BroadcastChannel:
+   the tab that already runs the game keeps the phones; any other tab shows a cover with "Use this tab". */
+const HL=(()=>{let bc=null;try{bc=new BroadcastChannel('grandquiz-host')}catch(e){}
+  if(!bc)return {lead:()=>true};
+  const id=Math.random().toString(36).slice(2);let lead=false,ts=0,ov=null;
+  const show=v=>{if(v&&!ov){ov=document.createElement('div');ov.id='gqTabLock';
+      ov.style.cssText='position:fixed;inset:0;z-index:2147483000;background:rgba(12,8,34,.94);color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;padding:24px;font:600 20px system-ui,sans-serif';
+      ov.innerHTML='<div style="max-width:560px"><div style="font-size:28px;font-weight:800;margin-bottom:10px">The Grand Quiz is already open in another tab</div><p style="opacity:.85;margin:0 0 18px">The phones are connected to that tab. Switch back to it, or close it and use this one.</p><button type="button" style="font:800 20px system-ui,sans-serif;padding:14px 28px;border:0;border-radius:14px;background:#ffcc33;color:#1a1033;cursor:pointer">Use this tab instead</button></div>';
+      ov.querySelector('button').addEventListener('click',claim);document.body.appendChild(ov)}
+    if(ov)ov.hidden=!v};
+  function claim(){lead=true;ts=Date.now();show(false);bc.postMessage({t:'claim',id,ts})}
+  bc.onmessage=e=>{const m=e.data||{};if(m.id===id)return;
+    if(m.t==='who'){if(lead)bc.postMessage({t:'here',id,ts});return}
+    if(m.t==='here'){lead=false;show(true);return}
+    if(m.t==='claim'){if(!lead||m.ts>ts||(m.ts===ts&&m.id>id)){lead=false;show(true)}else bc.postMessage({t:'here',id,ts});return}
+    if(m.t==='bye'&&!lead)setTimeout(()=>{if(!lead)bc.postMessage({t:'who',id})},Math.random()*300)};
+  addEventListener('pagehide',()=>{if(lead)bc.postMessage({t:'bye',id})});
+  bc.postMessage({t:'who',id});setTimeout(()=>{if(!ov||ov.hidden)claim()},450);
+  return {lead:()=>lead,claim}})();
+window.__hostLock=HL;
 
 /* who may press a button: turn = player whose turn it is, ans = player answering now (a stealer during a steal),
    others = everyone but the turn player, all = anyone */
@@ -161,6 +182,7 @@ function sideUpdate(){quickSetup();
   const ps=$('gqSeats');if(ps&&$('gqPhones').classList.contains('on'))ps.innerHTML=seatsHtml()}
 
 async function tick(){
+  if(!HL.lead()){online=false;setTimeout(tick,500);return}
   try{
     const s=snapshot(),j=JSON.stringify(s);
     /* re-send now and then even when nothing changed, so a restarted server (which starts empty) gets the game back */
